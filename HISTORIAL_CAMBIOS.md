@@ -7,6 +7,25 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-11-30 (224) — Moléculas en 3D y orbitales renderizados con Blender
+
+### Contexto
+El docente pidió mejorar los modelos de los tres repositorios y que se usara Blender. Se hizo para ChromaNom, IonNom y BioNom en la misma sesión.
+
+### Cambios
+- **`mol3d.js`** (nuevo, el mismo archivo en IonNom): visor 3D de moléculas en canvas, sin librerías. Se gira con el dedo, se acerca con pellizco o con +/−, tiene tres estilos (bolas y varillas, varillas, espacio lleno con radios de van der Waals), símbolos de átomos, enlaces dobles, triples y aromáticos, y **mide distancias y ángulos** tocando 2 o 3 átomos. Accesible con teclado.
+- **`mol3d-datos.js`** (generado con `herramientas/generar-mol3d.py`, RDKit + MMFF): 55 moléculas en 3D (alcanos, cicloalcanos, alquenos con cis y trans, alquinos, aromáticos, grupos funcionales, biomoléculas y un par de enantiómeros).
+- **`moleculas3d.html`** (nueva): elegir familia y molécula, qué observar por familia, tres retos de medición y 3 preguntas de chequeo con explicación. Enlazada desde el menú «Más»; agregada a `sitemap.xml` y a `sw.js`.
+- **`orbitales.html`**: sección «Cómo lucen los orbitales atómicos» con 5 imágenes (s, p, d) hechas en Blender en `img/orbitales/`. Los colores indican la fase, no la carga.
+- `sw.js`: `chromanom-v124` → `v126`.
+
+### Pendiente
+- No se corrió la auditoría con agentes expertos que pide `CLAUDE.md` (esta sesión no los lanzó). Las geometrías salen de RDKit, pero las «pistas» y el chequeo de la página nuevos conviene revisarlos.
+- La página no está en el mapa de fases de `site-ui.js`, solo en el menú «Más».
+- Probado con Playwright (sin errores de consola). No se probó en un celular real.
+
+---
+
 ## 2026-11-26 (223) — Lote 8: 12 preguntas Saber de nivel 4
 
 ### Contexto

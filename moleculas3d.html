@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){try{var v=localStorage.getItem('chromanom_text_zoom');if(v)document.documentElement.style.fontSize=v+'%';}catch(e){}})();</script>
+<meta name="theme-color" content="#0d4a73">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ChromaNom">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>ChromaNom · Moléculas en 3D</title>
+<meta name="description" content="Gira, acerca y mide moléculas orgánicas en 3D: ángulos de enlace, distancias, formas del carbono y la diferencia entre cis y trans.">
+<link rel="canonical" href="https://hbarcenasm863.github.io/chromanom/moleculas3d.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ChromaNom">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="ChromaNom · Moléculas en 3D">
+<meta property="og:description" content="Gira, acerca y mide moléculas orgánicas en 3D: ángulos de enlace, distancias, formas del carbono y la diferencia entre cis y trans.">
+<meta property="og:url" content="https://hbarcenasm863.github.io/chromanom/moleculas3d.html">
+<meta property="og:image" content="https://hbarcenasm863.github.io/chromanom/og-chromanom.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ChromaNom: nomenclatura orgánica IUPAC con el método MDEC de cuatro colores">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ChromaNom · Moléculas en 3D">
+<meta name="twitter:description" content="Gira, acerca y mide moléculas orgánicas en 3D: ángulos de enlace, distancias, formas del carbono y la diferencia entre cis y trans.">
+<meta name="twitter:image" content="https://hbarcenasm863.github.io/chromanom/og-chromanom.png">
+<meta name="author" content="Harvey Bárcenas Morales">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fundamentos.css?v=97">
+<link rel="stylesheet" href="chromanom.css?v=97">
+<link rel="stylesheet" href="fase4.css?v=97">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<nav class="site-nav" aria-label="Principal">
+  <a href="index.html" class="nav-brand">ChromaNom</a>
+  <div class="nav-links">
+<a href="index.html" class="nav-link">🏠 <span class="full">Inicio</span></a>
+<a href="carbono.html" class="nav-link">⚛️ <span class="full">Carbono</span></a>
+<a href="teoria.html" class="nav-link">⚗️ <span class="full">Principios</span></a>
+<a href="grupos.html" class="nav-link">🔬 <span class="full">Grupos</span></a>
+<a href="isomeria.html" class="nav-link">🔀 <span class="full">Isomería</span></a>
+<a href="reacciones.html" class="nav-link">🧪 <span class="full">Reacciones</span></a>
+<a href="orbitales.html" class="nav-link">🌿 <span class="full">Vida y ambiente</span></a>
+<a href="juego.html" class="nav-link">🎮 <span class="full">Juego</span></a>
+<a href="guias.html" class="nav-link">📋 <span class="full">Guías</span></a>
+<a href="docente.html" class="nav-link">📘 <span class="full">Docente</span></a>
+  </div>
+</nav>
+<main id="contenido" tabindex="-1">
+<div class="app">
+
+<div class="cn-page-head cn-in">
+  <div class="cn-eyebrow">Laboratorio 3D</div>
+  <h1>Moléculas en 3D: la forma que el papel no muestra</h1>
+  <p>En el cuaderno dibujamos las moléculas planas, pero en la realidad tienen volumen. Aquí puedes girarlas, acercarlas y medir distancias y ángulos de enlace. Las posiciones de los átomos están calculadas con un programa de modelado molecular (RDKit, optimización MMFF).</p>
+</div>
+
+<section class="sec" id="previo">
+  <div class="sec-kicker">Antes de empezar</div>
+  <h2>Palabras clave de esta página</h2>
+  <div class="glos">
+    <button type="button"><b>Geometría</b><span class="hint">Toca para ver</span><span class="def">Forma en el espacio que toman los átomos alrededor de un carbono: tetraédrica, trigonal plana o lineal.</span></button>
+    <button type="button"><b>Ángulo de enlace</b><span class="hint">Toca para ver</span><span class="def">Ángulo entre dos enlaces que salen del mismo átomo. En el carbono con enlaces sencillos es cercano a 109,5°.</span></button>
+    <button type="button"><b>Longitud de enlace</b><span class="hint">Toca para ver</span><span class="def">Distancia entre los núcleos de dos átomos enlazados. Se mide en ångström (1 Å = 100 pm).</span></button>
+    <button type="button"><b>Espacio lleno</b><span class="hint">Toca para ver</span><span class="def">Estilo que muestra el tamaño real de cada átomo (radio de van der Waals) y por eso no deja ver los enlaces.</span></button>
+  </div>
+</section>
+
+<section class="sec" id="visor">
+  <div class="sec-kicker">Explora</div>
+  <h2>Elige una molécula y examínala</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px">
+    <label style="font-weight:600">Familia <select id="m3-fam" style="padding:7px 10px;border-radius:8px;border:1.5px solid #94a3b8;font:inherit"></select></label>
+    <label style="font-weight:600">Molécula <select id="m3-mol" style="padding:7px 10px;border-radius:8px;border:1.5px solid #94a3b8;font:inherit"></select></label>
+  </div>
+  <div id="m3-box" data-pantalla="Moléculas 3D" style="height:min(62vh,460px);min-height:300px"></div>
+  <p id="m3-ficha" style="margin-top:10px"></p>
+  <div id="m3-pista" class="note" style="margin-top:8px;padding:10px 14px;border-left:5px solid #0e7490;background:#ecfeff;border-radius:8px"></div>
+</section>
+
+<section class="sec" id="retos">
+  <div class="sec-kicker">Observa y mide</div>
+  <h2>Tres retos con el visor</h2>
+  <ol style="line-height:1.7">
+    <li><b>El carbono tetraédrico.</b> Abre el <b>metano</b>, toca H, C y otro H. ¿Cuánto mide el ángulo? Compara con el <b>eteno</b> y el <b>etino</b>.</li>
+    <li><b>Cis y trans.</b> Abre <b>cis-but-2-eno</b> y <b>trans-but-2-eno</b>. Mide la distancia entre los dos carbonos de los extremos en cada uno. ¿En cuál están más lejos?</li>
+    <li><b>La silla del ciclohexano.</b> Abre el <b>ciclohexano</b> y gíralo de lado. ¿Por qué no es un hexágono plano como el benceno?</li>
+  </ol>
+</section>
+
+<section class="sec" id="chequeo">
+  <div class="sec-kicker">Comprueba</div>
+  <h2>Chequeo rápido</h2>
+  <div id="m3-q"></div>
+</section>
+
+</div>
+</main>
+<script src="fundamentos.js?v=98"></script>
+<script src="pwa-install.js?v=97"></script>
+<script src="text-zoom.js?v=97"></script>
+<script src="mol3d-datos.js?v=97"></script>
+<script src="mol3d.js?v=97"></script>
+<script>
+(function(){
+var D=window.MOL3D_DATOS,fams=[];D.forEach(function(m){if(fams.indexOf(m.fam)<0)fams.push(m.fam);});
+var PISTA={
+ 'Alcanos':'Cada carbono tiene 4 enlaces sencillos dirigidos a los vértices de un tetraedro: ángulos cercanos a 109,5°. La cadena no es recta, sino en zigzag.',
+ 'Cicloalcanos':'Los anillos pequeños fuerzan ángulos menores de 109,5° (tensión). El ciclohexano se pliega en forma de silla y casi no tiene tensión.',
+ 'Alquenos':'Los dos carbonos del doble enlace y sus 4 sustituyentes están en un mismo plano (ángulos cercanos a 120°). No hay giro libre: por eso existen cis y trans.',
+ 'Alquinos':'Los carbonos del triple enlace y sus vecinos quedan en línea recta (180°).',
+ 'Aromáticos':'Los 6 carbonos del anillo y sus sustituyentes están en un mismo plano. Todos los enlaces C–C del benceno miden casi lo mismo (≈1,40 Å).',
+ 'Alcoholes':'El carbono que lleva el OH es tetraédrico y el ángulo C–O–H es cercano a 109°, no 180°: el oxígeno tiene dos pares libres.',
+ 'Aldehídos':'El carbono del grupo C=O es trigonal plano (≈120°).',
+ 'Cetonas':'El carbono del C=O es trigonal plano (≈120°) y sus dos vecinos están en su mismo plano.',
+ 'Ácidos carboxílicos':'El grupo carboxilo es plano. Mide la distancia C=O y C–O: la del doble enlace es más corta.',
+ 'Ésteres':'El grupo éster es plano; los demás carbonos son tetraédricos.',
+ 'Éteres':'El oxígeno forma un ángulo C–O–C cercano a 110°: la molécula es angular, no lineal.',
+ 'Aminas':'El nitrógeno es piramidal (3 enlaces y 1 par libre), con ángulos cercanos a 107–110°.',
+ 'Amidas':'El grupo amida es plano: el nitrógeno comparte electrones con el C=O.',
+ 'Haluros':'Compara la longitud C–Cl y C–Br con C–H: los halógenos más grandes dan enlaces más largos.',
+ 'Biomoléculas':'Busca el carbono central de los aminoácidos y los grupos que salen de él. En la glucosa observa el anillo en forma de silla.',
+ 'Isomería':'Los dos enantiómeros son imágenes en espejo que no se superponen: gíralos hasta comprobarlo.'};
+var sf=document.getElementById('m3-fam'),sm=document.getElementById('m3-mol'),ficha=document.getElementById('m3-ficha'),pista=document.getElementById('m3-pista');
+fams.forEach(function(f){var o=document.createElement('option');o.value=o.textContent=f;sf.appendChild(o);});
+var v=Mol3D.visor(document.getElementById('m3-box'));
+function llenar(){sm.innerHTML='';D.forEach(function(m,i){if(m.fam===sf.value){var o=document.createElement('option');o.value=i;o.textContent=m.n;sm.appendChild(o);}});mostrar();}
+function mostrar(){var m=D[sm.value];v.cargar(m);
+  var nH=m.A.filter(function(a){return a[0]==='H';}).length;
+  ficha.innerHTML='<b>'+m.n+'</b> · fórmula molecular '+Mol3D.sub(m.f)+' · '+m.A.length+' átomos ('+nH+' de hidrógeno) · '+m.B.length+' enlaces';
+  pista.innerHTML='<b>Qué observar:</b> '+(PISTA[m.fam]||'');}
+sf.addEventListener('change',llenar);sm.addEventListener('change',mostrar);
+sf.value='Alcanos';llenar();
+// chequeo
+var Q=[
+ {q:'¿Qué ángulo H–C–H esperas en el metano?',o:['90°','109,5°','120°','180°'],c:1,e:'El carbono con 4 enlaces sencillos es tetraédrico: 109,5°. El valor de 90° sería de un cuadrado plano y 180° de una molécula lineal.'},
+ {q:'¿Por qué existen cis-but-2-eno y trans-but-2-eno?',o:['Porque tienen distinta fórmula molecular','Porque el doble enlace C=C no permite el giro libre','Porque el carbono es lineal','Porque uno tiene más hidrógenos'],c:1,e:'Ambos son C₄H₈. El doble enlace impide girar, así que los grupos quedan fijos del mismo lado (cis) o de lados opuestos (trans).'},
+ {q:'En el etino, los cuatro átomos quedan:',o:['En un tetraedro','En un triángulo','En línea recta','En zigzag'],c:2,e:'El carbono con triple enlace tiene hibridación sp: forma 180° con sus vecinos.'}
+];
+var box=document.getElementById('m3-q');
+Q.forEach(function(it,i){var d=document.createElement('div');d.style.cssText='margin:0 0 16px';d.innerHTML='<p><b>'+(i+1)+'. '+it.q+'</b></p>';
+ var r=document.createElement('p');r.setAttribute('aria-live','polite');r.style.cssText='margin:6px 0 0;font-weight:600';
+ it.o.forEach(function(t,j){var b=document.createElement('button');b.type='button';b.className='cn-btn';b.style.cssText='margin:3px 6px 3px 0;min-height:40px';b.textContent=String.fromCharCode(65+j)+'. '+t;
+  b.addEventListener('click',function(){r.style.color=j===it.c?'#166534':'#b91c1c';r.textContent=(j===it.c?'✅ Correcto. ':'❌ Todavía no. ')+it.e;});d.appendChild(b);});
+ d.appendChild(r);box.appendChild(d);});
+})();
+</script>
+<script src="site-ui.js?v=98"></script>
+<script>window.PANTALLA_EXTRA=['#m3-box'];</script>
+<script src="pantalla.js?v=97"></script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
+</body>
+</html>
