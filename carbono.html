@@ -152,8 +152,16 @@
   <div class="sec-kicker">Modelo 3D · paso a paso</div>
   <h2>La hibridación del carbono en 3D</h2>
   <p>Sigue la historia completa con orbitales dibujados con su forma real: <b>1)</b> el átomo de carbono, <b>2)</b> la promoción de un electrón, <b>3)</b> la mezcla de orbitales (hibridación) y <b>4)</b> la formación de los enlaces <b style="color:#b45309">σ</b> y <b style="color:#7e22ce">π</b>. Arrastra para girar, pellizca para acercar y toca un orbital para ver su nombre.</p>
+  <div class="glos" style="margin-bottom:12px">
+    <button type="button"><b>Orbital híbrido</b><span class="hint">Toca para ver</span><span class="def">Orbital nuevo que resulta de mezclar un s con uno o más p. Tiene un lóbulo grande y uno muy pequeño.</span></button>
+    <button type="button"><b>Promoción</b><span class="hint">Toca para ver</span><span class="def">Salto de un electrón del 2s a un 2p vacío para tener 4 electrones desapareados.</span></button>
+    <button type="button"><b>Enlace σ</b><span class="hint">Toca para ver</span><span class="def">Enlace por solapamiento frontal de orbitales, sobre la línea que une los núcleos.</span></button>
+    <button type="button"><b>Enlace π</b><span class="hint">Toca para ver</span><span class="def">Enlace por solapamiento lateral de orbitales p sin hibridar, encima y debajo del eje.</span></button>
+  </div>
   <div id="hib3d-box" data-pantalla="Hibridación 3D"></div>
   <div id="hib3d-msg" class="lab-msg" hidden></div>
+  <p style="font-size:.85rem;opacity:.85">Modelos 3D de elaboración propia (Blender, con la función angular real de cada orbital); no son fotografías.</p>
+  <div class="chequeo-h" id="hib3d-q" aria-label="Chequeo rápido"></div>
   <div class="key">🔑 Cada orbital híbrido tiene un <b>lóbulo grande</b> y uno <b>muy pequeño</b> detrás. El grande es el que se solapa para formar el enlace. Los orbitales <b>p que no se hibridan</b> (en verde) son los que forman los enlaces π. Los orbitales de los libros son una representación: muestran la región donde es más probable encontrar al electrón.</div>
 </section>
 
@@ -618,11 +626,23 @@ FU.practica('prac-hib','hibridacion',8,'Practica: átomo de carbono e hibridaci�
 <script src="fotos.js?v=97"></script>
 <script src="pantalla.js?v=97"></script>
 <script>
+(function(){
+  var Q=[{q:'¿Qué orbitales forman los enlaces π?',o:['Los orbitales híbridos','Los p que no se hibridan','El orbital 1s','Los orbitales 2s puros'],c:1,e:'Los híbridos forman los enlaces σ (solapamiento frontal). Los p sin hibridar se solapan de lado y forman los π.'},
+    {q:'¿Cuántos orbitales híbridos salen de la hibridación sp²?',o:['2','3','4','1'],c:1,e:'Se mezclan 3 orbitales (1 s + 2 p) y salen 3 sp². Queda 1 p sin mezclar. Los orbitales no se crean ni se pierden.'}];
+  var box=document.getElementById('hib3d-q');if(!box)return;
+  Q.forEach(function(it,i){var d=document.createElement('div');d.style.margin='0 0 14px';d.innerHTML='<p><b>'+(i+1)+'. '+it.q+'</b></p>';
+    var r=document.createElement('p');r.setAttribute('aria-live','polite');r.style.cssText='margin:6px 0 0;font-weight:600';
+    it.o.forEach(function(t,j){var b=document.createElement('button');b.type='button';b.className='btn-sm';b.style.cssText='margin:3px 6px 3px 0;min-height:44px';b.textContent=String.fromCharCode(65+j)+'. '+t;
+      b.addEventListener('click',function(){r.style.color=j===it.c?'#166534':'#b91c1c';r.textContent=(j===it.c?'✅ Correcto. ':'❌ Todavía no. ')+it.e;});d.appendChild(b);});
+    d.appendChild(r);box.appendChild(d);});
+})();
+</script>
+<script>
 /* Hibridación 3D: se carga solo al acercarse a la sección (three.js + orbitales hechos en Blender) y si el equipo tiene WebGL */
 (function(){
   var sec=document.getElementById('hib3d');if(!sec)return;
   var gl=false;try{var c=document.createElement('canvas');gl=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){}
-  if(!gl)return;
+  if(!gl){var lk=document.querySelector('.toc a[href="#hib3d"]');if(lk)lk.remove();return;}
   var ahorro=navigator.connection&&navigator.connection.saveData;
   function js(src){return new Promise(function(ok,mal){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){mal();};document.head.appendChild(s);});}
   var hecho=false;
@@ -633,7 +653,7 @@ FU.practica('prac-hib','hibridacion',8,'Practica: átomo de carbono e hibridaci�
       .catch(function(){m.textContent='No se pudo cargar el modelo 3D; usa las animaciones de abajo.';});}
   var ref=document.getElementById('promocion')||sec;
   if(window.IntersectionObserver&&!ahorro){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();cargar();}},{rootMargin:'500px'});io.observe(ref);}
-  else{sec.hidden=false;var b=document.createElement('button');b.type='button';b.className='btn-sm prim';b.textContent='🧊 Cargar el modelo 3D';b.addEventListener('click',function(){b.remove();cargar();});sec.appendChild(b);}
+  else{sec.hidden=false;var b=document.createElement('button');b.type='button';b.className='btn-sm prim';b.textContent='Cargar el modelo 3D';b.addEventListener('click',function(){b.remove();cargar();});sec.appendChild(b);}
 })();
 </script>
 <script src="simx.js?v=97"></script>

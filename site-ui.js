@@ -21,7 +21,7 @@
     {href:'carbono.html',ico:'⚛️',txt:'Fase 1: El carbono (hibridación, tipos de C, cadenas)'},
     {href:'guias.html',ico:'📋',txt:'Guías de referencia (PDF)'},
     {href:'isomeria.html',ico:'🔀',txt:'Isomería'},
-    {href:'moleculas3d.html',ico:'🧊',txt:'Moléculas en 3D (gira, acerca y mide)'},
+    {href:'moleculas3d.html',ico:'📐',txt:'Moléculas en 3D (gira, acerca y mide)'},
     {href:'orbitales.html',ico:'🌿',txt:'Fase 4: Química de la vida y del ambiente (orbitales, propiedades, biomoléculas, ambiente)'},
     {href:'docente.html',ico:'📘',txt:'Docente: guías y evaluaciones'}
   ];

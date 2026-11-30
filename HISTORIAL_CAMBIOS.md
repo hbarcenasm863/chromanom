@@ -7,6 +7,13 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-11-30 (227) — Auditoría MEN, didáctica y accesibilidad aplicada (ChromaNom)
+
+Un agente experto (MEN, Mayer, accesibilidad) auditó lo 3D de los tres sitios. En ChromaNom se aplicó: se quitó el emoji 🧊 (Emoji 12, sale como rectángulo negro en Windows) del juego, del menú y del botón de carga; se oculta el enlace «Hibridación en 3D» del índice cuando el equipo no tiene WebGL; `mol3d.js` ya no atrapa el desplazamiento de la página (solo Ctrl + rueda acerca; copia igual en IonNom); botones de los visores a 44 px; la sección de hibridación 3D tiene palabras clave, dos chequeos con explicación y la nota «Modelos 3D de elaboración propia (Blender)». `sw.js` v130.
+Pendiente de la auditoría: etiqueta de grado/DBA por sección (hibridación no tiene DBA propio: «profundización 11.°»), ficha flotante en celular, deslizador de inclinación en táctil.
+
+---
+
 ## 2026-11-30 (226) — Hibridación en 3D con orbitales de Blender y mejoras al Constructor Molecular
 
 ### Contexto

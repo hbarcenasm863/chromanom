@@ -4758,7 +4758,7 @@ function bldHibridaciones(g){
 function bld3dActualizar(){
   if(bld3dRef)return;                       // se está mostrando la estructura de referencia
   const v=bld3dVisorListo();if(!v)return;
-  bld3dTitulo('🧊 Tu estructura en 3D','');
+  bld3dTitulo('Tu estructura en 3D','');
   if(!bldAtoms.length){v.vaciar();bld3dMsg('Dibuja átomos y enlaces en el lienzo: aquí aparecerá tu molécula en tres dimensiones, con los hidrógenos completados.','');return;}
   const sobre=bldSobrevalencia();
   if(sobre.length){
@@ -4778,7 +4778,7 @@ function bld3dActualizar(){
   if(h.sp3)partes.push(h.sp3+' C tetraédrico'+(h.sp3>1?'s':'')+' (≈109,5°)');
   if(h.sp2)partes.push(h.sp2+' C plano'+(h.sp2>1?'s':'')+' (≈120°)');
   if(h.sp)partes.push(h.sp+' C lineal'+(h.sp>1?'es':'')+' (180°)');
-  bld3dTitulo('🧊 Tu estructura en 3D','<span class="bld3d-f">'+Mol3D.sub(r.mol.f)+' · '+nA+' átomos</span>');
+  bld3dTitulo('Tu estructura en 3D','<span class="bld3d-f">'+Mol3D.sub(r.mol.f)+' · '+nA+' átomos</span>');
   bld3dMsg((partes.length?'<b>Geometría:</b> '+partes.join(' · ')+'. ':'')+'Los hidrógenos se agregaron solos hasta completar la valencia. Cambia el estilo a «Espacio lleno» para ver el tamaño real de los átomos.','');
 }
 // Al terminar la pregunta: si falló, muestra la estructura de referencia en 3D
@@ -4788,7 +4788,7 @@ function bld3dMostrarReferencia(ref){
   if(!r.ok)return;
   bld3dRef=true;
   v.cargar(r.mol);
-  bld3dTitulo('🧊 Estructura de referencia en 3D','<span class="bld3d-f">'+Mol3D.sub(r.mol.f)+'</span>');
+  bld3dTitulo('Estructura de referencia en 3D','<span class="bld3d-f">'+Mol3D.sub(r.mol.f)+'</span>');
   bld3dMsg('Compárala con tu dibujo: fíjate en el esqueleto de carbonos y en dónde queda cada grupo.','');
 }
 
@@ -4832,7 +4832,7 @@ function buildBuild(q){
     </div>
   </div>
   <div class="bld3d" id="bld-3d">
-    <div class="bld3d-h"><b id="bld-3d-t">🧊 Tu estructura en 3D</b><span id="bld-3d-f"></span></div>
+    <div class="bld3d-h"><b id="bld-3d-t">Tu estructura en 3D</b><span id="bld-3d-f"></span></div>
     <div id="bld-3d-box" class="bld3d-box"></div>
     <div id="bld-3d-msg" class="bld3d-msg"></div>
   </div></div>
@@ -4914,7 +4914,7 @@ function checkBuild(){
     if(nxt)nxt.classList.add('show');
     if(hint)hint.textContent='';
     const chk=document.getElementById('bld-check');if(chk)chk.disabled=true;
-    clearTimeout(bld3dTimer);bld3dActualizar();bld3dRef=true;bld3dTitulo('🧊 ¡Así se ve tu molécula en 3D!',(document.getElementById('bld-3d-f')||{}).innerHTML||'');
+    clearTimeout(bld3dTimer);bld3dActualizar();bld3dRef=true;bld3dTitulo('¡Así se ve tu molécula en 3D!',(document.getElementById('bld-3d-f')||{}).innerHTML||'');
     history.push({type:q.type,ok:true,ans:_nombreBuild(q),given:'dibujado',topic:q.topic});
   } else if(bldAttempts>=3){
     answered=true;stopTimer();
