@@ -41,6 +41,8 @@ function desdeGrafo(G){
   var hib=A.map(function(a,k){
     var o=0,dob=0,ar=false;B.forEach(function(b){if(b[0]===k||b[1]===k){if(b[2]===3)o=3;if(b[2]===2)dob++;if(b[2]===1.5)ar=true;}});
     if(o===3||dob>=2)return 1;if(dob===1||ar)return 2;return 3;});
+  for(i=0;i<N;i++)if(A[i].el==='N'&&!A[i].h){vec[i].forEach(function(c){if(cCO0(c))hib[i]=2;});}
+  function cCO0(c){return A[c].el==='C'&&B.some(function(b){return b[2]===2&&((b[0]===c&&A[b[1]].el==='O')||(b[1]===c&&A[b[0]].el==='O'));});}
   var ANG=A.map(function(a,k){return hib[k]===1?180:hib[k]===2?120:a.el==='O'?104.5:a.el==='N'?107:109.5;});
   // anillo más pequeño (para colocar un polígono regular cuando no hay dibujo en 2D)
   var anillo=null;
@@ -55,7 +57,12 @@ function desdeGrafo(G){
   var sillaRing=anillo&&anillo.length===6&&anillo.every(function(k){return hib[k]===3;});
   // restricciones de distancia (enlaces y 1-3)
   var D=[];
-  B.forEach(function(b){D.push([b[0],b[1],lon(A[b[0]].el,A[b[1]].el,b[2]),1]);});
+  // C–O sencillo de un carbono que también tiene C=O (ácidos, ésteres): 1,34 Å; N unido a C=O (amidas): plano
+  var cCO={};B.forEach(function(b){if(b[2]===2){var x=b[0],y=b[1];if(A[x].el==='C'&&A[y].el==='O')cCO[x]=1;if(A[y].el==='C'&&A[x].el==='O')cCO[y]=1;}});
+  function longitud(b){var l=lon(A[b[0]].el,A[b[1]].el,b[2]);
+    if(b[2]===1){var c=A[b[0]].el==='C'?b[0]:A[b[1]].el==='C'?b[1]:-1,o=c===b[0]?b[1]:b[0];if(c>=0&&cCO[c]&&A[o].el==='O')l=1.34;if(c>=0&&cCO[c]&&A[o].el==='N')l=1.35;}
+    return l;}
+  B.forEach(function(b){D.push([b[0],b[1],longitud(b),1]);});
   var conec={};B.forEach(function(b){conec[b[0]+'_'+b[1]]=conec[b[1]+'_'+b[0]]=b[2];});
   for(i=0;i<N;i++){var v=vec[i];
     for(var p=0;p<v.length;p++)for(var q=p+1;q<v.length;q++){

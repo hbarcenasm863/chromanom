@@ -7,6 +7,16 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-11-30 (229) — Pendientes: geometría de ácidos y amidas, fórmulas, nivel por sección, inclinación táctil
+
+- **`mol3d-embed.js`:** C–O sencillo de ácidos y ésteres a ≈1,34–1,36 Å (antes 1,43) y N de amida **plano** (ángulos ≈120°); sin cambios en el resto (81 moléculas de referencia).
+- **`juego.html`:** la trimetilamina se escribe «C₃H₉N, un nitrógeno unido a tres metilos» y una opción con «(CH₃)₂NCl» se reescribió: el convertidor de fórmulas (`fxTexto`) las dibujaba mal. Se revisaron las 107 fórmulas con paréntesis del archivo: las demás las dibuja bien el convertidor o son complejos inorgánicos permitidos (Ag(NH₃)₂⁺, Pb(OAc)₂, CH₂(NO₂)₂, Cu₂(CN)₂). **No se reescribieron a mano** las que el convertidor ya dibuja con ramas.
+- **Nivel por sección:** etiqueta «Nivel» en `carbono.html` (#hib3d: sin DBA propio, profundización 10.°–11.°) y en `moleculas3d.html` (estándar 10.°–11.°).
+- **`hib3d.js`:** deslizador de inclinación vertical en pantallas táctiles.
+- `sw.js` v132.
+
+---
+
 ## 2026-11-30 (228) — Auditoría de química orgánica aplicada
 
 Un agente experto en química orgánica auditó la hibridación 3D, el visor de moléculas y el Constructor. Sin errores críticos (las 86 preguntas del Constructor coinciden con su estructura). Se corrigió:
