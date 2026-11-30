@@ -767,6 +767,15 @@ select.modal-input{appearance:none;background-image:url("data:image/svg+xml,%3Cs
 .bld-btn.bE{color:#c8230a}.bld-btn.bN{color:#0033aa}.bld-btn.bCl{color:#1a7a1a;font-size:.65rem}.bld-btn.bBr{color:#8b1a1a;font-size:.65rem}.bld-btn.bF{color:#3366aa}.bld-btn.bI{color:#6a3d9a;font-size:.65rem}
 .bld-btn.erase-btn{color:#c0392b}.bld-btn.erase-btn.active{background:#c0392b;border-color:#c0392b;color:#fff}
 .bld-sep{width:1px;height:20px;background:var(--brd);margin:0 2px}
+.bld-dual{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media(min-width:900px){.bld-dual{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.bld3d{border:1.5px solid var(--brd);border-radius:var(--r);background:var(--surf);overflow:hidden}
+.bld3d-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:8px 12px;font-size:.82rem;border-bottom:1.5px solid var(--brd)}
+.bld3d-f{font-family:'JetBrains Mono',monospace;font-weight:700}
+.bld3d-box{height:300px}
+.bld3d-box.m3dv{border:0;border-radius:0}
+.bld3d-msg{padding:8px 12px;font-size:.76rem;color:var(--dim);line-height:1.5}
+.bld3d-msg.warn{color:#b91c1c;font-weight:600}
 .build-canvas{width:100%;height:260px;display:block;background:#fafaf8;border:1.5px solid var(--brd);border-top:none;border-radius:0 0 var(--r) var(--r);cursor:crosshair}
 /* Cuadrícula de 2 columnas para las pantallas de selección de grupo
    (grupo funcional / constructor por familia / reacciones por grupo).
@@ -1255,6 +1264,8 @@ select.modal-input{appearance:none;background-image:url("data:image/svg+xml,%3Cs
 </div>
 
 <script src="mdec-moleculas.js?v=2"></script>
+<script src="mol3d.js?v=98"></script>
+<script src="mol3d-embed.js?v=98"></script>
 <script src="fundamentos.js?v=98"></script>
 <script src="temas-extra.js?v=97"></script>
 <script src="temas-11.js?v=97"></script>
@@ -3354,6 +3365,7 @@ function loadQuestion(){
   }
   if(isBuild){
     bldAtoms=[];bldBonds=[];bldBondSrc=null;bldNid=0;bldNbid=0;bldHist=[];bldAttempts=0;bldRingCircles=[];
+    bld3dRef=false;bld3dVisor=null;
     bldSetTool('C');bldRender();
   }
 
@@ -4161,6 +4173,7 @@ function startTimer(){
           const fb=document.getElementById('feedback');
           const nxt=document.getElementById('q-next');
           const svgHtml=getBuildRefSVG(q.buildKey);
+          try{bld3dMostrarReferencia(MOLDES[q.buildKey]);}catch(e){}
           if(fb){fb.className='feedback time';fb.innerHTML=`⏰ <strong>¡Tiempo!</strong> Estructura correcta:`+(svgHtml?`<div class="mol-card" style="margin-top:8px"><div class="formula-display">${svgHtml}</div></div>`:' (no disponible)');}
           if(nxt)nxt.classList.add('show');
           history.push({type:q.type,ok:false,ans:q.buildKey,given:'(tiempo)',topic:q.topic,timeout:true});
@@ -4396,6 +4409,13 @@ function moldesGraph(mol){
   if(!Array.isArray(mol)&&mol.ring){
     mol.ring.forEach(([i,j,o])=>addB(chainIds[i],chainIds[j],o||1));
   }
+  // Anillo aromático: sus 6 enlaces valen 1,5 (así el benceno no se confunde con el ciclohexano)
+  if(!Array.isArray(mol)&&mol.aromatic){
+    for(let i=0;i<6;i++){
+      const a=chainIds[i],b=chainIds[(i+1)%6];
+      bonds.forEach(bd=>{if((bd.f===a&&bd.t===b)||(bd.f===b&&bd.t===a))bd.o=1.5;});
+    }
+  }
   return{atoms,bonds};
 }
 
@@ -4485,7 +4505,7 @@ function bldSetTool(t){
   const btn=document.getElementById('bld-t-'+t);
   if(btn)btn.classList.add('active');
   const sv=document.getElementById('bld-svg');
-  if(sv)sv.style.cursor=BLD_PLACEMENT_TOOLS.includes(t)?'crosshair':t==='del'?'not-allowed':'default';
+  if(sv){sv.style.cursor=BLD_PLACEMENT_TOOLS.includes(t)?'crosshair':t==='del'?'not-allowed':t==='move'?'grab':'default';sv.style.touchAction=t==='move'?'none':'';bldIniciarArrastre(sv);}
 }
 
 // Ring placement configs: n=sides, d=edge length, bonds=bond orders around ring, deloc=draw inner circle
@@ -4532,6 +4552,9 @@ function bldRender(){
   }
   const R=24;
   let inner='';
+  // el círculo del anillo aromático sigue al centro de sus átomos (por si se mueven)
+  bldRingCircles.forEach(rc=>{const as=bldAtoms.filter(a=>rc.atomIds.includes(a.id));if(as.length){rc.cx=as.reduce((t,a)=>t+a.x,0)/as.length;rc.cy=as.reduce((t,a)=>t+a.y,0)/as.length;}});
+  const sobre=bldSobrevalencia();
   // Bonds (drawn first, underneath atoms)
   bldBonds.forEach(bd=>{
     const a=bldAtoms.find(x=>x.id===bd.f),b=bldAtoms.find(x=>x.id===bd.t);
@@ -4560,9 +4583,10 @@ function bldRender(){
     const isSrc=bldBondSrc===at.id;
     const col=BLD_COLORS[at.el]||'#1a1a1a';
     const h=iHyd(at);
-    const fill=isSrc?'#fef08a':'#fff';
-    const sw=isSrc?3:2.2;
-    inner+=`<circle cx="${at.x}" cy="${at.y}" r="${R}" fill="${fill}" stroke="${col}" stroke-width="${sw}" data-aid="${at.id}" class="bld-atom" style="cursor:pointer"/>`;
+    const exceso=sobre.includes(at.id);
+    const fill=isSrc?'#fef08a':exceso?'#fee2e2':'#fff';
+    const sw=isSrc?3:exceso?3.4:2.2;
+    inner+=`<circle cx="${at.x}" cy="${at.y}" r="${R}" fill="${fill}" stroke="${exceso?'#dc2626':col}" stroke-width="${sw}" data-aid="${at.id}" class="bld-atom" style="cursor:${bldTool==='move'?'grab':'pointer'}"/>`;
     if(h>0){
       inner+=`<text text-anchor="middle" pointer-events="none">`;
       inner+=`<tspan x="${at.x}" y="${at.y-3}" font-size="11" font-weight="800" fill="${col}">${at.el}</tspan>`;
@@ -4576,6 +4600,26 @@ function bldRender(){
   sv.querySelectorAll('.bld-atom').forEach(el=>{
     el.addEventListener('click',e=>{e.stopPropagation();bldClickAtom(+el.dataset.aid);});
   });
+  bld3dProgramar();
+}
+
+// ── Herramienta «Mover»: arrastrar átomos para acomodar el dibujo ──
+let bldArrastre=null;
+function bldIniciarArrastre(sv){
+  if(sv._arrastre)return;sv._arrastre=true;
+  const pos=e=>{const r=sv.getBoundingClientRect();return{x:Math.max(24,Math.min(r.width-24,e.clientX-r.left)),y:Math.max(24,Math.min(r.height-24,e.clientY-r.top))};};
+  sv.addEventListener('pointerdown',e=>{
+    if(answered||bldTool!=='move')return;
+    const t=e.target.closest&&e.target.closest('.bld-atom');if(!t)return;
+    bldPush();bldArrastre=+t.dataset.aid;sv.setPointerCapture&&sv.setPointerCapture(e.pointerId);e.preventDefault();
+  });
+  sv.addEventListener('pointermove',e=>{
+    if(bldArrastre===null)return;
+    const a=bldAtoms.find(x=>x.id===bldArrastre);if(!a)return;
+    const p=pos(e);a.x=Math.round(p.x);a.y=Math.round(p.y);bldRender();
+  });
+  const fin=()=>{bldArrastre=null;};
+  sv.addEventListener('pointerup',fin);sv.addEventListener('pointercancel',fin);
 }
 
 function bldClickBg(e){
@@ -4619,13 +4663,123 @@ function bldClickAtom(aid){
   }
 }
 
+
+// ════════════════════════════════════════════════════════
+// Constructor: grafo del estudiante, valencia, anillos y vista 3D
+// ════════════════════════════════════════════════════════
+const BLD_VALENCIA={C:4,O:2,N:3,Cl:1,Br:1,F:1,I:1};
+// Átomos con más enlaces de los que permite su valencia (cuenta el anillo con círculo como 1,5 por enlace)
+function bldSobrevalencia(){
+  const g=bldGrafoEstudiante(),uso={};
+  g.atoms.forEach(a=>uso[a.id]=0);
+  g.bonds.forEach(b=>{uso[b.f]+=b.o;uso[b.t]+=b.o;});
+  return g.atoms.filter(a=>Math.round(uso[a.id])>(BLD_VALENCIA[a.el]??4)).map(a=>a.id);
+}
+// Busca anillos de 6 C con dobles enlaces alternados (benceno dibujado a la manera de Kekulé)
+function bldKekule(g){
+  const ady={};g.atoms.forEach(a=>ady[a.id]=[]);
+  g.bonds.forEach(b=>{ady[b.f].push([b.t,b]);ady[b.t].push([b.f,b]);});
+  const elDe={};g.atoms.forEach(a=>elDe[a.id]=a.el);
+  const hallados=[];
+  function dfs(ini,act,ruta,bs){
+    if(ruta.length===6){
+      const cierre=ady[act].find(([v])=>v===ini);
+      if(cierre){const todos=bs.concat([cierre[1]]);
+        const ord=todos.map(b=>b.o);
+        if(ord.every((o,i)=>o===(i%2?1:2))||ord.every((o,i)=>o===(i%2?2:1)))hallados.push(todos);}
+      return;
+    }
+    ady[act].forEach(([v,b])=>{if(ruta.includes(v)||elDe[v]!=='C')return;dfs(ini,v,ruta.concat([v]),bs.concat([b]));});
+  }
+  g.atoms.forEach(a=>{if(a.el==='C')dfs(a.id,a.id,[a.id],[]);});
+  return hallados;
+}
+// Grafo del dibujo: anillos con círculo y anillos de Kekulé quedan con enlaces de orden 1,5 (aromáticos)
+function bldGrafoEstudiante(){
+  const atoms=bldAtoms.map(a=>({id:a.id,el:a.el,x:a.x,y:a.y}));
+  const bonds=bldBonds.map(b=>({f:b.f,t:b.t,o:b.o}));
+  bldRingCircles.forEach(rc=>bonds.forEach(b=>{if(rc.atomIds.includes(b.f)&&rc.atomIds.includes(b.t))b.o=1.5;}));
+  const g={atoms,bonds};
+  bldKekule(g).forEach(ciclo=>ciclo.forEach(b=>{b.o=1.5;}));
+  return g;
+}
+function bldTieneAromatico(){return bldGrafoEstudiante().bonds.some(b=>b.o===1.5);}
+
+let bld3dVisor=null,bld3dTimer=null,bld3dRef=false;
+const BLD_SUB=['₀','₁','₂','₃','₄','₅','₆','₇','₈','₉'];
+function bldSubInd(n){return String(n).replace(/\d/g,d=>BLD_SUB[+d]);}
+function bld3dProgramar(){
+  clearTimeout(bld3dTimer);
+  bld3dTimer=setTimeout(bld3dActualizar,220);
+}
+function bld3dMsg(html,cls){
+  const m=document.getElementById('bld-3d-msg');
+  if(m){m.innerHTML=html;m.className='bld3d-msg'+(cls?' '+cls:'');}
+}
+function bld3dTitulo(t,f){
+  const a=document.getElementById('bld-3d-t'),b=document.getElementById('bld-3d-f');
+  if(a)a.textContent=t;if(b)b.innerHTML=f||'';
+}
+function bld3dVisorListo(){
+  const box=document.getElementById('bld-3d-box');
+  if(!box||!window.Mol3D)return null;
+  if(!bld3dVisor||bld3dVisor.el!==box)bld3dVisor=Mol3D.visor(box);
+  return bld3dVisor;
+}
+// Clasifica los carbonos del dibujo por hibridación para el mensaje de la vista 3D
+function bldHibridaciones(g){
+  const r={sp3:0,sp2:0,sp:0};
+  g.atoms.filter(a=>a.el==='C').forEach(a=>{
+    const bs=g.bonds.filter(b=>b.f===a.id||b.t===a.id);
+    if(bs.some(b=>b.o===3)||bs.filter(b=>b.o===2).length>=2)r.sp++;
+    else if(bs.some(b=>b.o===2||b.o===1.5))r.sp2++;else r.sp3++;
+  });
+  return r;
+}
+function bld3dActualizar(){
+  if(bld3dRef)return;                       // se está mostrando la estructura de referencia
+  const v=bld3dVisorListo();if(!v)return;
+  bld3dTitulo('🧊 Tu estructura en 3D','');
+  if(!bldAtoms.length){v.vaciar();bld3dMsg('Dibuja átomos y enlaces en el lienzo: aquí aparecerá tu molécula en tres dimensiones, con los hidrógenos completados.','');return;}
+  const sobre=bldSobrevalencia();
+  if(sobre.length){
+    v.vaciar();
+    const a=bldAtoms.find(x=>x.id===sobre[0]);
+    bld3dMsg('⚠️ El átomo <b>'+(a?a.el:'')+'</b> marcado en rojo tiene más enlaces de los que permite su valencia (C: 4, N: 3, O: 2, halógenos: 1). Corrígelo para ver la molécula en 3D.','warn');
+    return;
+  }
+  const g=bldGrafoEstudiante();
+  // el eje y del lienzo crece hacia abajo: se invierte para que la molécula no salga de cabeza
+  g.atoms.forEach(a=>{a.y=-a.y;});
+  if(g.atoms.length>16){v.vaciar();bld3dMsg('La vista 3D se muestra para moléculas de hasta 16 átomos distintos de hidrógeno.','');return;}
+  const r=Mol3DEmbed.desdeGrafo(g);
+  if(!r.ok){v.vaciar();bld3dMsg('No se pudo armar la vista 3D de este dibujo.','warn');return;}
+  v.cargar(r.mol,{mantener:true});
+  const nA=r.mol.A.length,h=bldHibridaciones(g),partes=[];
+  if(h.sp3)partes.push(h.sp3+' C tetraédrico'+(h.sp3>1?'s':'')+' (≈109,5°)');
+  if(h.sp2)partes.push(h.sp2+' C plano'+(h.sp2>1?'s':'')+' (≈120°)');
+  if(h.sp)partes.push(h.sp+' C lineal'+(h.sp>1?'es':'')+' (180°)');
+  bld3dTitulo('🧊 Tu estructura en 3D','<span class="bld3d-f">'+Mol3D.sub(r.mol.f)+' · '+nA+' átomos</span>');
+  bld3dMsg((partes.length?'<b>Geometría:</b> '+partes.join(' · ')+'. ':'')+'Los hidrógenos se agregaron solos hasta completar la valencia. Cambia el estilo a «Espacio lleno» para ver el tamaño real de los átomos.','');
+}
+// Al terminar la pregunta: si falló, muestra la estructura de referencia en 3D
+function bld3dMostrarReferencia(ref){
+  const v=bld3dVisorListo();if(!v)return;
+  const r=Mol3DEmbed.desdeGrafo(moldesGraph(ref));
+  if(!r.ok)return;
+  bld3dRef=true;
+  v.cargar(r.mol);
+  bld3dTitulo('🧊 Estructura de referencia en 3D','<span class="bld3d-f">'+Mol3D.sub(r.mol.f)+'</span>');
+  bld3dMsg('Compárala con tu dibujo: fíjate en el esqueleto de carbonos y en dónde queda cada grupo.','');
+}
+
 function buildBuild(q){
   const firstTime=!localStorage.getItem('bld_tutorial_seen');
   if(firstTime){localStorage.setItem('bld_tutorial_seen','1');}
   const tutHtml=firstTime?`<div style="background:rgba(249,115,22,.1);border:1.5px solid rgba(249,115,22,.3);border-radius:10px;padding:10px 14px;font-size:.76rem;color:#ea580c;margin-bottom:8px;line-height:1.7">
   💡 <strong>Primera vez:</strong> Clic en el lienzo para colocar átomos (C, O, N, Cl, Br, F, I). Para un doble enlace C=O: coloca O, selecciona ═ y clic en C y luego en O. Usa <em>rBz</em> para el anillo de benceno.
 </div>`:'';
-  return tutHtml+`<div class="build-wrap">
+  return tutHtml+`<div class="bld-dual"><div class="build-wrap">
     <div class="build-toolbar">
       <span style="font-size:.62rem;font-weight:700;color:var(--dim)">Átomo:</span>
       <button class="bld-btn" id="bld-t-C" onclick="bldSetTool('C')" aria-label="Carbono" title="Carbono">C</button>
@@ -4646,6 +4800,8 @@ function buildBuild(q){
       <button class="bld-btn" id="bld-t-rC6" onclick="bldSetTool('rC6')" aria-label="Ciclohexano" title="Ciclohexano" style="font-size:.65rem">⬡C6</button>
       <button class="bld-btn" id="bld-t-rC5" onclick="bldSetTool('rC5')" aria-label="Ciclopentano" title="Ciclopentano" style="font-size:.65rem">⬠C5</button>
       <button class="bld-btn" id="bld-t-rC4" onclick="bldSetTool('rC4')" aria-label="Ciclobutano" title="Ciclobutano" style="font-size:.65rem">⬜C4</button>
+      <div class="bld-sep"></div>
+      <button class="bld-btn" id="bld-t-move" onclick="bldSetTool('move')" aria-label="Mover átomos" title="Mover átomos: arrastra un átomo para acomodarlo" style="font-size:.7rem">✋ Mover</button>
       <span style="flex:1"></span>
       <button class="bld-btn erase-btn" id="bld-t-del" onclick="bldSetTool('del')" aria-label="Borrar átomo" title="Borrar átomo">🗑</button>
       <button class="bld-btn" onclick="bldUndo()" aria-label="Deshacer" title="Deshacer (Ctrl+Z)">↩</button>
@@ -4653,9 +4809,14 @@ function buildBuild(q){
     </div>
     <svg id="bld-svg" class="build-canvas" onclick="bldClickBg(event)"></svg>
     <div style="font-size:.67rem;color:var(--dim);padding:5px 10px;background:var(--surf);border:1.5px solid var(--brd);border-top:none;border-radius:0 0 var(--r) var(--r)">
-      <b>C/O/N/Cl/Br/F/I</b>: clic en lienzo para añadir átomo &nbsp;·&nbsp; <b>⬡Bz/C6/C5/C4</b>: clic para colocar anillo &nbsp;·&nbsp; <b>─ ═ ≡</b>: clic en dos átomos para enlazar o cambiar orden &nbsp;·&nbsp; <b>🗑</b>: elimina átomo y sus enlaces &nbsp;·&nbsp; <b>↩</b> Ctrl+Z deshacer
+      <b>C/O/N/Cl/Br/F/I</b>: clic en lienzo para añadir átomo &nbsp;·&nbsp; <b>⬡Bz/C6/C5/C4</b>: clic para colocar anillo &nbsp;·&nbsp; <b>─ ═ ≡</b>: clic en dos átomos para enlazar o cambiar orden &nbsp;·&nbsp; <b>✋</b>: arrastra un átomo &nbsp;·&nbsp; <b>🗑</b>: elimina átomo y sus enlaces &nbsp;·&nbsp; <b>↩</b> Ctrl+Z deshacer &nbsp;·&nbsp; un átomo en <span style="color:#dc2626;font-weight:700">rojo</span> tiene demasiados enlaces
     </div>
   </div>
+  <div class="bld3d" id="bld-3d">
+    <div class="bld3d-h"><b id="bld-3d-t">🧊 Tu estructura en 3D</b><span id="bld-3d-f"></span></div>
+    <div id="bld-3d-box" class="bld3d-box"></div>
+    <div id="bld-3d-msg" class="bld3d-msg"></div>
+  </div></div>
   <div id="bld-hint" style="min-height:18px;font-size:.76rem;color:var(--dim);margin-top:6px;font-style:italic"></div>
   <button class="btn-check" id="bld-check" onclick="checkBuild()" style="margin-top:10px">Verificar estructura →</button>`;
 }
@@ -4695,25 +4856,31 @@ function checkBuild(){
   const ref=MOLDES[q.buildKey];
   if(!ref)return;
   // Aromatic compounds require the benzene ring template (rBz)
-  if(!Array.isArray(ref)&&ref.aromatic&&bldRingCircles.length===0){
+  // Átomos con más enlaces de los que permite su valencia: se avisa sin gastar un intento
+  const sobreV=bldSobrevalencia();
+  if(sobreV.length){
+    const hint1=document.getElementById('bld-hint');
+    if(hint1)hint1.textContent='⚠️ Hay un átomo con demasiados enlaces (marcado en rojo): corrígelo antes de verificar. No se gastó ningún intento.';
+    return;
+  }
+  if(!Array.isArray(ref)&&ref.aromatic&&!bldTieneAromatico()){
     bldAttempts++;
     const fb=document.getElementById('feedback');
-    if(fb){fb.className='feedback err';fb.innerHTML=`💡 <strong>Compuesto aromático.</strong> Usa el template <em>rBz</em> (benceno) del panel de herramientas para dibujar el anillo. ${3-bldAttempts} intento${3-bldAttempts!==1?'s':''} restante${3-bldAttempts!==1?'s':''}.`;}
+    if(fb){fb.className='feedback err';fb.innerHTML=`💡 <strong>Compuesto aromático.</strong> Usa el template <em>rBz</em> (benceno) del panel de herramientas, o dibuja el anillo con tres dobles enlaces alternados. ${3-bldAttempts} intento${3-bldAttempts!==1?'s':''} restante${3-bldAttempts!==1?'s':''}.`;}
     if(bldAttempts>=3){
       answered=true;stopTimer();bumpStreak(false);
       const nxt=document.getElementById('q-next');if(nxt)nxt.classList.add('show');
       const hint0=document.getElementById('bld-hint');if(hint0)hint0.textContent='';
       const chk0=document.getElementById('bld-check');if(chk0)chk0.disabled=true;
+      try{bld3dMostrarReferencia(ref);}catch(e){}
       if(fb)fb.innerHTML+=`<div style="font-size:.8rem;margin-top:6px;opacity:.9">${_explBuild(q)}</div>`;
       history.push({type:q.type,ok:false,ans:_nombreBuild(q),given:'dibujado',topic:q.topic});
     }
     return;
   }
   const refG=moldesGraph(ref);
-  const stuG={
-    atoms:bldAtoms.map(a=>({id:a.id,el:a.el})),
-    bonds:bldBonds.map(b=>({f:b.f,t:b.t,o:b.o}))
-  };
+  // Grafo del estudiante: anillos con círculo o de Kekulé cuentan como aromáticos (enlaces de 1,5)
+  const stuG=bldGrafoEstudiante();
   bldAttempts++;
   const correct=checkIso(refG,stuG);
   const hint=document.getElementById('bld-hint');
@@ -4728,11 +4895,13 @@ function checkBuild(){
     if(nxt)nxt.classList.add('show');
     if(hint)hint.textContent='';
     const chk=document.getElementById('bld-check');if(chk)chk.disabled=true;
+    clearTimeout(bld3dTimer);bld3dActualizar();bld3dRef=true;bld3dTitulo('🧊 ¡Así se ve tu molécula en 3D!',(document.getElementById('bld-3d-f')||{}).innerHTML||'');
     history.push({type:q.type,ok:true,ans:_nombreBuild(q),given:'dibujado',topic:q.topic});
   } else if(bldAttempts>=3){
     answered=true;stopTimer();
     bumpStreak(false);
     const svgHtml=getBuildRefSVG(q.buildKey);
+    try{bld3dMostrarReferencia(ref);}catch(e){}
     if(fb){fb.className='feedback err';fb.innerHTML=`✗ <strong>Incorrecto.</strong> Estructura de referencia:`+(svgHtml?`<div class="mol-card" style="margin-top:8px"><div class="formula-display">${svgHtml}</div></div>`:' (no disponible)')+`<div style="font-size:.8rem;margin-top:6px;opacity:.9">${_explBuild(q)}</div>`;}
     if(nxt)nxt.classList.add('show');
     // Se agotaron los intentos: borrar el "Intento 2/3 … (1 intento restante)"
@@ -4758,7 +4927,9 @@ function checkBuild(){
     } else if(stuN!==refN){
       hintMsg=`Revisa el número de nitrógenos: deben ser ${refN}.`;
     } else {
-      hintMsg=`La composición de átomos es correcta, revisa los enlaces (órdenes y conexiones).`;
+      hintMsg=(stuG.bonds.some(b=>b.o===1.5)!==refG.bonds.some(b=>b.o===1.5))
+        ?(refG.bonds.some(b=>b.o===1.5)?`El anillo de esta molécula es aromático (benceno): usa ⬡Bz o dibuja dobles enlaces alternados.`:`Esta molécula no es aromática: para un anillo saturado usa ⬡C6, no el anillo con círculo ni dobles enlaces alternados.`)
+        :`La composición de átomos es correcta, revisa los enlaces (órdenes y conexiones).`;
     }
     if(hint)hint.textContent=`Intento ${bldAttempts}/3. Pista: ${hintMsg} (${rem} intento${rem>1?'s':''} restante${rem>1?'s':''})`;
   }

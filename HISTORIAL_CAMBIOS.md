@@ -7,6 +7,34 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-11-30 (225) — Constructor Molecular: vista 3D de lo que dibuja el estudiante y revisión de controles y preguntas
+
+### Contexto
+El docente pidió que el Constructor Molecular muestre, a la vez, el dibujo lineal del estudiante y su representación 3D (bolas y varillas y espacio lleno), y que se revisaran sus controles y preguntas.
+
+### Cambios
+- **`mol3d-embed.js`** (nuevo): arma la geometría 3D a partir del dibujo (átomos y enlaces), completa los hidrógenos por valencia y relaja con un campo de fuerzas sencillo (longitudes, ángulos por hibridación, repulsión y planaridad de sp² y aromáticos). Probado con las 81 moléculas de referencia del juego: todas salen bien (máximo 92 ms).
+- **`juego.html`**:
+  - Panel «🧊 Tu estructura en 3D» junto al lienzo (debajo en el celular), que se actualiza al dibujar, conserva el giro, y muestra fórmula molecular, número de átomos y la geometría de los carbonos. Al fallar o agotarse el tiempo muestra la estructura de referencia en 3D; al acertar, «¡Así se ve tu molécula en 3D!».
+  - **Error corregido:** el benceno dibujado a la Kekulé (dobles alternados) se rechazaba; ahora se acepta.
+  - **Error corregido:** dibujar benceno con el anillo ⬡Bz contaba como correcto para ciclohexano (y tolueno por metilciclohexano, etilbenceno por etilciclohexano), porque solo se comparaba el esqueleto. Ahora los anillos aromáticos tienen enlaces de orden 1,5 y se distinguen, con pista específica.
+  - Átomos con valencia excedida se marcan en rojo, se avisa y no se gasta un intento.
+  - Herramienta nueva «✋ Mover» para arrastrar átomos; el círculo del benceno sigue al anillo.
+- `mol3d.js`: `cargar(mol,{mantener:true})` y `vaciar()`. `sw.js` `v127`; `?v=98` en las páginas que lo cargan.
+
+### Revisión de las 86 preguntas del Constructor
+Todas tienen estructura de referencia, y las fórmulas del enunciado coinciden con el dibujo. Los tres pares ciclohexano/benceno antes confundibles quedaron resueltos.
+
+### Pendiente (propuestas no implementadas)
+- Estereoquímica: cis/trans y enantiómeros no se distinguen al verificar (but-2-eno acepta ambos).
+- Tocar un enlace para cambiar su orden; dibujar anillos fusionados y heteroátomos en anillos; plantillas de grupos (−OH, −COOH, −CH₃).
+- Lienzo fijo de 260 px: permitir más alto o con zoom para cadenas largas.
+- Accesibilidad con teclado y lector de pantalla en el lienzo.
+- Preguntas nuevas con grupos funcionales mixtos y preguntas «mira la 3D y nombra».
+- No se corrió la auditoría con agentes expertos de `CLAUDE.md`; probado con Playwright, no en un celular real.
+
+---
+
 ## 2026-11-30 (224) — Moléculas en 3D y orbitales renderizados con Blender
 
 ### Contexto

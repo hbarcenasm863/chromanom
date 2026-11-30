@@ -58,7 +58,8 @@ function visor(el,opts){
   function angulo(i,j,k){var a=M.A[i],b=M.A[j],c=M.A[k],u=[a[1]-b[1],a[2]-b[2],a[3]-b[3]],v=[c[1]-b[1],c[2]-b[2],c[3]-b[3]],
     d=u[0]*v[0]+u[1]*v[1]+u[2]*v[2],n=Math.hypot(u[0],u[1],u[2])*Math.hypot(v[0],v[1],v[2]);return Math.acos(Math.max(-1,Math.min(1,d/n)))*180/Math.PI;}
 
-  function cargar(mol){
+  function vaciar(){M=null;sel=[];leyenda.innerHTML='';info.innerHTML='';cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);}
+  function cargar(mol,o){
     var cxm=0,cym=0,czm=0,n=0;
     M={A:mol.A.map(function(a){return a.slice();}),B:(mol.B||[]).map(function(b){return b.slice();})};
     M.A.forEach(function(a){if(a[0]!=='LP'){cxm+=a[1];cym+=a[2];czm+=a[3];n++;}});
@@ -66,7 +67,8 @@ function visor(el,opts){
     R0=0;M.A.forEach(function(a){R0=Math.max(R0,Math.hypot(a[1],a[2],a[3])+(estilo==='espacio'?vdw(a[0]):.9));});
     var vistos={},ley=[];M.A.forEach(function(a){if(!vistos[a[0]]){vistos[a[0]]=1;ley.push('<span><i style="background:'+col(a[0])+'"></i>'+(a[0]==='LP'?'par libre':a[0])+'</span>');}});
     leyenda.innerHTML=ley.join('');
-    reset();sync();
+    if(o&&o.mantener){sel=[];mensaje();}else reset();
+    sync();
     cv.setAttribute('aria-label','Modelo tridimensional'+(mol.n?' de '+mol.n:'')+(mol.f?' ('+mol.f+')':'')+'; se puede girar y acercar');
   }
 
@@ -176,7 +178,7 @@ function visor(el,opts){
   }
   requestAnimationFrame(cuadro);
   sync();
-  return {cargar:cargar,reset:reset,el:el};
+  return {cargar:cargar,vaciar:vaciar,reset:reset,el:el};
 }
 
 // estilos propios del visor (una sola vez)
