@@ -160,8 +160,9 @@
   </div>
   <div id="hib3d-box" data-pantalla="Hibridación 3D"></div>
   <div id="hib3d-msg" class="lab-msg" hidden></div>
-  <p style="font-size:.82rem;margin:6px 0;padding:4px 10px;background:#f1f5f9;border-radius:8px;display:inline-block"><b>Nivel:</b> 11.° · hibridación no tiene DBA propio: es <b>profundización 10.°–11.°</b>, apoyada en el estándar «Relaciono la estructura del carbono con la formación de moléculas orgánicas».</p>
-  <p style="font-size:.85rem;opacity:.85">Modelos 3D de elaboración propia (Blender, con la función angular real de cada orbital); no son fotografías.</p>
+  <p style="font-size:.85rem;opacity:.85">Modelos 3D de elaboración propia (Blender, con la función angular real de cada orbital); no son fotografías. Visor hecho con three.js (licencia MIT).</p>
+  <p style="font-size:.9rem;margin:6px 0;padding:4px 10px;background:#f1f5f9;border-radius:8px;display:inline-block"><b>Nivel:</b> 11.° · hibridación no tiene DBA propio: es <b>profundización 10.°–11.°</b>, apoyada en el estándar «Relaciono la estructura del carbono con la formación de moléculas orgánicas».</p>
+
   <div class="chequeo-h" id="hib3d-q" aria-label="Chequeo rápido"></div>
   <div class="key">🔑 Cada orbital híbrido tiene un <b>lóbulo grande</b> y uno <b>muy pequeño</b> detrás. El grande es el que se solapa para formar el enlace. Los orbitales <b>p que no se hibridan</b> (en verde) son los que forman los enlaces π. Los orbitales de los libros son una representación: muestran la región donde es más probable encontrar al electrón.</div>
 </section>
@@ -654,7 +655,7 @@ FU.practica('prac-hib','hibridacion',8,'Practica: átomo de carbono e hibridaci�
       .catch(function(){m.textContent='No se pudo cargar el modelo 3D; usa las animaciones de abajo.';});}
   var ref=document.getElementById('promocion')||sec;
   if(window.IntersectionObserver&&!ahorro){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();cargar();}},{rootMargin:'500px'});io.observe(ref);}
-  else{sec.hidden=false;var b=document.createElement('button');b.type='button';b.className='btn-sm prim';b.textContent='Cargar el modelo 3D';b.addEventListener('click',function(){b.remove();cargar();});sec.appendChild(b);}
+  else{sec.hidden=false;var b=document.createElement('button');b.type='button';b.className='btn-sm prim';b.textContent='Cargar el modelo 3D (≈ 1 MB)';b.addEventListener('click',function(){b.remove();cargar();});sec.appendChild(b);}
 })();
 </script>
 <script src="simx.js?v=97"></script>

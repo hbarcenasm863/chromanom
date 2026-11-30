@@ -7,6 +7,12 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-11-30 (230) — Pendientes de la auditoría: peso y licencia en la hibridación 3D
+
+`carbono.html`: el botón de carga manual avisa el peso (≈ 1 MB), la etiqueta de nivel pasa al final de la sección y se menciona la licencia MIT de three.js.
+
+---
+
 ## 2026-11-30 (229) — Pendientes: geometría de ácidos y amidas, fórmulas, nivel por sección, inclinación táctil
 
 - **`mol3d-embed.js`:** C–O sencillo de ácidos y ésteres a ≈1,34–1,36 Å (antes 1,43) y N de amida **plano** (ángulos ≈120°); sin cambios en el resto (81 moléculas de referencia).
