@@ -115,7 +115,7 @@ var PISTA={
  'Cicloalcanos':'Los anillos pequeños fuerzan ángulos menores de 109,5° (tensión). El ciclohexano se pliega en forma de silla y casi no tiene tensión.',
  'Alquenos':'Los dos carbonos del doble enlace y sus 4 sustituyentes están en un mismo plano (ángulos cercanos a 120°). No hay giro libre: por eso existen cis y trans.',
  'Alquinos':'Los carbonos del triple enlace y sus vecinos quedan en línea recta (180°).',
- 'Aromáticos':'Los 6 carbonos del anillo y sus sustituyentes están en un mismo plano. Todos los enlaces C–C del benceno miden casi lo mismo (≈1,40 Å).',
+ 'Aromáticos':'Los 6 carbonos del anillo y los átomos unidos directamente a él están en un mismo plano. En el benceno todos los enlaces C–C miden casi lo mismo (≈1,40 Å).',
  'Alcoholes':'El carbono que lleva el OH es tetraédrico y el ángulo C–O–H es cercano a 109°, no 180°: el oxígeno tiene dos pares libres.',
  'Aldehídos':'El carbono del grupo C=O es trigonal plano (≈120°).',
  'Cetonas':'El carbono del C=O es trigonal plano (≈120°) y sus dos vecinos están en su mismo plano.',
@@ -123,9 +123,9 @@ var PISTA={
  'Ésteres':'El grupo éster es plano; los demás carbonos son tetraédricos.',
  'Éteres':'El oxígeno forma un ángulo C–O–C cercano a 110°: la molécula es angular, no lineal.',
  'Aminas':'El nitrógeno es piramidal (3 enlaces y 1 par libre), con ángulos cercanos a 107–110°.',
- 'Amidas':'El grupo amida es plano: el nitrógeno comparte electrones con el C=O.',
+ 'Amidas':'El grupo amida es plano: el par libre del nitrógeno se deslocaliza hacia el C=O.',
  'Haluros':'Compara la longitud C–Cl y C–Br con C–H: los halógenos más grandes dan enlaces más largos.',
- 'Biomoléculas':'Busca el carbono central de los aminoácidos y los grupos que salen de él. En la glucosa observa el anillo en forma de silla.',
+ 'Biomoléculas':'Busca el carbono central de los aminoácidos y los grupos que salen de él (aquí están neutros; en el agua forman un zwitterión). En la glucosa observa el anillo en forma de silla.',
  'Isomería':'Los dos enantiómeros son imágenes en espejo que no se superponen: gíralos hasta comprobarlo.'};
 var sf=document.getElementById('m3-fam'),sm=document.getElementById('m3-mol'),ficha=document.getElementById('m3-ficha'),pista=document.getElementById('m3-pista');
 fams.forEach(function(f){var o=document.createElement('option');o.value=o.textContent=f;sf.appendChild(o);});

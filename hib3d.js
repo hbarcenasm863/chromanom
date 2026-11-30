@@ -201,6 +201,7 @@ function montar(el){
     while(objs.p2.children.length)objs.p2.remove(objs.p2.children[0]);
     var ejes=m==='sp2'?[V(0,0,1)]:[V(0,1,0),V(0,0,1)];
     [-half,half].forEach(function(x){ejes.forEach(function(ax){var o=orbital('p',ax,C.p,C.p2,0.6,'Orbital p sin hibridar');o.position.set(x,0,0);objs.p2.add(o);objs.p2.add((function(){var e=electron(ax.clone().multiplyScalar(1.0));e.position.add(V(x,0,0));return e;})());});});
+    objs.p2.children.forEach(function(c){if(c.isGroup){fijar(c,0.6*(1-0.7*ca));}else c.visible=ca<0.5;});
     if(objs.esob)objs.esob.visible=false;
     // átomos de H
     enl.atomos.forEach(function(h){var c=h.userData.c,d=h.userData.local||h.userData.dir;var base0=V(c*half,0,0);

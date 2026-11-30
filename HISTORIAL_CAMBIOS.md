@@ -7,6 +7,18 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-11-30 (228) — Auditoría de química orgánica aplicada
+
+Un agente experto en química orgánica auditó la hibridación 3D, el visor de moléculas y el Constructor. Sin errores críticos (las 86 preguntas del Constructor coinciden con su estructura). Se corrigió:
+- **`mol3d-embed.js`** (vista 3D del Constructor): los enlaces O–H y N–H salían de 1,50 Å (clave de la tabla al revés; ahora 0,96 y 1,01 Å); los anillos aromáticos no convergían (ahora se relaja primero sin planaridad y luego con ella: C–C 1,40 Å, C–H 1,09 Å); el ciclohexano sale en **silla** (diedros ≈ ±55°) en vez de torcido.
+- **`juego.html`:** explicaciones automáticas falsas (éteres «sin grupo funcional», fenol «alcohol», anilina, halobencenos) reemplazadas por explicaciones propias; quitados paréntesis de fórmula en isopropilbenceno y la «simetría D₃ₕ»; el mensaje dice «Geometría de los carbonos».
+- **`carbono.html`:** «con la forma que traen los libros (calculada con la función angular real)»; en el paso 4 de `hib3d.js` los p verdes se atenúan cuando aparece la nube π.
+- **`moleculas3d.html`:** pistas de aromáticos (átomos unidos directamente al anillo), amidas (el par libre del N se deslocaliza) y aminoácidos neutros (zwitterión en agua).
+- `sw.js` v131.
+Pendiente: quedan fórmulas con paréntesis en otras explicaciones de `juego.html` (las convierte `fxAuto`, pero la regla pide reescribirlas); C–O de ácidos y ésteres a 1,34 Å; planaridad de la amida; estereoquímica.
+
+---
+
 ## 2026-11-30 (227) — Auditoría MEN, didáctica y accesibilidad aplicada (ChromaNom)
 
 Un agente experto (MEN, Mayer, accesibilidad) auditó lo 3D de los tres sitios. En ChromaNom se aplicó: se quitó el emoji 🧊 (Emoji 12, sale como rectángulo negro en Windows) del juego, del menú y del botón de carga; se oculta el enlace «Hibridación en 3D» del índice cuando el equipo no tiene WebGL; `mol3d.js` ya no atrapa el desplazamiento de la página (solo Ctrl + rueda acerca; copia igual en IonNom); botones de los visores a 44 px; la sección de hibridación 3D tiene palabras clave, dos chequeos con explicación y la nota «Modelos 3D de elaboración propia (Blender)». `sw.js` v130.

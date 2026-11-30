@@ -11,8 +11,8 @@
 var VAL={C:4,O:2,N:3,Cl:1,Br:1,F:1,I:1,H:1,S:2};
 var VDW={H:1.2,C:1.7,O:1.52,N:1.55,Cl:1.75,Br:1.85,F:1.47,I:1.98,S:1.8};
 var LONG={ // longitud de enlace por pareja y orden (Å)
-  'C-C':[1.54,1.34,1.20,1.40],'C-H':[1.09],'C-O':[1.43,1.22],'C-N':[1.47,1.28,1.16,1.38],'O-H':[0.96],'N-H':[1.01],
-  'C-Cl':[1.77],'C-Br':[1.94],'C-F':[1.35],'C-I':[2.14],'C-S':[1.82,1.60],'N-O':[1.40,1.21],'O-O':[1.48],'N-N':[1.45,1.25],'S-H':[1.34]
+  'C-C':[1.54,1.34,1.20,1.40],'C-H':[1.09],'C-O':[1.43,1.22],'C-N':[1.47,1.28,1.16,1.38],'H-O':[0.96],'H-N':[1.01],
+  'C-Cl':[1.77],'C-Br':[1.94],'C-F':[1.35],'C-I':[2.14],'C-S':[1.82,1.60],'N-O':[1.40,1.21],'O-O':[1.48],'N-N':[1.45,1.25],'H-S':[1.34]
 };
 function lon(a,b,o){
   var k=[a,b].sort(function(x,y){return x==='C'?-1:y==='C'?1:x<y?-1:1;}).join('-'),t=LONG[k];
@@ -42,6 +42,17 @@ function desdeGrafo(G){
     var o=0,dob=0,ar=false;B.forEach(function(b){if(b[0]===k||b[1]===k){if(b[2]===3)o=3;if(b[2]===2)dob++;if(b[2]===1.5)ar=true;}});
     if(o===3||dob>=2)return 1;if(dob===1||ar)return 2;return 3;});
   var ANG=A.map(function(a,k){return hib[k]===1?180:hib[k]===2?120:a.el==='O'?104.5:a.el==='N'?107:109.5;});
+  // anillo más pequeño (para colocar un polígono regular cuando no hay dibujo en 2D)
+  var anillo=null;
+  (function(){
+    for(var m=0;m<B.length&&!anillo;m++){
+      var u=B[m][0],w=B[m][1];if(u>=n0||w>=n0)continue;
+      var prev={},cola=[u];prev[u]=-1;
+      while(cola.length){var x=cola.shift();if(x===w)break;vec[x].forEach(function(y){if(y>=n0||prev[y]!==undefined||(x===u&&y===w))return;prev[y]=x;cola.push(y);});}
+      if(prev[w]!==undefined){var cam=[],c=w;while(c!==-1){cam.push(c);c=prev[c];}if(cam.length>=3&&cam.length<=8)anillo=cam;}
+    }
+  })();
+  var sillaRing=anillo&&anillo.length===6&&anillo.every(function(k){return hib[k]===3;});
   // restricciones de distancia (enlaces y 1-3)
   var D=[];
   B.forEach(function(b){D.push([b[0],b[1],lon(A[b[0]].el,A[b[1]].el,b[2]),1]);});
@@ -49,7 +60,7 @@ function desdeGrafo(G){
   for(i=0;i<N;i++){var v=vec[i];
     for(var p=0;p<v.length;p++)for(var q=p+1;q<v.length;q++){
       var a=v[p],c=v[q],l1=lon(A[i].el,A[a].el,conec[i+'_'+a]),l2=lon(A[i].el,A[c].el,conec[i+'_'+c]),t=ANG[i]*Math.PI/180;
-      D.push([a,c,Math.sqrt(l1*l1+l2*l2-2*l1*l2*Math.cos(t)),hib[i]===1?3:0.6]);}}
+      D.push([a,c,Math.sqrt(l1*l1+l2*l2-2*l1*l2*Math.cos(t)),hib[i]===1?3:(sillaRing&&anillo.indexOf(i)>=0?2.5:0.6)]);}}
   // pares a 3 o más enlaces: repulsión
   var dist=[];for(i=0;i<N;i++){dist.push(new Array(N).fill(99));dist[i][i]=0;}
   B.forEach(function(b){dist[b[0]][b[1]]=dist[b[1]][b[0]]=1;});
@@ -66,16 +77,6 @@ function desdeGrafo(G){
   var esc=1;
   if(tieneXY&&B.length){var ls=[];B.forEach(function(b){if(b[0]<n0&&b[1]<n0)ls.push(Math.hypot(A[b[0]].x-A[b[1]].x,A[b[0]].y-A[b[1]].y));});
     ls.sort(function(a,b){return a-b;});var med=ls.length?ls[Math.floor(ls.length/2)]:0;esc=med>1?1.45/med:1;}
-  // anillo más pequeño (para colocar un polígono regular cuando no hay dibujo en 2D)
-  var anillo=null;
-  (function(){
-    for(var m=0;m<B.length&&!anillo;m++){
-      var u=B[m][0],w=B[m][1];if(u>=n0||w>=n0)continue;
-      var prev={},cola=[u];prev[u]=-1;
-      while(cola.length){var x=cola.shift();if(x===w)break;vec[x].forEach(function(y){if(y>=n0||prev[y]!==undefined||(x===u&&y===w))return;prev[y]=x;cola.push(y);});}
-      if(prev[w]!==undefined){var cam=[],c=w;while(c!==-1){cam.push(c);c=prev[c];}if(cam.length>=3&&cam.length<=8)anillo=cam;}
-    }
-  })();
   function inicio(semilla){
     var X=new Float64Array(3*N),s=semilla;
     function rnd(){s=(s*1664525+1013904223)%4294967296;return s/4294967296-.5;}
@@ -87,6 +88,7 @@ function desdeGrafo(G){
         var px=anillo.indexOf(pr0),Rr=1.45/(2*Math.sin(Math.PI/anillo.length)),tb=2*Math.PI*px/anillo.length,sg=(cuenta[pr0]=(cuenta[pr0]||0)+1)%2?1:-1,extra=(i>=n0?0.7:1.4);
         X[3*i]=(Rr+extra)*Math.cos(tb);X[3*i+1]=(Rr+extra)*Math.sin(tb);X[3*i+2]=(A[pr0].nh>1||vec[pr0].length>3)?sg*0.9:rnd()*0.2;}
       else if(i>=n0){var pa=A[i].padre;X[3*i]=X[3*pa]+rnd()*1.6;X[3*i+1]=X[3*pa+1]+rnd()*1.6;X[3*i+2]=X[3*pa+2]+rnd()*1.6;}
+      else if(tieneXY&&sillaRing&&anillo.indexOf(i)>=0){X[3*i]=(A[i].x-cx)*esc;X[3*i+1]=(A[i].y-cy)*esc;X[3*i+2]=(anillo.indexOf(i)%2?0.45:-0.45);}
       else if(anillo&&anillo.indexOf(i)>=0){var ia=anillo.indexOf(i),R=1.45/(2*Math.sin(Math.PI/anillo.length)),ta=2*Math.PI*ia/anillo.length;X[3*i]=R*Math.cos(ta);X[3*i+1]=R*Math.sin(ta);X[3*i+2]=rnd()*0.2;}
       else{X[3*i]=rnd()*n0*0.8;X[3*i+1]=rnd()*n0*0.8;X[3*i+2]=rnd()*n0*0.8;}
     }
@@ -133,6 +135,7 @@ function desdeGrafo(G){
   var intentos=tieneXY?4:10;
   for(var s=0;s<intentos;s++){var X=inicio(12345+s*7919),E;
     if(!tieneXY&&!anillo){for(i=0;i<N;i++)X[3*i+2]=0;relajar(X,true);var sj=s*31+5;for(i=0;i<N;i++){sj=(sj*1664525+1013904223)%4294967296;X[3*i+2]+=(sj/4294967296-.5)*0.6;}}
+    if(PL.length){var PLg=PL;PL=[];relajar(X,false);PL=PLg;}   // primero sin planaridad y luego con ella: así no se atasca
     E=relajar(X,false);if(E<mE){mE=E;mejor=X;}if(mE<0.02)break;}
   // pasar a salida
   var out=[];for(i=0;i<N;i++)out.push([A[i].el,Math.round(mejor[3*i]*100)/100,Math.round(mejor[3*i+1]*100)/100,Math.round(mejor[3*i+2]*100)/100]);
