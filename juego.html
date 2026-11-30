@@ -768,15 +768,14 @@ select.modal-input{appearance:none;background-image:url("data:image/svg+xml,%3Cs
 .bld-btn.erase-btn{color:#c0392b}.bld-btn.erase-btn.active{background:#c0392b;border-color:#c0392b;color:#fff}
 .bld-sep{width:1px;height:20px;background:var(--brd);margin:0 2px}
 .bld-dual{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
-@media(min-width:900px){.bld-dual{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
 .bld3d{border:1.5px solid var(--brd);border-radius:var(--r);background:var(--surf);overflow:hidden}
 .bld3d-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:8px 12px;font-size:.82rem;border-bottom:1.5px solid var(--brd)}
 .bld3d-f{font-family:'JetBrains Mono',monospace;font-weight:700}
-.bld3d-box{height:300px}
+.bld3d-box{height:280px}
 .bld3d-box.m3dv{border:0;border-radius:0}
 .bld3d-msg{padding:8px 12px;font-size:.76rem;color:var(--dim);line-height:1.5}
 .bld3d-msg.warn{color:#b91c1c;font-weight:600}
-.build-canvas{width:100%;height:260px;display:block;background:#fafaf8;border:1.5px solid var(--brd);border-top:none;border-radius:0 0 var(--r) var(--r);cursor:crosshair}
+.build-canvas{width:100%;height:320px;display:block;background:#fafaf8;border:1.5px solid var(--brd);border-top:none;border-radius:0 0 var(--r) var(--r);cursor:crosshair}
 /* Cuadrícula de 2 columnas para las pantallas de selección de grupo
    (grupo funcional / constructor por familia / reacciones por grupo).
    Reemplaza al viejo <details> colapsado: ahora cada opción vive en su
@@ -4574,6 +4573,12 @@ function bldRender(){
       inner+=`<line x1="${a.x-nx*s}" y1="${a.y-ny*s}" x2="${b.x-nx*s}" y2="${b.y-ny*s}" stroke="#555" stroke-width="1.5"/>`;
     }
   });
+  // zonas de toque de los enlaces (encima de los trazos, debajo de los átomos)
+  bldBonds.forEach(bd=>{
+    const a=bldAtoms.find(x=>x.id===bd.f),b=bldAtoms.find(x=>x.id===bd.t);
+    if(!a||!b)return;
+        inner+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="18" stroke-linecap="round" class="bld-bond" data-bid="${bd.id}" style="cursor:pointer"/>`;
+  });
   // Benzene delocalization circles (between bonds and atoms)
   bldRingCircles.forEach(rc=>{
     inner+=`<circle cx="${rc.cx}" cy="${rc.cy}" r="${rc.r}" fill="none" stroke="#555" stroke-width="1.8" opacity=".65" pointer-events="none"/>`;
@@ -4599,6 +4604,9 @@ function bldRender(){
   sv.innerHTML=inner;
   sv.querySelectorAll('.bld-atom').forEach(el=>{
     el.addEventListener('click',e=>{e.stopPropagation();bldClickAtom(+el.dataset.aid);});
+  });
+  sv.querySelectorAll('.bld-bond').forEach(el=>{
+    el.addEventListener('click',e=>{e.stopPropagation();bldClickBond(+el.dataset.bid);});
   });
   bld3dProgramar();
 }
@@ -4638,6 +4646,17 @@ function bldClickBg(e){
   bldPush();
   bldAtoms.push({id:bldNid++,x,y,el:bldTool});
   bldRender();
+}
+
+// Tocar un enlace: con ─ ═ ≡ cambia su orden (si ya tiene ese orden, pasa al siguiente); con 🗑 lo borra
+function bldClickBond(bid){
+  if(answered)return;
+  const b=bldBonds.find(x=>x.id===bid);if(!b)return;
+  if(bldTool==='del'){bldPush();bldBonds=bldBonds.filter(x=>x.id!==bid);bldBondSrc=null;bldRender();return;}
+  if(['bond1','bond2','bond3'].includes(bldTool)){
+    const o=+bldTool.replace('bond','');
+    bldPush();b.o=(b.o===o)?(o%3)+1:o;bldBondSrc=null;bldRender();
+  }
 }
 
 function bldClickAtom(aid){
@@ -4809,7 +4828,7 @@ function buildBuild(q){
     </div>
     <svg id="bld-svg" class="build-canvas" onclick="bldClickBg(event)"></svg>
     <div style="font-size:.67rem;color:var(--dim);padding:5px 10px;background:var(--surf);border:1.5px solid var(--brd);border-top:none;border-radius:0 0 var(--r) var(--r)">
-      <b>C/O/N/Cl/Br/F/I</b>: clic en lienzo para añadir átomo &nbsp;·&nbsp; <b>⬡Bz/C6/C5/C4</b>: clic para colocar anillo &nbsp;·&nbsp; <b>─ ═ ≡</b>: clic en dos átomos para enlazar o cambiar orden &nbsp;·&nbsp; <b>✋</b>: arrastra un átomo &nbsp;·&nbsp; <b>🗑</b>: elimina átomo y sus enlaces &nbsp;·&nbsp; <b>↩</b> Ctrl+Z deshacer &nbsp;·&nbsp; un átomo en <span style="color:#dc2626;font-weight:700">rojo</span> tiene demasiados enlaces
+      <b>C/O/N/Cl/Br/F/I</b>: clic en lienzo para añadir átomo &nbsp;·&nbsp; <b>⬡Bz/C6/C5/C4</b>: clic para colocar anillo &nbsp;·&nbsp; <b>─ ═ ≡</b>: clic en dos átomos para enlazar, o <b>clic sobre un enlace</b> para cambiar su orden &nbsp;·&nbsp; <b>✋</b>: arrastra un átomo &nbsp;·&nbsp; <b>🗑</b>: elimina átomo y sus enlaces &nbsp;·&nbsp; <b>↩</b> Ctrl+Z deshacer &nbsp;·&nbsp; un átomo en <span style="color:#dc2626;font-weight:700">rojo</span> tiene demasiados enlaces
     </div>
   </div>
   <div class="bld3d" id="bld-3d">

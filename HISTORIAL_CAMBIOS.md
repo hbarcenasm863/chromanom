@@ -7,6 +7,25 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-11-30 (226) — Hibridación en 3D con orbitales de Blender y mejoras al Constructor Molecular
+
+### Contexto
+El docente pidió arreglar lo detectado en el Constructor Molecular y darle a la explicación de la hibridación el mismo nivel que a la célula de BioNom (modelos hechos en Blender), y luego auditar.
+
+### Cambios
+- **`herramientas/blender/hibridacion.py`** (nuevo) → **`hib3d-datos.js`** (generado): orbitales s, p, sp, sp² y sp³ como superficies de revolución con la **función angular real** (p: √3·cosθ; sp^n: (1+√(3n)·cosθ)/√(1+n)), con sus dos fases por separado (lóbulo grande y lóbulo pequeño de atrás), más el huso del enlace σ y el lóbulo de la nube π.
+- **`hib3d.js`** (nuevo) y **`vendor/three.min.js`** (three.js r149): visor con cuatro pasos: 1) el átomo de carbono (2s y tres 2p con sus electrones), 2) promoción del electrón (animada), 3) hibridación sp³, sp² o sp (los orbitales puros se encogen y nacen los híbridos; quedan los p sin hibridar en verde) y 4) formación de los enlaces con metano, eteno y etino (los átomos de H o el otro carbono se acercan, aparecen los husos σ y las nubes π, y se cuenta σ y π). Se puede girar, acercar, y tocar un orbital para ver su nombre. Mismos colores de la página.
+- **`carbono.html`**: sección nueva «La hibridación del carbono en 3D» (carga perezosa, solo con WebGL y sin ahorro de datos); las animaciones anteriores se conservan debajo como respaldo.
+- **`juego.html` (Constructor)**: se puede **tocar un enlace** para cambiar su orden (con ─ ═ ≡; si ya lo tiene, pasa al siguiente) o borrarlo con 🗑; el lienzo es más alto (320 px) y la vista 3D queda siempre debajo (antes, en el ancho del juego, la barra se apretaba).
+- `sw.js`: `chromanom-v129`.
+
+### Pendiente
+- Cis/trans y enantiómeros siguen sin distinguirse al verificar; no se agregaron plantillas de grupos (−OH, −COOH): se dejaron fuera a propósito para que el estudiante dibuje cada átomo.
+- Las formas de los orbitales son las de los libros (potencia 3 de la función angular), no la densidad real; el texto de la página lo aclara.
+- Probado con Playwright (escritorio y celular simulado), no en un celular real.
+
+---
+
 ## 2026-11-30 (225) — Constructor Molecular: vista 3D de lo que dibuja el estudiante y revisión de controles y preguntas
 
 ### Contexto

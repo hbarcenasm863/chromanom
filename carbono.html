@@ -79,6 +79,7 @@
 <nav class="toc" aria-label="Secciones de la página">
   <a href="#atomo">El átomo de carbono</a>
   <a href="#promocion">Promoción e hibridación</a>
+  <a href="#hib3d">Hibridación en 3D</a>
   <a href="#mezcla">Los orbitales se mezclan</a>
   <a href="#formas">sp³, sp² y sp en 3D</a>
   <a href="#enlaces">Enlaces σ y π</a>
@@ -144,6 +145,16 @@
   </div>
   <div class="key">🔑 <b>Hibridar</b> es «mezclar» orbitales de distinta forma y energía (el 2s y uno, dos o tres 2p) para obtener orbitales <b>nuevos e iguales</b> entre sí. El número de orbitales híbridos es igual al número de orbitales que se mezclan.</div>
   <div class="key" style="border-left-color:#7c3aed;background:#f5f3ff">🧩 <b>Dos palabras que vas a usar desde ya:</b> un enlace <b>σ (sigma)</b> se forma cuando dos orbitales se solapan <b>de frente</b>, en la línea que une los átomos: todo enlace sencillo es σ. Un enlace <b>π (pi)</b> se forma cuando dos orbitales p sin hibridar se solapan <b>de lado</b>: aparece en los dobles y triples enlaces. Más abajo los estudias en detalle.</div>
+</section>
+
+<!-- ═══════════════ 2a. HIBRIDACIÓN EN 3D (Blender) ═══════════════ -->
+<section class="sec" id="hib3d" hidden>
+  <div class="sec-kicker">Modelo 3D · paso a paso</div>
+  <h2>La hibridación del carbono en 3D</h2>
+  <p>Sigue la historia completa con orbitales dibujados con su forma real: <b>1)</b> el átomo de carbono, <b>2)</b> la promoción de un electrón, <b>3)</b> la mezcla de orbitales (hibridación) y <b>4)</b> la formación de los enlaces <b style="color:#b45309">σ</b> y <b style="color:#7e22ce">π</b>. Arrastra para girar, pellizca para acercar y toca un orbital para ver su nombre.</p>
+  <div id="hib3d-box" data-pantalla="Hibridación 3D"></div>
+  <div id="hib3d-msg" class="lab-msg" hidden></div>
+  <div class="key">🔑 Cada orbital híbrido tiene un <b>lóbulo grande</b> y uno <b>muy pequeño</b> detrás. El grande es el que se solapa para formar el enlace. Los orbitales <b>p que no se hibridan</b> (en verde) son los que forman los enlaces π. Los orbitales de los libros son una representación: muestran la región donde es más probable encontrar al electrón.</div>
 </section>
 
 <!-- ═══════════════ 2b. MEZCLA DE ORBITALES EN 3D ═══════════════ -->
@@ -602,10 +613,29 @@ FU.practica('prac-hib','hibridacion',8,'Practica: átomo de carbono e hibridaci�
 <script src="fx-libro.js?v=97"></script>
 <script src="site-ui.js?v=98"></script>
 <script src="calidad.js?v=97"></script>
-<script>window.PANTALLA_EXTRA=['.lab'];</script>
+<script>window.PANTALLA_EXTRA=['#hib3d-box','.lab'];</script>
 <script src="fotos-datos.js?v=97"></script>
 <script src="fotos.js?v=97"></script>
 <script src="pantalla.js?v=97"></script>
+<script>
+/* Hibridación 3D: se carga solo al acercarse a la sección (three.js + orbitales hechos en Blender) y si el equipo tiene WebGL */
+(function(){
+  var sec=document.getElementById('hib3d');if(!sec)return;
+  var gl=false;try{var c=document.createElement('canvas');gl=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){}
+  if(!gl)return;
+  var ahorro=navigator.connection&&navigator.connection.saveData;
+  function js(src){return new Promise(function(ok,mal){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){mal();};document.head.appendChild(s);});}
+  var hecho=false;
+  function cargar(){if(hecho)return;hecho=true;
+    var m=document.getElementById('hib3d-msg');m.hidden=false;m.textContent='Cargando el modelo 3D… (se descarga una sola vez)';sec.hidden=false;
+    js('vendor/three.min.js?v=1').then(function(){return js('hib3d-datos.js?v=1');}).then(function(){return js('hib3d.js?v=1');})
+      .then(function(){m.hidden=true;HIB3D.montar(document.getElementById('hib3d-box'));})
+      .catch(function(){m.textContent='No se pudo cargar el modelo 3D; usa las animaciones de abajo.';});}
+  var ref=document.getElementById('promocion')||sec;
+  if(window.IntersectionObserver&&!ahorro){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();cargar();}},{rootMargin:'500px'});io.observe(ref);}
+  else{sec.hidden=false;var b=document.createElement('button');b.type='button';b.className='btn-sm prim';b.textContent='🧊 Cargar el modelo 3D';b.addEventListener('click',function(){b.remove();cargar();});sec.appendChild(b);}
+})();
+</script>
 <script src="simx.js?v=97"></script>
 <script src="narracion.js?v=97"></script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
