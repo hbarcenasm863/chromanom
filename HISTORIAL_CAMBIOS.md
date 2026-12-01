@@ -7,6 +7,13 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-01 (232) — Se quita la hibridación 3D: se conservan las animaciones clásicas
+
+**Contexto.** El docente decidió dejar solo las animaciones anteriores de la hibridación («estaban muy bien hechas»).
+**Cambios.** Se eliminó de `carbono.html` la sección «Para girar y explorar: la hibridación en 3D» (con sus palabras clave, sus chequeos y su cargador) y el enlace del índice, y se borraron `hib3d.js`, `hib3d-datos.js`, `herramientas/blender/hibridacion.py` y `vendor/three.min.js` (nada más lo usaba en ChromaNom). Quedan intactas las animaciones SVG (promoción, mezcla de orbitales, formas, enlaces σ y π) y el reto. `moleculas3d.html` y el visor del Constructor no cambian. El código quitado sigue en el historial de git (commits de 2026-11-30). `sw.js` v135.
+
+---
+
 ## 2026-12-01 (231) — Las animaciones clásicas de hibridación vuelven a ser la explicación principal
 
 **Contexto.** El docente comparó y dijo que, aunque el modelo 3D de Blender es más detallado, se veía mejor la animación anterior (SVG) de la hibridación: más limpia y fácil de leer.
