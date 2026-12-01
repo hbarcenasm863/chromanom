@@ -7,6 +7,14 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-01 (231) — Las animaciones clásicas de hibridación vuelven a ser la explicación principal
+
+**Contexto.** El docente comparó y dijo que, aunque el modelo 3D de Blender es más detallado, se veía mejor la animación anterior (SVG) de la hibridación: más limpia y fácil de leer.
+**Cambios.** La sección «La hibridación del carbono en 3D» pasó de estar antes de las animaciones a estar **después de ellas** (antes del reto) y se presenta como complemento «Para girar y explorar»; el enlace del índice se movió. Se limpió el modelo 3D para parecerse a las animaciones: lóbulos más esbeltos (potencia 5 de la función angular en `hibridacion.py`), colores planos de la página (sp³ turquesa, sp² violeta, sp naranja; p verde; s azul), sin brillo, ejes x-y-z punteados, electrones y átomos de H más pequeños, híbridos más tenues en el paso de enlaces. `sw.js` v134, `?v=2`.
+**Pendiente.** El paso de enlaces del 3D sigue más cargado que el de la animación clásica (σ y π superpuestos); se podría separar mejor las nubes π.
+
+---
+
 ## 2026-11-30 (230) — Pendientes de la auditoría: peso y licencia en la hibridación 3D
 
 `carbono.html`: el botón de carga manual avisa el peso (≈ 1 MB), la etiqueta de nivel pasa al final de la sección y se menciona la licencia MIT de three.js.

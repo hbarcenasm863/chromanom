@@ -20,7 +20,7 @@ function geo(id,i){
 var Z=new T.Vector3(0,0,1);
 function mat(color,alfa,emi){
   var tr=alfa<1;
-  return new T.MeshStandardMaterial({color:color,roughness:0.35,metalness:0.0,transparent:tr,opacity:alfa,side:T.DoubleSide,depthWrite:!tr,emissive:new T.Color(color),emissiveIntensity:emi||0.08});
+  return new T.MeshStandardMaterial({color:color,roughness:0.9,metalness:0.0,transparent:tr,opacity:alfa,side:T.DoubleSide,depthWrite:!tr,emissive:new T.Color(color),emissiveIntensity:emi||0.1});
 }
 /* Un orbital: grupo con sus dos fases. dir: dirección del lóbulo grande. */
 function orbital(tipo,dir,col,col2,alfa,etq){
@@ -36,7 +36,8 @@ function fijar(g,a){g.traverse(function(x){if(x.isMesh){x.material.opacity=a*(x.
 var V=function(x,y,z){return new T.Vector3(x,y,z);};
 var TETRA=[V(1,1,1),V(1,-1,-1),V(-1,1,-1),V(-1,-1,1)].map(function(v){return v.normalize();});
 function plano(grados){var a=grados*Math.PI/180;return V(Math.cos(a),Math.sin(a),0);}
-var C={s:'#2563eb',p:'#15803d',p2:'#6ee7a0',h:'#6b7280',h2:'#d1d5db',sig:'#d99a1a',pi:'#8b3fd0',pi2:'#c9a4ee',e:'#ffd23f',H:'#60a5fa'};
+var HC={sp3:'#0f766e',sp2:'#7c3aed',sp:'#c2410c'};
+var C={s:'#2563eb',p:'#15803d',p2:'#15803d',h:'#6b7280',h2:'#9ca3af',sig:'#d99a1a',pi:'#8b3fd0',pi2:'#c9a4ee',e:'#ffd23f',H:'#60a5fa'};
 
 var PASOS=['El átomo de carbono','Promoción del electrón','Hibridación','Formación de los enlaces'];
 var MOLS={sp3:{n:'Metano CH₄',h:'sp³'},sp2:{n:'Eteno CH₂=CH₂',h:'sp²'},sp:{n:'Etino HC≡CH',h:'sp'}};
@@ -73,13 +74,14 @@ function montar(el){
   var leyenda=document.createElement('div');leyenda.className='h3d-ley';vista.appendChild(leyenda);
 
   /* ── escena ── */
+  function ejes(){var g=new T.Group();[[1,0,0,'#f97316'],[0,1,0,'#2563eb'],[0,0,1,'#16a34a']].forEach(function(a){var pts=[new T.Vector3(-a[0]*6,-a[1]*6,-a[2]*6),new T.Vector3(a[0]*6,a[1]*6,a[2]*6)];var l=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineDashedMaterial({color:a[3],dashSize:0.3,gapSize:0.25,transparent:true,opacity:0.55}));l.computeLineDistances();g.add(l);});return g;}
   function limpiar(){while(raiz.children.length){var o=raiz.children[0];raiz.remove(o);o.traverse(function(x){if(x.material)x.material.dispose();if(x.geometry&&!x.userData.compartida&&!x.geometry.attributes.position.userData)x.geometry.dispose&&0;});}objs={};}
   function esfera(r,col,alfa,etq,emi){var m=new T.Mesh(new T.SphereGeometry(r,24,16),mat(col,alfa,emi));m.userData={etq:etq,propia:true};return m;}
-  function electron(pos){var e=esfera(0.13,C.e,1,'Electrón',0.9);e.position.copy(pos);e.renderOrder=5;e.material.depthWrite=true;return e;}
+  function electron(pos){var e=esfera(0.09,C.e,1,'Electrón',0.9);e.position.copy(pos);e.renderOrder=5;e.material.depthWrite=true;return e;}
   function add(id,o){objs[id]=o;raiz.add(o);return o;}
 
   function armar(){
-    limpiar();var p=est.paso,m=est.mol;
+    limpiar();var p=est.paso,m=est.mol;raiz.add(ejes());
     bMol.forEach(function(b,i){var k=['sp3','sp2','sp'][i];b.classList.toggle('on',k===m);});
     fMol.hidden=p<2;
     if(p<=1){
@@ -96,7 +98,7 @@ function montar(el){
       add('px',orbital('p',V(1,0,0),C.p,C.p2,0.6,'Orbital 2px'));add('py',orbital('p',V(0,1,0),C.p,C.p2,0.6,'Orbital 2py'));add('pz',orbital('p',V(0,0,1),C.p,C.p2,0.6,'Orbital 2pz'));
       var nu2=esfera(0.2,'#334155',1,'Núcleo del carbono');nu2.material.depthWrite=true;add('nu',nu2);
       add('hib',new T.Group());
-      dirs.forEach(function(d,i){var o=orbital(tipo,d,C.h,C.h2,0.82,'Orbital híbrido '+MOLS[m].h);objs.hib.add(o);var e=electron(d.clone().multiplyScalar(1.15));e.userData.hib=1;objs.hib.add(e);});
+      dirs.forEach(function(d,i){var cc=p===2?HC[m]:C.h;var o=orbital(tipo,d,cc,cc,p===2?0.8:0.5,'Orbital híbrido '+MOLS[m].h);objs.hib.add(o);var e=electron(d.clone().multiplyScalar(0.95));e.userData.hib=1;objs.hib.add(e);});
       objs.hib.userData.dirs=dirs;
       add('eh',new T.Group());
       if(p===3)montarEnlace();
@@ -109,7 +111,7 @@ function montar(el){
   var enl=null;
   function montarEnlace(){
     var m=est.mol,e={atomos:[],sig:[],pi:[],cs:[]};
-    function hatom(dir,dist){var g=new T.Group(),s=esfera(0.78,C.H,0.38,'Orbital 1s del hidrógeno');s.userData.hidr=1;g.add(s);var n=esfera(0.12,'#e5e7eb',1,'Núcleo del H');n.material.depthWrite=true;g.add(n);g.add(electron(V(0,0,0.0)));g.userData={dir:dir,dist:dist,tipo:'H'};raiz.add(g);e.atomos.push(g);return g;}
+    function hatom(dir,dist){var g=new T.Group(),s=esfera(0.6,C.H,0.28,'Orbital 1s del hidrógeno');s.userData.hidr=1;g.add(s);var n=esfera(0.12,'#e5e7eb',1,'Núcleo del H');n.material.depthWrite=true;g.add(n);g.add(electron(V(0,0,0.0)));g.userData={dir:dir,dist:dist,tipo:'H'};raiz.add(g);e.atomos.push(g);return g;}
     function huso(color,etq){var g=new T.Mesh(geo('sigma',0),mat(color,0.75,0.25));g.userData={etq:etq};g.renderOrder=4;raiz.add(g);return g;}
     function nube(color,etq){var g=new T.Mesh(geo('pi',0),mat(color,0.7,0.2));g.userData={etq:etq};g.renderOrder=4;raiz.add(g);return g;}
     if(m==='sp3'){
@@ -155,7 +157,7 @@ function montar(el){
       // los p que no se hibridan se quedan en verde con su electrón
       objs.hib.children.forEach(function(c){
         if(c.userData.hib){c.visible=mix>0.7;return;}
-        var a=Math.max(0.0,Math.min(1,(mix-0.05)/0.95));c.scale.setScalar(0.25+0.75*smooth(a));fijar(c,0.82*a);
+        var a=Math.max(0.0,Math.min(1,(mix-0.05)/0.95));c.scale.setScalar(0.25+0.75*smooth(a));fijar(c,(est.paso===2?0.8:0.5)*a);
       });
       objs.eh.clear&&objs.eh.clear();
       // electrones de los p sin hibridar

@@ -27,7 +27,7 @@ def region(tipo, L, positiva, N=44, M=36):
     bm = bmesh.new(); filas = []
     for i in range(N + 1):
         th = a + (b - a) * i / N
-        r = L * (abs(fun(tipo, th)) / f0) ** 3
+        r = L * (abs(fun(tipo, th)) / f0) ** 5
         fila = []
         for j in range(M):
             ph = 2 * math.pi * j / M
@@ -63,7 +63,7 @@ def guardar(id_, partes):
     ORB[id_] = out
 
 # Orbitales: lóbulo largo L; fase + (azul) y fase − (rojo)
-for tipo, L in (('p', 1.7), ('sp3', 2.0), ('sp2', 2.0), ('sp', 2.0)):
+for tipo, L in (('p', 1.9), ('sp3', 2.2), ('sp2', 2.2), ('sp', 2.2)):
     pos = a_malla(region(tipo, L, True))
     neg = a_malla(region(tipo, L, False))
     if tipo == 'p':

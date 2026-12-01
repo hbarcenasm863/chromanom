@@ -79,10 +79,10 @@
 <nav class="toc" aria-label="Secciones de la página">
   <a href="#atomo">El átomo de carbono</a>
   <a href="#promocion">Promoción e hibridación</a>
-  <a href="#hib3d">Hibridación en 3D</a>
   <a href="#mezcla">Los orbitales se mezclan</a>
   <a href="#formas">sp³, sp² y sp en 3D</a>
   <a href="#enlaces">Enlaces σ y π</a>
+  <a href="#hib3d">Girar en 3D</a>
   <a href="#reto">Reto: ¿qué hibridación tiene?</a>
   <a href="#practica">Practica</a>
 </nav>
@@ -145,26 +145,6 @@
   </div>
   <div class="key">🔑 <b>Hibridar</b> es «mezclar» orbitales de distinta forma y energía (el 2s y uno, dos o tres 2p) para obtener orbitales <b>nuevos e iguales</b> entre sí. El número de orbitales híbridos es igual al número de orbitales que se mezclan.</div>
   <div class="key" style="border-left-color:#7c3aed;background:#f5f3ff">🧩 <b>Dos palabras que vas a usar desde ya:</b> un enlace <b>σ (sigma)</b> se forma cuando dos orbitales se solapan <b>de frente</b>, en la línea que une los átomos: todo enlace sencillo es σ. Un enlace <b>π (pi)</b> se forma cuando dos orbitales p sin hibridar se solapan <b>de lado</b>: aparece en los dobles y triples enlaces. Más abajo los estudias en detalle.</div>
-</section>
-
-<!-- ═══════════════ 2a. HIBRIDACIÓN EN 3D (Blender) ═══════════════ -->
-<section class="sec" id="hib3d" hidden>
-  <div class="sec-kicker">Modelo 3D · paso a paso</div>
-  <h2>La hibridación del carbono en 3D</h2>
-  <p>Sigue la historia completa con orbitales dibujados con la forma que traen los libros (calculada con la función angular real de cada uno): <b>1)</b> el átomo de carbono, <b>2)</b> la promoción de un electrón, <b>3)</b> la mezcla de orbitales (hibridación) y <b>4)</b> la formación de los enlaces <b style="color:#b45309">σ</b> y <b style="color:#7e22ce">π</b>. Arrastra para girar, pellizca para acercar y toca un orbital para ver su nombre.</p>
-  <div class="glos" style="margin-bottom:12px">
-    <button type="button"><b>Orbital híbrido</b><span class="hint">Toca para ver</span><span class="def">Orbital nuevo que resulta de mezclar un s con uno o más p. Tiene un lóbulo grande y uno muy pequeño.</span></button>
-    <button type="button"><b>Promoción</b><span class="hint">Toca para ver</span><span class="def">Salto de un electrón del 2s a un 2p vacío para tener 4 electrones desapareados.</span></button>
-    <button type="button"><b>Enlace σ</b><span class="hint">Toca para ver</span><span class="def">Enlace por solapamiento frontal de orbitales, sobre la línea que une los núcleos.</span></button>
-    <button type="button"><b>Enlace π</b><span class="hint">Toca para ver</span><span class="def">Enlace por solapamiento lateral de orbitales p sin hibridar, encima y debajo del eje.</span></button>
-  </div>
-  <div id="hib3d-box" data-pantalla="Hibridación 3D"></div>
-  <div id="hib3d-msg" class="lab-msg" hidden></div>
-  <p style="font-size:.85rem;opacity:.85">Modelos 3D de elaboración propia (Blender, con la función angular real de cada orbital); no son fotografías. Visor hecho con three.js (licencia MIT).</p>
-  <p style="font-size:.9rem;margin:6px 0;padding:4px 10px;background:#f1f5f9;border-radius:8px;display:inline-block"><b>Nivel:</b> 11.° · hibridación no tiene DBA propio: es <b>profundización 10.°–11.°</b>, apoyada en el estándar «Relaciono la estructura del carbono con la formación de moléculas orgánicas».</p>
-
-  <div class="chequeo-h" id="hib3d-q" aria-label="Chequeo rápido"></div>
-  <div class="key">🔑 Cada orbital híbrido tiene un <b>lóbulo grande</b> y uno <b>muy pequeño</b> detrás. El grande es el que se solapa para formar el enlace. Los orbitales <b>p que no se hibridan</b> (en verde) son los que forman los enlaces π. Los orbitales de los libros son una representación: muestran la región donde es más probable encontrar al electrón.</div>
 </section>
 
 <!-- ═══════════════ 2b. MEZCLA DE ORBITALES EN 3D ═══════════════ -->
@@ -256,6 +236,26 @@
     </tbody></table></div>
   <div class="warn">⚠️ <b>Cuenta bien los σ:</b> en el eteno (CH₂=CH₂) hay 4 enlaces C−H + 1 σ del doble enlace = <b>5 σ</b>, y <b>1 π</b>. En el etino (HC≡CH): 2 C−H + 1 σ = <b>3 σ</b> y <b>2 π</b>.</div>
   <div class="key">🔑 <b>Regla rápida para saber la hibridación:</b> cuenta cuántos átomos están unidos al carbono. <b>4 → sp³</b> · <b>3 → sp²</b> · <b>2 → sp</b>. (Un doble o triple enlace cuenta como un solo átomo unido.) En las preguntas verás también el nombre <b>regiones de enlace</b>: es lo mismo.</div>
+</section>
+
+<!-- ═══════════════ 2a. HIBRIDACIÓN EN 3D (Blender) ═══════════════ -->
+<section class="sec" id="hib3d" hidden>
+  <div class="sec-kicker">Complemento · modelo 3D</div>
+  <h2>Para girar y explorar: la hibridación en 3D</h2>
+  <p>Las animaciones de arriba son la explicación principal; aquí puedes <b>girar</b> los mismos orbitales en 3D. Sigue la historia completa con orbitales dibujados con la forma que traen los libros (calculada con la función angular real de cada uno): <b>1)</b> el átomo de carbono, <b>2)</b> la promoción de un electrón, <b>3)</b> la mezcla de orbitales (hibridación) y <b>4)</b> la formación de los enlaces <b style="color:#b45309">σ</b> y <b style="color:#7e22ce">π</b>. Arrastra para girar, pellizca para acercar y toca un orbital para ver su nombre.</p>
+  <div class="glos" style="margin-bottom:12px">
+    <button type="button"><b>Orbital híbrido</b><span class="hint">Toca para ver</span><span class="def">Orbital nuevo que resulta de mezclar un s con uno o más p. Tiene un lóbulo grande y uno muy pequeño.</span></button>
+    <button type="button"><b>Promoción</b><span class="hint">Toca para ver</span><span class="def">Salto de un electrón del 2s a un 2p vacío para tener 4 electrones desapareados.</span></button>
+    <button type="button"><b>Enlace σ</b><span class="hint">Toca para ver</span><span class="def">Enlace por solapamiento frontal de orbitales, sobre la línea que une los núcleos.</span></button>
+    <button type="button"><b>Enlace π</b><span class="hint">Toca para ver</span><span class="def">Enlace por solapamiento lateral de orbitales p sin hibridar, encima y debajo del eje.</span></button>
+  </div>
+  <div id="hib3d-box" data-pantalla="Hibridación 3D"></div>
+  <div id="hib3d-msg" class="lab-msg" hidden></div>
+  <p style="font-size:.85rem;opacity:.85">Modelos 3D de elaboración propia (Blender, con la función angular real de cada orbital); no son fotografías. Visor hecho con three.js (licencia MIT).</p>
+  <p style="font-size:.9rem;margin:6px 0;padding:4px 10px;background:#f1f5f9;border-radius:8px;display:inline-block"><b>Nivel:</b> 11.° · hibridación no tiene DBA propio: es <b>profundización 10.°–11.°</b>, apoyada en el estándar «Relaciono la estructura del carbono con la formación de moléculas orgánicas».</p>
+
+  <div class="chequeo-h" id="hib3d-q" aria-label="Chequeo rápido"></div>
+  <div class="key">🔑 Cada orbital híbrido tiene un <b>lóbulo grande</b> y uno <b>muy pequeño</b> detrás. El grande es el que se solapa para formar el enlace. Los orbitales <b>p que no se hibridan</b> (en verde) son los que forman los enlaces π. Los orbitales de los libros son una representación: muestran la región donde es más probable encontrar al electrón.</div>
 </section>
 
 <!-- ═══════════════ 5. RETO ═══════════════ -->
@@ -650,10 +650,10 @@ FU.practica('prac-hib','hibridacion',8,'Practica: átomo de carbono e hibridaci�
   var hecho=false;
   function cargar(){if(hecho)return;hecho=true;
     var m=document.getElementById('hib3d-msg');m.hidden=false;m.textContent='Cargando el modelo 3D… (se descarga una sola vez)';sec.hidden=false;
-    js('vendor/three.min.js?v=1').then(function(){return js('hib3d-datos.js?v=1');}).then(function(){return js('hib3d.js?v=1');})
+    js('vendor/three.min.js?v=1').then(function(){return js('hib3d-datos.js?v=2');}).then(function(){return js('hib3d.js?v=2');})
       .then(function(){m.hidden=true;HIB3D.montar(document.getElementById('hib3d-box'));})
       .catch(function(){m.textContent='No se pudo cargar el modelo 3D; usa las animaciones de abajo.';});}
-  var ref=document.getElementById('promocion')||sec;
+  var ref=document.getElementById('enlaces')||sec;
   if(window.IntersectionObserver&&!ahorro){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();cargar();}},{rootMargin:'500px'});io.observe(ref);}
   else{sec.hidden=false;var b=document.createElement('button');b.type='button';b.className='btn-sm prim';b.textContent='Cargar el modelo 3D (≈ 1 MB)';b.addEventListener('click',function(){b.remove();cargar();});sec.appendChild(b);}
 })();
