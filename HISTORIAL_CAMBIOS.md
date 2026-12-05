@@ -7,6 +7,23 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-05 (233) — Revisión de los pendientes antiguos de ChromaNom
+
+**Contexto.** El docente pidió buscar «Pendiente» en todo el historial y «realizar todos los arreglos que faltaran». Se comprobó cada uno contra el código actual en vez de darlo por abierto.
+**Cambio.** `banco-sel-cfg.js`: el tema «carbono» pasa a **sin DBA propio** (`dba: []`) con 8.2, 10.3 y 11.4 como DBA cercanos, como recomendó el experto MEN (sesión 213). `sw.js` v136 y `docente.html` con `banco-sel-cfg.js?v=3`.
+**Comprobados, sin cambio necesario.**
+- Duplicados chr-j78/j80 y chr-j577/j683: no hay ninguna pregunta repetida en las 2 824 de `QBANK` (los IDs venían de un volcado con otro orden).
+- `&lt;` y `&gt;` en explicaciones: 5 casos, se muestran bien porque van en `innerHTML`.
+- Fórmulas con paréntesis: `fxTexto` convierte todas las de `QBANK` (salvo los complejos permitidos).
+- Particiones MDEC dudosas: las de «o pegada» y «ald/ehído» ya no existen; lo que queda fuera del banco MDEC son convenciones (benceno como ②+④, éteres «dimetil éter»).
+- Tema «nomenclatura» en `banco-sel-cfg.js`: no se agrega por la regla de que el MDEC no se enlaza a DBA.
+- Cis/trans: ninguna pregunta de construir pide estereoquímica, y «but-2-eno» sin prefijo admite ambos isómeros.
+- Dato del DDT (Woodwell, 1967): la explicación es coherente (150 veces plancton → gaviota; 2 millones de veces el agua).
+**Probado y revertido.** Agregar `moleculas3d.html` a la fase 3 rompe la portada (`index.html` tiene 12 posiciones fijas para la ruta): requiere rediseñar la molécula de la portada.
+**Pendiente (decisión del docente o contenido nuevo).** Moléculas 3D en la ruta de fases; campo propio de DBA en preguntas del juego y abiertas; solo ~5 % de preguntas de nivel 4 (la guía pide 30 %); las 10 abiertas sin enunciado en el volcado (chr-a29…a127); plantillas −OH y −COOH del Constructor (excluidas a propósito); revisar a ojo una muestra de las preguntas con «Datos de ejemplo». No se lanzaron agentes expertos porque el único cambio es una etiqueta ya recomendada por el experto MEN.
+
+---
+
 ## 2026-12-01 (232) — Se quita la hibridación 3D: se conservan las animaciones clásicas
 
 **Contexto.** El docente decidió dejar solo las animaciones anteriores de la hibridación («estaban muy bien hechas»).
