@@ -7,6 +7,31 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-05 (234) — Lote 9: al menos 10 preguntas Saber de nivel 4 en cada uno de los 19 temas
+
+### Contexto
+El historial decía que solo ~5 % del banco Saber era de nivel 4 (la guía del Icfes pide ~30 %) y que 7 temas no tenían ninguna. El docente pidió «al menos 10 por tema».
+
+### Cambios
+- `docente-datos.js`: bloque nuevo «Lote 9» con **178 preguntas** de nivel 4 (`nd:4`), todas con tabla (rotuladas «Datos de ejemplo» o con su fuente) o gráfica. Con las 12 del lote 8, **los 19 temas quedan en exactamente 10** (cadena, alcanos, alquenos, aromáticos, haluros, alcoholes, carbonilos, ácidos, nitrogenados, polifuncionales, isomería, reacciones, carbono, tipos de carbono, cadenas, orbitales, propiedades, biomoléculas, ambiente). Cada pregunta trae `c`, `af`, `ev`, `nd`, `curso` y `dba`.
+- **Proceso (16 agentes independientes):** 7 redactores (uno por grupo de temas, con un validador propio: `revision-lote9-2026-11/validar.js`), y una cadena de 3 auditorías sobre tres tercios del lote: (1) **química orgánica**, que resolvió a ciegas las 178; (2) **evaluación Icfes con datos y tablas**; (3) **currículo MEN**.
+  - Ciencia: las claves coincidieron en las 178. Corrigió 20 cosas, 2 de gravedad alta: el agua de bromo sí decolora aldehídos (la pregunta decía lo contrario) y la solubilidad de la cafeína en etanol estaba en 20 g/100 mL (real ≈ 1,5). También cambió fuentes mal atribuidas (energías de enlace que no eran de McMurry, tablas «de Belitz» que no se sostenían) y distractores que eran verdaderos.
+  - Icfes y datos: 4 de gravedad alta (una doble respuesta defendible en el anticongelante, una tabla que mezclaba fases líquida y gaseosa, una conclusión apoyada en un solo día lluvioso y un orbital molecular dudoso), unas 16 medias (competencia y evidencia mal puestas, claves más largas o más cortas que los distractores) y varias bajas.
+  - MEN: cambió el DBA de 42 preguntas; no hubo hallazgos altos y todas quedan en `curso` 11.
+  - Informes de cada auditor y el lote final: `revision-lote9-2026-11/`.
+- Error que encontré al probar: una gráfica de líneas con valores negativos (puntos de fusión de alcanos) salía vacía por falta de `ymin`. Se corrigió (`ymin:-150`, `paso:25`).
+- `saber-juego.js` regenerado (622 preguntas en el Juego). Caché `chromanom-v137`, `docente-datos.js?v=113`, `saber-juego.js?v=109`.
+- Probado con Playwright: `docente.html` y `juego.html` cargan sin errores, las 178 tablas y gráficas se dibujan sin NaN, y la pestaña «Banco de preguntas» cuenta 903 preguntas Saber.
+
+### Pendiente
+- Varias preguntas quedaron de nivel 3 alto en la práctica (los auditores las marcaron) y varios cálculos estequiométricos no son indagación pura; conviene revisarlas con estudiantes. Quedan más cargadas a indagación (~45 %) que la meta del 35 %.
+- Algunos datos reales se citaron de memoria y los auditores tampoco los verificaron en la fuente impresa (calores de combustión, solubilidades, pKa). Están rotulados como «valores aproximados».
+- Contextos que se parecen entre sí (CO₂ por energía del etanol, ácidos grasos, aspirina) en distintos temas.
+- Los códigos de estándar básico (MEN, 2004) de los informes de MEN son aproximados.
+- No se tocó `chromanom-analytics.gs`: no hay paso manual de despliegue.
+
+---
+
 ## 2026-12-05 (233) — Revisión de los pendientes antiguos de ChromaNom
 
 **Contexto.** El docente pidió buscar «Pendiente» en todo el historial y «realizar todos los arreglos que faltaran». Se comprobó cada uno contra el código actual en vez de darlo por abierto.
