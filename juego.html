@@ -1269,9 +1269,9 @@ select.modal-input{appearance:none;background-image:url("data:image/svg+xml,%3Cs
 <script src="temas-extra.js?v=97"></script>
 <script src="temas-11.js?v=97"></script>
 <script src="ahorcado-datos.js?v=99"></script>
-<script src="saber-icfes.js?v=98"></script>
+<script src="saber-icfes.js?v=99"></script>
 <script src="icfes-datos.js?v=97"></script>
-<script src="saber-juego.js?v=108"></script>
+<script src="saber-juego.js?v=109"></script>
 <script src="retos.js?v=97"></script>
 <script>
 // ════════════════════════════════════════════════════════
@@ -3336,7 +3336,7 @@ function loadQuestion(){
 
   let html=`<div class="q-type-badge ${typeCls[q.type]||'qt-mc'}">${typeBadge[q.type]||''}</div>`;
   if(q.saber){const _SI=window.SABER_ICFES;
-    html+=`<div class="saber-ctx">${q.ctx}</div>${(_SI&&(q.icfes||q.tabla||q.graf||q.esq))?_SI.extraHTML(q):''}<div class="q-title">${q.q}</div>${(_SI&&q.opsGraf)?_SI.opsImgHTML(q):''}${(_SI&&q.icfes)?_SI.creditoHTML(q):''}`;}
+    html+=`<div class="saber-ctx">${q.ctx}</div>${(_SI&&(q.icfes||q.tabla||q.graf||q.esq))?_SI.extraHTML(q):''}<div class="q-title">${q.q}</div>${(_SI&&q.opsGraf)?_SI.opsImgHTML(q):''}${(_SI&&(q.icfes||q.fuente))?_SI.creditoHTML(q):''}`;}
   else html+=`<div class="q-title">${q.q}</div>`;
   if(!isBuild&&!isRxnQ&&(molInner||toggleHtml)) html+=`${toggleHtml}<div class="mol-card" id="mol-card-inner">${molInner}</div>`;
 

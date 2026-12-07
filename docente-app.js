@@ -830,7 +830,7 @@ function bloquesSaber(qs,r){
     var H=q.mdec&&q.html||{};
     return '<div class="sq" data-k="'+i+'"><p class="sq-ctx"><span class="num">'+(i+1)+'</span>'+(H.ctx||escQ(q.ctx))+'</p>'+fig+(q.q?'<p class="sq-q">'+(H.q||escQ(q.q))+'</p>':'')+
       ((q.imgOps||q.opsGraf)&&SI?SI.opsImgHTML(q):'<ol class="sq-ops'+(cortas?' dos':'')+(muyCortas?' mc':'')+'">'+ops.map(function(o,j){return '<li><span class="let">'+letras[j]+'</span> '+((H.o&&H.o[o])||escQ(o))+'</li>';}).join('')+'</ol>')+
-      (ofi&&SI?SI.creditoHTML(q):'')+'</div>';
+      (SI&&(ofi||q.fuente)?SI.creditoHTML(q):'')+'</div>';
   });
 }
 function bloqueHojaRespuestas(n){

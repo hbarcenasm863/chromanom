@@ -7,6 +7,18 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-07 (233) — Preguntas de la carpeta «04 Biblioteca» del Drive
+
+**Contexto.** El docente pidió revisar los archivos de preguntas de su carpeta de Drive «04 Biblioteca» (cuadernillos Saber 6.°–11.° y libros de preguntas), pasar a los sitios las que sirvan y rehacer las figuras que falten (los PDF superan 10 MB, así que se usó su texto y las figuras se dibujaron de nuevo).
+**Cambios.**
+- `docente-datos.js`: **4 preguntas Saber** de química orgánica de los cuadernillos de 10.° y 11.° (bloque `L9`), con `c`, `af`, `dba`, `curso` y el campo nuevo `fuente` (crédito del cuadernillo). Las demás del Drive eran de biología (370, a BioNom) o de inorgánica (87, a IonNom). `saber-juego.js` regenerado.
+- `saber-icfes.js` (igual en los tres sitios): crédito `fuente` en preguntas adaptadas, opciones gráficas de barras y líneas, tablas que ya no se cortan en la evaluación a dos columnas. `docente-app.js` y `juego.html` muestran ese crédito. `herramientas/generar-saber-juego.js` pasa `fuente`.
+- `sw.js` → `chromanom-v136`; `docente-datos.js?v=113`, `saber-icfes.js?v=99`, `saber-juego.js?v=109`, `docente-app.js?v=101`.
+**Auditoría.** Unos 20 agentes en total para los tres sitios (redactores, ciencia, Icfes + datos, MEN y figuras). La hoja de respuestas del cuadernillo de 10.° trae claves equivocadas: se usó la verificada. Informes en `revision-lote9-2026-12/`.
+**Pendiente.** cn10-9 quedó con DBA 6.3 (el que la nombra) en lugar del 11.4 que hereda su tema: el docente decide si se deja.
+
+---
+
 ## 2026-12-01 (232) — Se quita la hibridación 3D: se conservan las animaciones clásicas
 
 **Contexto.** El docente decidió dejar solo las animaciones anteriores de la hibridación («estaban muy bien hechas»).
