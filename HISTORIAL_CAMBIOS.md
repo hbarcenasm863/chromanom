@@ -15,7 +15,7 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 - `saber-icfes.js` (igual en los tres sitios): crédito `fuente` en preguntas adaptadas, opciones gráficas de barras y líneas, tablas que ya no se cortan en la evaluación a dos columnas. `docente-app.js` y `juego.html` muestran ese crédito. `herramientas/generar-saber-juego.js` pasa `fuente`.
 - `sw.js` → `chromanom-v136`; `docente-datos.js?v=113`, `saber-icfes.js?v=99`, `saber-juego.js?v=109`, `docente-app.js?v=101`.
 **Auditoría.** Unos 20 agentes en total para los tres sitios (redactores, ciencia, Icfes + datos, MEN y figuras). La hoja de respuestas del cuadernillo de 10.° trae claves equivocadas: se usó la verificada. Informes en `revision-lote9-2026-12/`.
-**Pendiente.** cn10-9 quedó con DBA 6.3 (el que la nombra) en lugar del 11.4 que hereda su tema: el docente decide si se deja.
+**Decisión del docente.** cn10-9 queda con el DBA 11.4 de su tema (alcanos) y curso 11, no con el 6.3.
 
 ---
 
