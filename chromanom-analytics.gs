@@ -105,8 +105,6 @@ function doPost(e) {
   try {
     const raw  = e.postData ? e.postData.contents : '{}';
     const data = JSON.parse(raw);
-    // Administración de accesos del panel docente (no es un resultado de juego).
-    if (data && data.accion === 'adminDocentes') return responderAdminDocentes_(data);
 
     const INTENTOS = 6;
     let ultimoError;
@@ -143,181 +141,10 @@ function doPost(e) {
   }
 }
 
-// ═════════════════════════════════════════════════════════════════
-// ACCESO AL PANEL DOCENTE — códigos personales repartidos por el administrador
-// ═════════════════════════════════════════════════════════════════
-const DOCENTES_HEADERS = ['Código', 'Nombre', 'Estado', 'Creado', 'Vence', 'Último ingreso', 'Ingresos'];
-const DOC_COL = { CODIGO: 1, NOMBRE: 2, ESTADO: 3, CREADO: 4, VENCE: 5, ULTIMO: 6, INGRESOS: 7 };
-// Sin 0/O, 1/I/L ni B/8 para que nadie confunda al copiar el código a mano.
-const DOC_ALFABETO = 'ACDEFGHJKMNPQRTUVWXYZ2345679';
-const ADMIN_MAX_FALLOS = 6;
-const ADMIN_BLOQUEO_SEG = 900; // 15 minutos
-
-function obtenerHojaDocentes_(ss) {
-  let sh = ss.getSheetByName('Docentes');
-  if (!sh) {
-    sh = ss.insertSheet('Docentes');
-    sh.getRange(1, 1, 1, DOCENTES_HEADERS.length).setValues([DOCENTES_HEADERS])
-      .setBackground('#14532d').setFontColor('#ffffff').setFontWeight('bold');
-    sh.setFrozenRows(1);
-    sh.setColumnWidth(1, 120);
-    sh.setColumnWidth(2, 260);
-    sh.setColumnWidth(3, 90);
-    sh.getRange(2, DOC_COL.CODIGO, 998, 1).setNumberFormat('@'); // el código siempre es texto
-  }
-  return sh;
-}
-
-// Deja el código en su forma canónica: mayúsculas y sin espacios ni guiones.
-function normalizarCodigoDoc_(c) {
-  return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-}
-function formatearCodigoDoc_(c) {
-  const n = normalizarCodigoDoc_(c);
-  return n.length === 8 ? n.slice(0, 4) + '-' + n.slice(4) : n;
-}
-function generarCodigoDoc_() {
-  const bytes = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '');
-  let out = '';
-  for (let i = 0; i < 8; i++) {
-    out += DOC_ALFABETO.charAt(parseInt(bytes.substr(i * 2, 2), 16) % DOC_ALFABETO.length);
-  }
-  return out;
-}
-function fechaIso_(v) {
-  if (!v) return '';
-  const d = (v instanceof Date) ? v : new Date(v);
-  return isNaN(d.getTime()) ? '' : Utilities.formatDate(d, ZONA_HORARIA, 'yyyy-MM-dd');
-}
-function docenteVigente_(fila) {
-  if (String(fila[DOC_COL.ESTADO - 1]).trim().toLowerCase() !== 'activo') return false;
-  const vence = fila[DOC_COL.VENCE - 1];
-  if (!vence) return true;
-  const d = (vence instanceof Date) ? vence : new Date(vence);
-  if (isNaN(d.getTime())) return true;
-  d.setHours(23, 59, 59, 999); // vale todo el día de vencimiento
-  return d.getTime() >= Date.now();
-}
-
-// GET ?accion=docenteLogin&codigo=ABCD-2345 — lo llama acceso-docente.js
-function responderDocenteLogin_(e) {
-  const codigo = normalizarCodigoDoc_(e && e.parameter && e.parameter.codigo);
-  if (codigo.length < 4) return jsonOut_({ ok: true, valido: false });
-  try {
-    const ss = getOrCreateSpreadsheet();
-    const sh = obtenerHojaDocentes_(ss);
-    if (sh.getLastRow() < 2) return jsonOut_({ ok: true, valido: false });
-    const datos = sh.getRange(2, 1, sh.getLastRow() - 1, DOCENTES_HEADERS.length).getValues();
-    for (let i = 0; i < datos.length; i++) {
-      if (normalizarCodigoDoc_(datos[i][0]) !== codigo) continue;
-      if (!docenteVigente_(datos[i])) return jsonOut_({ ok: true, valido: false, motivo: 'inactivo' });
-      // Anota el ingreso (si el candado está ocupado se omite: no es crítico).
-      const lock = LockService.getScriptLock();
-      if (lock.tryLock(2000)) {
-        try {
-          const fila = i + 2;
-          sh.getRange(fila, DOC_COL.ULTIMO).setValue(new Date());
-          sh.getRange(fila, DOC_COL.INGRESOS).setValue((Number(datos[i][DOC_COL.INGRESOS - 1]) || 0) + 1);
-        } finally { lock.releaseLock(); }
-      }
-      return jsonOut_({ ok: true, valido: true, nombre: String(datos[i][DOC_COL.NOMBRE - 1] || '') });
-    }
-    return jsonOut_({ ok: true, valido: false });
-  } catch (err) {
-    Logger.log('responderDocenteLogin_: ' + err);
-    return jsonOut_({ ok: false, error: String((err && err.message) || err) });
-  }
-}
-
-// POST {accion:'adminDocentes', clave, op, …} — administración de los códigos
-function responderAdminDocentes_(d) {
-  const cache = CacheService.getScriptCache();
-  const fallos = Number(cache.get('admin_fallos') || 0);
-  if (fallos >= ADMIN_MAX_FALLOS) return jsonOut_({ ok: false, error: 'bloqueado', espera: Math.round(ADMIN_BLOQUEO_SEG / 60) });
-
-  const real = PropertiesService.getScriptProperties().getProperty('ADMIN_CLAVE');
-  if (!real) return jsonOut_({ ok: false, error: 'sin_clave_admin' });
-  const dada = String(d.clave || '');
-  // comparación que no se corta en la primera diferencia
-  let dif = real.length ^ dada.length;
-  for (let i = 0; i < Math.max(real.length, dada.length); i++) dif |= (real.charCodeAt(i) || 0) ^ (dada.charCodeAt(i) || 0);
-  if (dif !== 0) {
-    cache.put('admin_fallos', String(fallos + 1), ADMIN_BLOQUEO_SEG);
-    return jsonOut_({ ok: false, error: 'clave_incorrecta', restantes: Math.max(0, ADMIN_MAX_FALLOS - fallos - 1) });
-  }
-  cache.remove('admin_fallos');
-
-  const lock = LockService.getScriptLock();
-  try { lock.waitLock(8000); } catch (err) { return jsonOut_({ ok: false, error: 'ocupado' }); }
-  try {
-    const ss = getOrCreateSpreadsheet();
-    const sh = obtenerHojaDocentes_(ss);
-    const leer = () => (sh.getLastRow() < 2 ? [] : sh.getRange(2, 1, sh.getLastRow() - 1, DOCENTES_HEADERS.length).getValues());
-    const buscar = (datos, codigo) => {
-      const c = normalizarCodigoDoc_(codigo);
-      for (let i = 0; i < datos.length; i++) if (normalizarCodigoDoc_(datos[i][0]) === c) return i;
-      return -1;
-    };
-    const op = String(d.op || 'listar');
-
-    if (op === 'crear') {
-      const nombre = String(d.nombre || '').trim().slice(0, 80);
-      if (!nombre) return jsonOut_({ ok: false, error: 'falta_nombre' });
-      const datos = leer();
-      let codigo = normalizarCodigoDoc_(d.codigo);
-      if (codigo) {
-        if (codigo.length < 6) return jsonOut_({ ok: false, error: 'codigo_corto' });
-        if (buscar(datos, codigo) >= 0) return jsonOut_({ ok: false, error: 'codigo_repetido' });
-      } else {
-        do { codigo = generarCodigoDoc_(); } while (buscar(datos, codigo) >= 0);
-      }
-      const dias = Math.floor(Number(d.dias) || 0);
-      const vence = dias > 0 ? new Date(Date.now() + dias * 86400000) : '';
-      const fila = sh.getLastRow() + 1;
-      sh.getRange(fila, DOC_COL.CODIGO).setNumberFormat('@');
-      sh.getRange(fila, 1, 1, DOCENTES_HEADERS.length).setValues([[formatearCodigoDoc_(codigo), nombre, 'activo', new Date(), vence, '', 0]]);
-      return jsonOut_({ ok: true, codigo: formatearCodigoDoc_(codigo), nombre: nombre, vence: fechaIso_(vence) });
-    }
-
-    if (op === 'estado' || op === 'eliminar') {
-      const datos = leer();
-      const i = buscar(datos, d.codigo);
-      if (i < 0) return jsonOut_({ ok: false, error: 'no_existe' });
-      if (op === 'eliminar') sh.deleteRow(i + 2);
-      else sh.getRange(i + 2, DOC_COL.ESTADO).setValue(d.estado === 'activo' ? 'activo' : 'revocado');
-    }
-
-    // listar (y respuesta de las demás operaciones)
-    const lista = leer().map(f => ({
-      codigo: formatearCodigoDoc_(f[0]), nombre: String(f[1] || ''), estado: String(f[2] || '').toLowerCase(),
-      vigente: docenteVigente_(f), creado: fechaIso_(f[3]), vence: fechaIso_(f[4]), ultimo: fechaIso_(f[5]), ingresos: Number(f[6]) || 0
-    }));
-    return jsonOut_({ ok: true, docentes: lista });
-  } catch (err) {
-    Logger.log('responderAdminDocentes_: ' + err);
-    return jsonOut_({ ok: false, error: String((err && err.message) || err) });
-  } finally {
-    lock.releaseLock();
-  }
-}
-
-// Atajo para el editor de Apps Script (▶ Ejecutar): crea un código de docente y
-// lo muestra en el registro de ejecución, sin usar la página. Cambie el nombre.
-function crearDocenteDesdeEditor() {
-  const nombre = 'Nombre del docente'; // ← cámbielo antes de ejecutar
-  const ss = getOrCreateSpreadsheet();
-  const sh = obtenerHojaDocentes_(ss);
-  const codigo = generarCodigoDoc_();
-  const fila = sh.getLastRow() + 1;
-  sh.getRange(fila, DOC_COL.CODIGO).setNumberFormat('@');
-  sh.getRange(fila, 1, 1, DOCENTES_HEADERS.length).setValues([[formatearCodigoDoc_(codigo), nombre, 'activo', new Date(), '', '', 0]]);
-  Logger.log('Código de «' + nombre + '»: ' + formatearCodigoDoc_(codigo));
-}
-
 // ── Marca de versión del código, para verificar que el despliegue web ──
 // esté sirviendo esta versión y no una anterior. Súbela cada vez que
 // cambies el código y vuelvas a implementar. Ver doGet() más abajo.
-const BUILD_TAG = '2026-12-07-accesos-panel-docente';
+const BUILD_TAG = '2026-10-27-cierres-inesperados';
 
 function jsonOut_(obj) {
   return ContentService
@@ -338,9 +165,6 @@ function jsonOut_(obj) {
 // de envío con varios estudiantes jugando a la vez. El dato puede tener
 // hasta ~30 min de rezago, aceptable para un resumen de "cómo voy".
 function doGet(e) {
-  if (e && e.parameter && e.parameter.accion === 'docenteLogin') {
-    return responderDocenteLogin_(e);
-  }
   if (e && e.parameter && e.parameter.accion === 'progreso') {
     return handleProgreso_(e);
   }

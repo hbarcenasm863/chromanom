@@ -7,6 +7,23 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-07 (235) — Script aparte para las claves de docentes
+
+**Contexto.** El docente propuso que las claves de los docentes vivan en un script aparte. Es mejor: antes las funciones estaban metidas en los tres scripts del Modo Estudiante, lo que obligaba a redesplegar scripts que ya están en producción, y habría tres listas de códigos distintas.
+
+**Cambios.**
+- `accesos-docentes.gs` (nuevo, en el repositorio de BioNom): un proyecto de Apps Script **aparte y único para los tres sitios** (hoja «Docentes» propia, `docenteLogin` y `adminDocentes`). Los códigos pueden servir en los tres sitios o solo en uno (columna «Sitios»). La clave de administrador sigue fuera del repositorio (propiedad `ADMIN_CLAVE`); 6 claves equivocadas bloquean al administrador 15 minutos.
+- `bionom-analytics.gs`, `chromanom-analytics.gs` e `ionom-analytics.gs`: se **quitó** lo de accesos y volvieron a su versión anterior. **Ya no hay que redesplegarlos.**
+- `acceso-docente.js` (los tres sitios): manda el sitio al validar, la pantalla del administrador deja escoger «en los tres sitios / solo en este» y muestra la columna Sitios; la URL queda vacía hasta crear el script nuevo; mensaje claro si el código no sirve en ese sitio.
+- README y CLAUDE.md de los tres repositorios actualizados; `sw.js` y `?v=` subidos.
+- **Probado:** el script se ejecutó contra un simulador de Apps Script (crear, login por sitio, revocar, reactivar, vencimiento, borrar, repetido y bloqueo: 14 comprobaciones) y la pantalla de acceso con un servidor simulado en los tres sitios.
+
+**Pasos manuales (el docente, una sola vez para los tres sitios).** (1) Crear un proyecto nuevo en script.google.com con `accesos-docentes.gs`; (2) propiedad `ADMIN_CLAVE`; (3) implementarlo como aplicación web y copiar la URL `/exec`; (4) pegarla en `URL_ACCESO` y poner `ACTIVO=true` en `acceso-docente.js` de BioNom, ChromaNom e IonNom, y subir a `main`; (5) entrar a `docente.html` como administrador y crear los códigos. Los pasos completos están en el README de BioNom.
+
+**Nota.** Esto reemplaza lo que decían las entradas anteriores sobre editar los `.gs` de estudiantes.
+
+---
+
 ## 2026-12-07 (234) — Modo tarjetas, guía de bienvenida automática y accesos del panel docente
 
 **Contexto.** Un colega docente de biología hizo tres observaciones a BioNom (bienvenida paso a paso, secciones en tarjetas dentro de un tema general, y contraseñas para el panel docente repartidas por el administrador) y el docente pidió aplicarlas también a ChromaNom e IonNom. En ChromaNom la portada ya tenía la ruta por fases y la guía «¿Cómo funciona ChromaNom? (1 min)», pero esta solo se abría con el botón.
