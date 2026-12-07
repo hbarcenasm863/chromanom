@@ -7,6 +7,28 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-07 (234) — Modo tarjetas, guía de bienvenida automática y accesos del panel docente
+
+**Contexto.** Un colega docente de biología hizo tres observaciones a BioNom (bienvenida paso a paso, secciones en tarjetas dentro de un tema general, y contraseñas para el panel docente repartidas por el administrador) y el docente pidió aplicarlas también a ChromaNom e IonNom. En ChromaNom la portada ya tenía la ruta por fases y la guía «¿Cómo funciona ChromaNom? (1 min)», pero esta solo se abría con el botón.
+
+**Cambios.**
+- `tarjetas.js` (nuevo; el mismo archivo en BioNom, ChromaNom e IonNom, solo cambia su bloque `SITIO`): en `ambiente`, `biomoleculas`, `cadenas`, `carbono`, `isomeria`, `orbitales`, `propiedades` y `tipos-carbono`, cada sección es una tarjeta del tema general: mazo, «‹ Anterior», «Siguiente ›», «Todas las tarjetas» y «Ver todo seguido» (`chromanom_vista`; también `?vista=todo`). Un enlace `#sección` abre su tarjeta; al imprimir sale todo. No se aplicó a `teoria.html` (ya tiene su propio índice de pastillas), `reacciones.html`, `grupos.html`, `juego.html` ni al generador.
+- `index.html`: la guía «¿Cómo funciona ChromaNom?» se abre sola la primera vez que se entra (`chromanom_tour_visto`).
+- `acceso-docente.js` (nuevo) + `docente.html` + `chromanom-analytics.gs`: códigos personales para el panel docente, repartidos por el administrador (crear, revocar, reactivar, borrar, vigencia) desde la pantalla de acceso. Hoja «Docentes», `docenteLogin` y `adminDocentes`; la clave de administrador vive en la propiedad `ADMIN_CLAVE` del Apps Script, no en el repositorio. **Apagado** (`ACTIVO=false`); ya trae la URL del Apps Script del Modo Estudiante.
+- `sw.js` → `chromanom-v138` (agrega los dos archivos). `README.md` y `CLAUDE.md` documentan todo.
+
+**Probado (Playwright).** Las 8 páginas abren cada tarjeta sin errores (el `cmp-svg` de `propiedades` ya medía 0×0 en la página larga); guía automática (primera vez, no repite); flujo completo de acceso con un servidor simulado (código malo/bueno, sesión, administrador, crear, revocar y expulsión).
+
+**Pasos manuales pendientes (el docente).**
+1. Copiar `chromanom-analytics.gs` al editor de Apps Script y **crear una nueva versión** de la implementación; luego probar que el Modo Estudiante sigue funcionando. Recordar: redesplegar ≠ recalcular (no cambia ninguna hoja de estadísticas).
+2. Agregar la propiedad `ADMIN_CLAVE` (Configuración del proyecto → Propiedades de la secuencia de comandos).
+3. En `acceso-docente.js` cambiar `ACTIVO` a `true` y subir a `main` (**no antes del paso 1**).
+4. Entrar a `docente.html` como administrador y crear los códigos de los colegas.
+
+**Pendiente / sin resolver.** Sin auditoría de agentes: no se agregó contenido de preguntas. El acceso al panel no es una caja fuerte (sitio estático con archivos de preguntas públicos).
+
+---
+
 ## 2026-12-07 (233) — Preguntas de la carpeta «04 Biblioteca» del Drive
 
 **Contexto.** El docente pidió revisar los archivos de preguntas de su carpeta de Drive «04 Biblioteca» (cuadernillos Saber 6.°–11.° y libros de preguntas), pasar a los sitios las que sirvan y rehacer las figuras que falten (los PDF superan 10 MB, así que se usó su texto y las figuras se dibujaron de nuevo).

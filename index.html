@@ -856,6 +856,7 @@ function tourOpen(){
   var c=document.querySelector('#tour-modal .tour-close');if(c)c.focus();
 }
 function tourClose(){
+  try{localStorage.setItem('chromanom_tour_visto','1');}catch(e){}
   document.getElementById('tour-ov').classList.remove('open');
   if(tourPrevFocus&&tourPrevFocus.focus){try{tourPrevFocus.focus();}catch(e){}}
   tourPrevFocus=null;
@@ -872,6 +873,12 @@ document.addEventListener('keydown',function(e){
   if(!ov.contains(document.activeElement)){e.preventDefault();first.focus();}
   else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+});
+// La guía «¿Cómo funciona ChromaNom?» se abre sola la primera vez que se entra a la portada
+// (el botón de la presentación la abre otra vez cuando se quiera).
+window.addEventListener('load',function(){
+  var visto=false;try{visto=localStorage.getItem('chromanom_tour_visto')==='1';}catch(e){}
+  if(!visto)setTimeout(function(){var ov=document.getElementById('tour-ov');if(ov&&!ov.classList.contains('open'))tourOpen();},600);
 });
 function tourOverlayClick(e){
   if(e.target===document.getElementById('tour-ov'))tourClose();
