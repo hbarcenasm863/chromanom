@@ -7,6 +7,21 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-08 (236) — Todos los temas Saber con 30 o más preguntas y explicaciones de alcanos
+
+**Contexto.** Al armar un simulacro desde el Constructor de ALDEBARAN_AI, el docente vio que algunos temas de ChromaNom tenían solo 3 o 4 preguntas y que muchas claves no traían explicación. Pidió que cada tema tenga al menos 30 preguntas Saber y que se escriban las explicaciones que faltan, empezando por ChromaNom.
+
+**Cambios.**
+- `docente-datos.js`: bloque nuevo al final con 114 preguntas Saber nuevas en siete temas que estaban cortos (carbono, tipos de carbono, cadenas, orbitales, propiedades, biomoléculas y ambiente). Todos quedan entre 32 y 35, cada una con su explicación, competencia y afirmación del Icfes, y las que son de profundización llevan `dba:'sin'`. Las 4 con gráfica usan tabla o gráfica con «Valores aproximados» o «Datos de ejemplo».
+- Mismo bloque: las 26 explicaciones faltantes de «alcanos» (por el texto del enunciado) y la corrección de 7 preguntas de alcanos señaladas por la auditoría (afirmaciones de 2, redacción de la clave en 5, rótulo de valores aproximados en la de viscosidad).
+- `saber-juego.js` regenerado; `?v=` de `docente.html` y `juego.html` y `CACHE` de `sw.js` subidos (v140).
+
+**Auditoría con agentes expertos (CLAUDE.md).** 8 redactores independientes, luego 6 auditores (química orgánica ×2, inorgánica, Icfes, MEN, explicaciones de alcanos) y 2 consolidadores; 23 reemplazos escritos para cubrir vacíos fueron auditados otra vez (ciencias e Icfes/MEN). Hallazgos: ninguna clave estaba mal, pero se corrigieron distractores defendibles o que contradecían el contexto, contextos que regalaban la clave, 8 afirmaciones mal asignadas, la clave más larga en 54 % de los ítems (se igualaron longitudes), 2 gráficas mal formadas, datos sin fuente (se quitaron o rotularon) y se eliminaron ~26 preguntas duplicadas o de nivel universitario (SN1/SN2, Hammond).
+
+**Pendiente.** Faltan explicaciones en los demás temas de ChromaNom (unas 280) y 2 preguntas de alcanos con dibujo del Generador. Informes completos de la auditoría en la sesión (carpeta de trabajo, no en el repositorio).
+
+---
+
 ## 2026-12-07 (235) — Script aparte para las claves de docentes
 
 **Contexto.** El docente propuso que las claves de los docentes vivan en un script aparte. Es mejor: antes las funciones estaban metidas en los tres scripts del Modo Estudiante, lo que obligaba a redesplegar scripts que ya están en producción, y habría tres listas de códigos distintas.
