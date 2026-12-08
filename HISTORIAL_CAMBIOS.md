@@ -7,6 +7,12 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-08 (237) — Maquetación del Constructor de ALDEBARAN_AI (sin cambios en este sitio)
+
+Sesión de trabajo con IonNom: se escribieron las explicaciones de sus 1 010 preguntas Saber sin explicación (ver `CHANGELOG.md` de IonNom). ChromaNom no cambió en esa tanda; sus 281 explicaciones faltantes siguen pendientes.
+
+---
+
 ## 2026-12-08 (236) — Todos los temas Saber con 30 o más preguntas y explicaciones de alcanos
 
 **Contexto.** Al armar un simulacro desde el Constructor de ALDEBARAN_AI, el docente vio que algunos temas de ChromaNom tenían solo 3 o 4 preguntas y que muchas claves no traían explicación. Pidió que cada tema tenga al menos 30 preguntas Saber y que se escriban las explicaciones que faltan, empezando por ChromaNom.
