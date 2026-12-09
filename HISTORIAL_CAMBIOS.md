@@ -7,6 +7,16 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-09 (241) — Relectura de las 364 afirmaciones antiguas
+
+**Contexto.** En la muestra de la sesión anterior, la segunda lectura discrepó en el 40 % de las afirmaciones del Icfes que ya traían los autores. El docente pidió releer las 364 restantes.
+
+**Cambios.** `docente-datos.js`: bloque al final. Tres lectores independientes leyeron una por una las 364 preguntas: coincidieron con la afirmación original en el 79 % (286); un tercer experto decidió las 78 con diferencia (a favor de la relectura en 54, de la original en 21 y otra afirmación en 3). Las 78 cambian de afirmación y, si hace falta, de competencia. Con esto, **todas las preguntas Saber de ChromaNom tienen afirmación revisada por una segunda lectura**: 282 de uso, 240 de explicación y 285 de indagación. `saber-juego.js`, `?v=` y `CACHE` (v145) actualizados.
+
+**Pendiente.** La frontera entre I1, I2 y E1 es subjetiva; los lectores a veces escribieron motivos de plantilla.
+
+---
+
 ## 2026-12-09 (240) — Segunda lectura de afirmaciones, profundización y una pregunta repetida
 
 **Contexto.** El docente pidió, en los tres sitios: segunda lectura de las afirmaciones del Icfes, marcar las preguntas de nivel universitario, revisar las fórmulas con paréntesis y retirar duplicadas.
