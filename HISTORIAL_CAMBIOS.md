@@ -7,9 +7,18 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
-## 2026-12-08 (237) — Maquetación del Constructor de ALDEBARAN_AI (sin cambios en este sitio)
+## 2026-12-09 (237) — Todas las preguntas Saber de ChromaNom con explicación
 
-Sesión de trabajo con IonNom: se escribieron las explicaciones de sus 1 010 preguntas Saber sin explicación (ver `CHANGELOG.md` de IonNom). ChromaNom no cambió en esa tanda; sus 281 explicaciones faltantes siguen pendientes.
+**Contexto.** En el Constructor de ALDEBARAN_AI las claves de los simulacros mostraban «N preguntas no traen explicación». El docente pidió escribir las que faltaban, tema por tema.
+
+**Cambios.**
+- `docente-datos.js`: bloque nuevo al final con la explicación de las **336 preguntas Saber** que no la tenían (cadena, alcanos, alquenos, aromáticos, haluros, alcoholes, carbonilos, ácidos, nitrogenados, polifuncionales, isomería, reacciones). Cada explicación justifica la clave con el razonamiento (nombre IUPAC, regla, mecanismo) y refuta cada distractor con su error concreto. Quedan **0 preguntas Saber sin explicación**.
+- Mismo bloque: 25 preguntas corregidas según la auditoría (por ejemplo, una cadena principal «imposible» en cadena 22, el nombre «propano-1,2,3-triol» que regalaba la clave, opciones con paréntesis de ramas, un limoneno que olía a «limón» en una pregunta y a «pino» en otra, 6 afirmaciones del Icfes mal asignadas).
+- `saber-juego.js` regenerado; `?v=` de `docente.html` y `juego.html` y `CACHE` de `sw.js` subidos (v141).
+
+**Auditoría con agentes expertos (CLAUDE.md).** 6 redactores y 5 auditores independientes (resolvieron cada pregunta a ciegas): ninguna clave estaba mal; se reescribieron 65 explicaciones con errores (p. ej. explicaban un distractor que la opción no dice) y se detectaron 15 preguntas con defecto. Hallazgo importante: **el sitio baraja las opciones**, por eso las explicaciones no pueden decir «la opción B» o «la segunda»: se reescribieron las que lo hacían.
+
+**Pendiente.** Quedan preguntas Saber antiguas (de antes de esta sesión) con referencias a la posición de las opciones en su explicación; varias preguntas traen estructuras `f` con ramas entre paréntesis que solo convierte `fxAuto` (conviene revisar el dibujo); algunas preguntas son de nivel universitario (Grignard, Williamson, reacciones pericíclicas) y podrían marcarse como profundización.
 
 ---
 
