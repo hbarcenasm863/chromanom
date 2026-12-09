@@ -7,6 +7,16 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-09 (239) — Afirmación del Icfes en todas las preguntas Saber
+
+**Contexto.** 294 preguntas Saber de ChromaNom no traían `af` (afirmación del Icfes); el sitio la adivinaba por palabras clave.
+
+**Cambios.** `docente-datos.js`: bloque al final que asigna `af` a esas 294 preguntas (I2 143, E1 58, I1 46, N3 17, N2 14, E3 13, N4 2, E2 1). Proceso más estricto que en IonNom y BioNom: **dos clasificadores independientes** leyeron cada pregunta y coincidieron en el 89 % (261); un tercer experto decidió las 33 que no coincidían. **23 preguntas cambiaron de competencia** (de «explicación» o «indagación» a «uso comprensivo», salvo 1 que pasó a explicación): nombrar, clasificar o aplicar una regla de nomenclatura es uso comprensivo según el Marco del Icfes, no explicación. `saber-juego.js`, `?v=` y `CACHE` (v143) actualizados. Ya no queda ninguna pregunta Saber de los tres sitios sin afirmación.
+
+**Pendiente.** Revisar cómo se dibujan las estructuras con ramas entre paréntesis (`f`); preguntas de nivel universitario (Grignard, Williamson, reacciones pericíclicas) por si se marcan como profundización; la frontera I1/I2/E1 es subjetiva.
+
+---
+
 ## 2026-12-09 (238) — Explicaciones antiguas sin referencias a la posición de las opciones
 
 **Contexto.** El sitio baraja las opciones al mostrarlas, así que una explicación que dice «la opción B» o «la segunda» queda equivocada. Se revisaron las explicaciones que ya existían en los tres sitios.
