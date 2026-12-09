@@ -7,6 +7,14 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-09 (238) — Explicaciones antiguas sin referencias a la posición de las opciones
+
+**Contexto.** El sitio baraja las opciones al mostrarlas, así que una explicación que dice «la opción B» o «la segunda» queda equivocada. Se revisaron las explicaciones que ya existían en los tres sitios.
+
+**Cambios.** `docente-datos.js`: bloque al final que reescribe 38 explicaciones antiguas de ChromaNom para identificar cada opción por su contenido (las preguntas con opciones dibujadas e inmóviles conservan sus letras). `saber-juego.js`, `?v=` y `CACHE` (v142) actualizados. Las del mismo ajuste en IonNom (109) y BioNom (57) están en sus historiales.
+
+---
+
 ## 2026-12-09 (237) — Todas las preguntas Saber de ChromaNom con explicación
 
 **Contexto.** En el Constructor de ALDEBARAN_AI las claves de los simulacros mostraban «N preguntas no traen explicación». El docente pidió escribir las que faltaban, tema por tema.
