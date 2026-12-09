@@ -7,6 +7,21 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-09 (240) — Segunda lectura de afirmaciones, profundización y una pregunta repetida
+
+**Contexto.** El docente pidió, en los tres sitios: segunda lectura de las afirmaciones del Icfes, marcar las preguntas de nivel universitario, revisar las fórmulas con paréntesis y retirar duplicadas.
+
+**Cambios.** `docente-datos.js`, bloques al final:
+- **Afirmación del Icfes:** 60 preguntas cambian de afirmación y competencia tras leer una muestra de 150 de las que ya traían los autores: la segunda lectura discrepó en el 40 % y un tercer experto decidió (casi siempre a favor de la segunda lectura, sobre todo preguntas de «¿qué concluye?» que pasan a indagación). Las otras 364 preguntas antiguas no se releyeron.
+- **Profundización:** 23 preguntas que superan el nivel de 11.° (mecanismos SN1/SN2/E1, Grignard, quimioselectividad, reacciones pericíclicas, orbitales moleculares, etc.) pasan a «sin DBA propio» (`dba:'sin'`) y dejan de contarse para ningún DBA.
+- **Duplicada:** se retira una pregunta repetida de reacciones (ruptura homolítica del Cl−Cl); de 112 pares parecidos solo uno era realmente la misma pregunta (la mayoría son «¿cuál es su nombre IUPAC?» con estructuras distintas).
+- **Fórmulas con paréntesis:** se comprobó con `fxQuedanParentesis` que ninguno de los textos de las 29 preguntas señaladas (situación, enunciado y opciones) queda con paréntesis de ramas tras el conversor del sitio; el campo `f` lo dibuja el Generador y no se muestra como texto. No hubo que cambiar nada.
+- `saber-juego.js`, `?v=` y `CACHE` (v144) actualizados.
+
+**Pendiente.** La frontera I1/I2/E1 es subjetiva; las 364 afirmaciones antiguas de ChromaNom sin segunda lectura.
+
+---
+
 ## 2026-12-09 (239) — Afirmación del Icfes en todas las preguntas Saber
 
 **Contexto.** 294 preguntas Saber de ChromaNom no traían `af` (afirmación del Icfes); el sitio la adivinaba por palabras clave.
