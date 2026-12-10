@@ -7,6 +7,28 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-10 (244) — Videos de las 42 reacciones y auditoría de expertos
+
+**Contexto.** El docente aprobó el piloto y pidió hacer todas las reacciones restantes y auditarlas con químicos expertos para evitar errores conceptuales.
+
+**Cambios.**
+- Las 42 reacciones de `reacciones.html` tienen su video (modelo general + ejemplo, con pausas y rótulos). Guiones en `rxnvideo-datos.js` y `rxnv-a.js` … `rxnv-g.js`; `sw.js` CACHE v148 y `?v=98`.
+- `herramientas/validar-rxnvideo.js` (nuevo): revisa escenas, etapas, límites del lienzo, solapes de átomos y rótulos, anchos de pastilla y enlaces. Resultado final: 42 reacciones, 0 errores, 0 avisos.
+- Auditoría con 5 agentes expertos independientes: 3 de química orgánica (alcanos y alquenos; alquinos, aromáticos y halogenuros; alcoholes, aminas, carbonilo, ácidos y derivados), 1 de didáctica, Icfes y currículo MEN, y 1 visual y de reglas del sitio. Ningún error grave de mecanismo; hallaron y se corrigieron:
+  - Errores: al-2 (8 enlaces C–H, no 4); cb-2 (cuenta de carbonos); `reacciones.html`: ao-2 «1-cloropropano» (era clorometano), am-1 «nailon» (es poliuretano), Sandmeyer sin Cl⁻, cb-4 «hidruro», ecuación balanceada de aq-5 (3 : 2) y prueba de Baeyer que sobreafirmaba.
+  - Rigor: avisos de «modelo simplificado» (al-3, al-4, ar-0, ai-3, hg-0), aq-6 (polipropileno no se hace por radicales; «Inicio de la cadena»), ao-2 con SOCl₂ rotulado como variante, ac-1 (el O viene del agua), definiciones de jerga (radical, nucleófilo, ion arenio, intermedio tetraédrico, etc.), rótulos «Producto» más cortos.
+  - Visual: leyenda recortada, aros fuera del lienzo, rótulos que tapaban átomos, pastillas que desbordaban; ajustados en el motor (`rxnvideo.js`) y en las coordenadas.
+- Prueba completa en Chromium: 42 videos, ambas escenas, todas las etapas, sin errores de consola.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.**
+1. La narración de voz (🔊) de los videos no está hecha.
+2. Quedan sin aplicar, por ser opcionales: dibujar R• + •NO₂ literal en al-4, enlaces punteados en hg-0 y las 2 preguntas tipo Saber sugeridas (oxidación de etanol; hidratación del propeno).
+3. En ar-4 (etapa 3) el dibujo del acilo queda algo recargado.
+
+---
+
 ## 2026-12-10 (243) — Videos de reacciones con pausas y rótulos (piloto de 3 reacciones)
 
 **Contexto.** El docente propuso animar cada reacción como un video corto: primero el modelo general con los grupos que entran y salen, luego un ejemplo concreto, con pausas automáticas y rótulos que expliquen cada etapa. Se hizo un piloto para ver si la idea sirve antes de repetirla en las 42 reacciones.

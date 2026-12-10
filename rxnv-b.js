@@ -143,7 +143,7 @@ Object.assign(window.RXNVIDEO_DATOS,{
     pos:{M:[88,22],O3:[88,22,0],O4:[88,22,0]},etq:{M:'MnO₂'},enl:{'M-O3':0,'M-O4':0},roles:{M:'sale'},
     call:[{en:'M',t:'MnO₂ pardo ↓',dx:0,dy:-12}]},
    {tit:'Producto',rot:'Producto: un diol vecinal, con un OH en cada carbono del doble enlace y los dos del mismo lado (cis). No se rompe ningún enlace C–C: en frío y diluido solo se agregan OH. El color violeta desaparece: prueba positiva (sugiere insaturación; otros grupos oxidables también decoloran el KMnO₄).',
-    call:[{en:'O1',t:'OH',dx:-4,dy:-9},{en:'O2',t:'OH',dx:4,dy:-9},{en:'a',t:'diol cis\n(1,2-diol)',dx:8,dy:-12}]}
+    call:[{en:'O1',t:'OH',dx:-4,dy:-9},{en:'O2',t:'OH',dx:4,dy:-9},{en:'a',t:'diol cis\n(1,2-diol)',dx:8,dy:-22}]}
   ]},
  ejemplo:{nom:'Ejemplo: eteno + KMnO₄',
   at:[{id:'a',t:'CH₂'},{id:'b',t:'CH₂'},{id:'M',t:'Mn'},{id:'O1',t:'O'},{id:'O2',t:'O'},{id:'O3',t:'O'},{id:'O4',t:'O'},{id:'Hx',t:'H'},{id:'Hy',t:'H'}],

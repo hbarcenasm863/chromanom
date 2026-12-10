@@ -32,9 +32,9 @@ for(const rid of Object.keys(D)){
       etq=Object.assign({},etq,c.etq||{});
       for(const k in etq)if(/[()]/.test(etq[k]))E(w,'paréntesis en «'+etq[k]+'»');
       const vis=Object.keys(ids).filter(k=>{if(!pos[k]){E(w,'átomo sin posición '+k);return false;}return pos[k][2]>.5;});
-      vis.forEach(k=>{const [x,y]=pos[k];if(x<5||x>95||y<10||y>52)E(w,k+' fuera del lienzo ('+x+','+y+')');
+      vis.forEach(k=>{const [x,y]=pos[k];if(x<5||x>95||y<10||y>52)E(w,k+' fuera del lienzo ('+x+','+y+')');});
       vis.forEach(k=>{const [x,y]=pos[k];if(c.roles&&c.roles[k]&&(x<6.8||x>93.2||y>49.4||y<10))E(w,k+' con aro de rol fuera del lienzo ('+x+','+y+')');
-        const hw=anch(etq[k])/2;if(x-hw<1||x+hw>99)E(w,k+' «'+etq[k]+'» desborda el ancho del lienzo ('+x+')');});});
+        const hw=anch(etq[k])/2;if(x-hw<1||x+hw>99)E(w,k+' «'+etq[k]+'» desborda el ancho del lienzo ('+x+')');});
       for(let a=0;a<vis.length;a++)for(let b=a+1;b<vis.length;b++){const A=pos[vis[a]],B=pos[vis[b]];
         const dx=Math.abs(A[0]-B[0]),dy=Math.abs(A[1]-B[1]);
         if(dx<(anch(etq[vis[a]])+anch(etq[vis[b]]))/2+.6&&dy<7.2)E(w,vis[a]+' y '+vis[b]+' se tapan');}
