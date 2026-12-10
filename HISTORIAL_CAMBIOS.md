@@ -20,6 +20,8 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
   - Visual: leyenda recortada, aros fuera del lienzo, rótulos que tapaban átomos, pastillas que desbordaban; ajustados en el motor (`rxnvideo.js`) y en las coordenadas.
 - Prueba completa en Chromium: 42 videos, ambas escenas, todas las etapas, sin errores de consola.
 
+- Corrección posterior (revisión del docente en el celular): en al-0 (halogenación de alcanos) quedaban dos radicales Cl•/X• sueltos sin destino. Se agregó la etapa «Terminación» (los dos radicales se unen y regeneran Cl₂/X₂) en el modelo general y en el ejemplo; el balance final ahora cuadra. CACHE v149, `?v=99`.
+
 **Pasos manuales.** Ninguno.
 
 **Pendiente.**

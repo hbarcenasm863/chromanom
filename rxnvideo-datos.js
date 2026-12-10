@@ -87,10 +87,13 @@ Object.assign(window.RXNVIDEO_DATOS,{
    {tit:'Sale el H',rot:'Un radical X• (radical: átomo con un electrón sin pareja) le quita un H al alcano. Se forma el enlace H–X (sale como HX) y el alcano queda como radical R•.',
     pos:{X1:[56,26],H:[44,32]},enl:{'R-H':0,'H-X1':1},q:{R:'•',X2:'•'},roles:{H:'sale'},
     call:[{en:'H',t:'sale el H',dx:-2,dy:-8},{en:'R',t:'radical R•',dx:-8,dy:-10}]},
-   {tit:'Propagación',rot:'El radical R• ataca una molécula nueva de X₂: se forma el enlace R–X y sale otro X•, que repite el ciclo. Por eso es una reacción en cadena.',
+   {tit:'Propagación',rot:'El radical R• ataca una molécula nueva de X₂: se forma el enlace R–X y sale otro X•, que repite el ciclo. Por eso es una reacción en cadena. El otro X• de la iniciación sigue libre.',
     pos:{X3:[28,42,1],X4:[46,46,1]},enl:{'R-X3':1,'X3-X4':0},q:{X4:'•',X2:'•'},roles:{X3:'entra'},
     call:[{en:'X3',t:'entra la X',dx:-12,dy:8},{en:'X4',t:'nuevo X•',dx:12,dy:-2}]},
-   {tit:'Producto',rot:'Producto: un haloalcano R–X y HX. Se sustituyó un H por un X: por eso es una SUSTITUCIÓN.',
+   {tit:'Terminación',rot:'Los dos radicales X• que quedaban se encuentran y se unen: se forma de nuevo X₂ y la cadena se detiene. (Antes, cada X• puede repetir el ciclo muchas veces.)',
+    pos:{X4:[84,36]},enl:{'X2-X4':1},roles:{X4:'entra'},
+    call:[{en:'X2',t:'se unen: X–X',dx:-14,dy:-8}]},
+   {tit:'Producto',rot:'Producto: un haloalcano R–X y HX. Se sustituyó un H por un X: por eso es una SUSTITUCIÓN. (El X₂ que sobra es el que no reaccionó.)',
     call:[{en:'R',t:'R–X',dx:-2,dy:-8},{en:'H',t:'HX',dx:4,dy:-8}]}
   ]},
  ejemplo:{nom:'Ejemplo: metano + cloro',
@@ -109,7 +112,10 @@ Object.assign(window.RXNVIDEO_DATOS,{
    {tit:'Propagación',rot:'El radical CH₃• ataca otra molécula de Cl₂: se forma CH₃–Cl y sale un Cl• nuevo que continúa la cadena.',
     pos:{X3:[28,42,1],X4:[46,46,1]},enl:{'R-X3':1,'X3-X4':0},q:{X4:'•',X2:'•'},roles:{X3:'entra'},
     call:[{en:'X3',t:'entra el Cl',dx:-12,dy:8},{en:'X4',t:'nuevo Cl•',dx:12,dy:-2}]},
-   {tit:'Producto',rot:'Producto: clorometano (CH₃Cl) y cloruro de hidrógeno (HCl). Un H del metano fue reemplazado por un Cl.',
+   {tit:'Terminación',rot:'Los dos radicales Cl• que quedaban se encuentran y se unen: se forma de nuevo Cl₂ y la cadena se detiene. (Antes, cada Cl• puede repetir el ciclo muchas veces.)',
+    pos:{X4:[84,36]},enl:{'X2-X4':1},roles:{X4:'entra'},
+    call:[{en:'X2',t:'se unen: Cl–Cl',dx:-14,dy:-8}]},
+   {tit:'Producto',rot:'Producto: clorometano (CH₃Cl) y cloruro de hidrógeno (HCl). Un H del metano fue reemplazado por un Cl. (El Cl₂ que sobra no reaccionó.)',
     call:[{en:'R',t:'clorometano',dx:-2,dy:-8},{en:'H',t:'HCl',dx:10,dy:-14}]}
   ]}
 },
