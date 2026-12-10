@@ -1285,6 +1285,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
         <!-- Comparación molecular -->
 
+        <div data-rxnvideo="al-0"></div>
         <!-- ── RXN-ANIM STEPPER: Halogenación SR (Alcanos) ── -->
         <div class="rxn-anim-stepper">
           <div class="mech-top">
@@ -2153,6 +2154,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
           </div>
         </div>
 
+        <div data-rxnvideo="aq-0"></div>
         <!-- ── RXN-ANIM STEPPER: Hidrohalogenación (Alquenos) ── -->
         <div class="rxn-anim-stepper">
           <div class="mech-top">
@@ -6202,6 +6204,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
           </div>
         </div>
 
+        <div data-rxnvideo="ao-3"></div>
         <!-- ── STEPPER: Esterificación de Fischer — Mecanismo ── -->
         <div class="rxn-anim-stepper">
           <div class="mech-top">
@@ -9912,6 +9915,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script>window.PANTALLA_EXTRA=['.lab'];</script>
 <script src="pantalla.js?v=97"></script>
 <script src="simx.js?v=97"></script>
+<script src="rxnvideo-datos.js?v=97"></script>
+<script src="rxnvideo.js?v=97"></script>
 <script>
 // Narración (narracion.js): bloques que reciben su botón «Escuchar».
 document.querySelectorAll('.tp-head').forEach(function(el){el.setAttribute('data-narrar','');});
@@ -9933,3 +9938,4 @@ if(window.CN_NARRAR){
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
 </body>
 </html>
+        

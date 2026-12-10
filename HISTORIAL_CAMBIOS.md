@@ -7,6 +7,25 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-10 (243) — Videos de reacciones con pausas y rótulos (piloto de 3 reacciones)
+
+**Contexto.** El docente propuso animar cada reacción como un video corto: primero el modelo general con los grupos que entran y salen, luego un ejemplo concreto, con pausas automáticas y rótulos que expliquen cada etapa. Se hizo un piloto para ver si la idea sirve antes de repetirla en las 42 reacciones.
+
+**Cambios.**
+- `rxnvideo.js` (nuevo): motor del video. Canvas con átomos que se mueven, enlaces que se forman (azul) o se rompen (rojo punteado), aros de «entra» (azul) y «sale» (rojo), flechas de electrones, cargas, radicales y rótulos dentro del dibujo. Cada etapa se mueve y se detiene sola; botones Continuar, Anterior, Reiniciar, puntos para saltar de etapa, casilla «Seguir solo» (pausa de lectura según el largo del texto) y velocidad. Pestañas «Modelo general» → «Ejemplo». Pantalla completa con `data-pantalla`, se pausa si no se ve y respeta «reducir movimiento». No usa los cuatro colores del método MDEC.
+- `rxnvideo-datos.js` (nuevo): los guiones. Piloto: Hidrohalogenación de alquenos (`aq-0`, ejemplo propeno + HBr con Markovnikov), Halogenación de alcanos (`al-0`, metano + cloro) y Esterificación de Fischer (`ao-3`, ácido acético + etanol). Agregar una reacción = agregar un bloque de datos y un `<div data-rxnvideo="id">` en su tarjeta.
+- `reacciones.html`: los tres `<div data-rxnvideo>` y los scripts nuevos. `sw.js`: CACHE v146 y los dos archivos.
+- Probado con Chromium (sin errores de consola, recorrido completo general → ejemplo).
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.**
+1. El docente debe decir si el formato le sirve antes de hacer las otras 39 reacciones.
+2. Los guiones aún NO pasan por los agentes expertos de la regla de auditoría (química orgánica, evaluación, currículo, didáctica); se hará con el lote completo.
+3. Algunas reacciones (SN1, E2, Grignard, aldólica) necesitan geometría propia; las pasos son 2D simplificado y el rótulo lo dice.
+
+---
+
 ## 2026-12-09 (242) — Aldebaran_AI: fórmulas, planeación y presentaciones
 
 **Contexto.** El docente pidió que Aldebaran_AI (el paquete portable que corre sin internet) dibuje fórmulas y estructuras, arme planeaciones y presentaciones .pptx sin depender del modelo local, con un diseño futurista, y que quede constancia en los tres repositorios.
