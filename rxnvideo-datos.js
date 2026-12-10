@@ -18,7 +18,8 @@
      fl    [{a:id,b:id,k:curvatura}] flechas curvas de movimiento de electrones
    Colores: azul = entra / enlace que se forma; rojo = sale / enlace que se rompe; gris = lo demás.
    NO se usan los cuatro colores del método MDEC (turquesa, verde, dorado, rosa). ═══ */
-window.RXNVIDEO_DATOS={
+window.RXNVIDEO_DATOS=window.RXNVIDEO_DATOS||{};
+Object.assign(window.RXNVIDEO_DATOS,{
 
 /* ───────── Alquenos · Hidrohalogenación (aq-0) ───────── */
 'aq-0':{
@@ -134,7 +135,7 @@ window.RXNVIDEO_DATOS={
     pos:{Hb:[66,36],Hp:[46,12,0]},enl:{'O3-Hb':0,'O2-Hb':1,'Hp-O1':0},q:{O2:'+'},
     call:[{en:'O2',t:'ahora es H₂O⁺',dx:6,dy:12}]},
    {tit:'Sale el agua',rot:'El agua se va llevando el enlace C–O. El carbono vuelve a formar su doble enlace con el oxígeno y el catalizador se libera.',
-    pos:{O2:[82,46],Ha:[92,52],Hb:[72,52]},enl:{'C-O2':0,'C-O1':2},roles:{O2:'sale'},
+    pos:{O2:[82,46],Ha:[92,50],Hb:[72,50]},enl:{'C-O2':0,'C-O1':2},roles:{O2:'sale'},
     call:[{en:'O2',t:'sale el H₂O',dx:0,dy:-8}]},
    {tit:'Producto',rot:'Producto: un éster (R–COO–R′) y agua. El OH del ácido salió; el grupo O–R′ del alcohol entró.',
     pos:{O3:[56,30],R2:[74,32]},
@@ -151,19 +152,19 @@ window.RXNVIDEO_DATOS={
     pos:{Hp:[46,12,1]},enl:{'Hp-O1':1},q:{C:'δ+',O1:'+'},
     call:[{en:'Hp',t:'catalizador H⁺',dx:6,dy:-6}]},
    {tit:'Entra el etanol',rot:'El oxígeno del etanol ataca al carbono del grupo carbonilo y forma un enlace C–O nuevo.',
-    pos:{O3:[58,22],Hb:[66,12],R2:[74,32]},enl:{'C-O3':1,'C-O1':1},roles:{O3:'entra'},
+    pos:{O3:[58,22],Hb:[66,12],R2:[80,34]},enl:{'C-O3':1,'C-O1':1},roles:{O3:'entra'},
     fl:[{a:'O3',b:'C',k:1}],
     call:[{en:'O3',t:'entra el etanol',dx:10,dy:-5}]},
    {tit:'Un H pasa a otro OH',rot:'Un H⁺ pasa del oxígeno del etanol al OH que venía del ácido: este queda como H₂O⁺, un grupo que sale fácilmente.',
-    pos:{Hb:[66,36],Hp:[46,12,0]},enl:{'O3-Hb':0,'O2-Hb':1,'Hp-O1':0},q:{O2:'+'},
+    pos:{Hb:[62,36],Hp:[46,12,0]},enl:{'O3-Hb':0,'O2-Hb':1,'Hp-O1':0},q:{O2:'+'},
     call:[{en:'O2',t:'ahora es H₂O⁺',dx:6,dy:12}]},
    {tit:'Sale el agua',rot:'Sale una molécula de agua (el OH que venía del ácido) y el carbono recupera su doble enlace con el oxígeno.',
-    pos:{O2:[82,46],Ha:[92,52],Hb:[72,52]},enl:{'C-O2':0,'C-O1':2},roles:{O2:'sale'},
+    pos:{O2:[82,46],Ha:[92,50],Hb:[72,50]},enl:{'C-O2':0,'C-O1':2},roles:{O2:'sale'},
     call:[{en:'O2',t:'sale el H₂O',dx:0,dy:-8}]},
    {tit:'Producto',rot:'Producto: acetato de etilo (CH₃–COO–CH₂CH₃), un éster de olor afrutado, más agua.',
-    pos:{O3:[56,30],R2:[74,32]},
+    pos:{O3:[56,30],R2:[80,34]},
     call:[{en:'C',t:'acetato de etilo',dx:-6,dy:-18},{en:'O2',t:'agua',dx:0,dy:-8}]}
   ]}
 }
 
-};
+});
