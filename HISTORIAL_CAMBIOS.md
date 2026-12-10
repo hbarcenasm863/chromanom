@@ -20,7 +20,7 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
   - Visual: leyenda recortada, aros fuera del lienzo, rótulos que tapaban átomos, pastillas que desbordaban; ajustados en el motor (`rxnvideo.js`) y en las coordenadas.
 - Prueba completa en Chromium: 42 videos, ambas escenas, todas las etapas, sin errores de consola.
 
-- Corrección posterior (revisión del docente en el celular): en al-0 (halogenación de alcanos) quedaban dos radicales Cl•/X• sueltos sin destino. Se agregó la etapa «Terminación» (los dos radicales se unen y regeneran Cl₂/X₂) en el modelo general y en el ejemplo; el balance final ahora cuadra. CACHE v149, `?v=99`.
+- Corrección posterior (revisión del docente en el celular): en al-0 (halogenación de alcanos) sobraban átomos de cloro y no se cumplía la conservación de la masa. Se rehízo con UNA sola molécula de X₂ (dos átomos): un X• arranca el H (forma HX) y el otro X• se une al R• (forma R–X); el rótulo final aclara que en un matraz real ocurre como cadena. Se quitó la etapa de terminación provisional. CACHE v150, `?v=100`. Pendiente: revisar con el mismo criterio de balance de átomos las demás reacciones con radicales (al-4, aq-6).
 
 **Pasos manuales.** Ninguno.
 
