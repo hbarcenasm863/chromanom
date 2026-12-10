@@ -48,7 +48,7 @@ Object.assign(window.RXNVIDEO_DATOS,{
     fl:[{a:'X',b:'e5',k:1}],
     call:[{en:'X',t:'entra la X',dx:22,dy:-6}]},
    {tit:'Producto',rot:'Producto: un haloalcano, R–CHX–CH₃. Entraron un H y un X y no salió ningún átomo: en una adición solo se rompe el enlace π y los dos grupos se suman al doble enlace. El X quedó en el carbono con R, el más sustituido (regla de Markovnikov).',
-    call:[{en:'X',t:'haloalcano',dx:-16,dy:-4},{en:'H',t:'entró el H',dx:16,dy:-6}]}
+    call:[{en:'X',t:'haloalcano',dx:22,dy:-6},{en:'H',t:'entró el H',dx:26,dy:-6}]}
   ]},
  ejemplo:{nom:'Ejemplo: propeno + HBr',
   at:[{id:'c1',t:'CH₂'},{id:'c2',t:'CH'},{id:'c3',t:'CH₃'},{id:'H',t:'H'},{id:'X',t:'Br'},
@@ -88,16 +88,16 @@ Object.assign(window.RXNVIDEO_DATOS,{
     enl:{'R-H':1,'X1-X2':1,'X3-X4':1},
     call:[{en:'R',t:'R–H',dx:4,dy:-10},{en:'X1',t:'X₂: inicia la reacción',dx:8,dy:-8},{en:'X4',t:'X₂: forma R–X',dx:26,dy:0}]},
    {tit:'Iniciación',rot:'La luz (hν) o el calor (Δ) rompen el enlace X–X de una molécula: cada átomo se queda con UN electrón del enlace. Quedan dos radicales X• (radical: átomo con un electrón sin pareja).',
-    pos:{X1:[56,20],X2:[90,20]},enl:{'X1-X2':0},q:{X1:'•',X2:'•'},
+    pos:{X1:[56,20],X2:[90,20]},enl:{'X1-X2':0},q:{X1:'●',X2:'●'},
     call:[{en:'X1',t:'hν o Δ rompe X–X',dx:17,dy:-10},{en:'X2',t:'radical X•',dx:-2,dy:10}]},
    {tit:'Sale el H',rot:'Propagación (parte 1): un radical X• le quita un H al alcano y forma el enlace H–X. El alcano queda como radical R• (con un electrón sin pareja); el otro X• sigue libre.',
-    pos:{X1:[54,28]},enl:{'R-H':0,'H-X1':1},q:{R:'•',X2:'•'},roles:{H:'sale'},
+    pos:{X1:[54,28]},enl:{'R-H':0,'H-X1':1},q:{R:'●',X2:'●'},roles:{H:'sale'},
     call:[{en:'H',t:'sale el H como HX',dx:12,dy:-14},{en:'R',t:'radical R•',dx:-4,dy:-10}]},
    {tit:'Entra el X',rot:'Propagación (parte 2): el radical R• le quita un X a la otra molécula X₂. Se forma el enlace R–X y queda libre un nuevo radical X•, que puede repetir la etapa anterior: por eso es una cadena.',
-    pos:{X3:[24,44],X4:[58,44]},enl:{'X3-X4':0,'R-X3':1},q:{X2:'•',X4:'•'},roles:{X3:'entra'},
+    pos:{X3:[24,44],X4:[58,44]},enl:{'X3-X4':0,'R-X3':1},q:{X2:'●',X4:'●'},roles:{X3:'entra'},
     call:[{en:'X3',t:'entra el X',dx:16,dy:6}]},
    {tit:'Producto',rot:'Producto: un haloalcano R–X y HX; se cambió un H por un X (SUSTITUCIÓN). Los átomos se conservan: R, H y cuatro X antes y después. Los dos radicales X• que quedan siguen la cadena; esta se corta cuando dos radicales se juntan.',
-    q:{X2:'•',X4:'•'},
+    q:{X2:'●',X4:'●'},
     call:[{en:'X3',t:'R–X',dx:-14,dy:0},{en:'X1',t:'HX',dx:10,dy:-9},{en:'X2',t:'siguen la cadena',dx:-4,dy:10},{en:'X4',t:'radical X•',dx:20,dy:0}]}
   ]},
  ejemplo:{nom:'Ejemplo: metano + cloro',
@@ -108,17 +108,17 @@ Object.assign(window.RXNVIDEO_DATOS,{
     enl:{'R-H':1,'X1-X2':1,'X3-X4':1},
     call:[{en:'R',t:'CH₄',dx:4,dy:-10},{en:'X1',t:'Cl₂: inicia la reacción',dx:8,dy:-8},{en:'X4',t:'Cl₂: forma CH₃–Cl',dx:30,dy:0}]},
    {tit:'Iniciación',rot:'La luz ultravioleta rompe el enlace Cl–Cl de una molécula: cada átomo de cloro se queda con UN electrón del enlace. Se forman dos radicales cloro, Cl• (con un electrón sin pareja).',
-    pos:{X1:[56,20],X2:[90,20]},enl:{'X1-X2':0},q:{X1:'•',X2:'•'},
+    pos:{X1:[56,20],X2:[90,20]},enl:{'X1-X2':0},q:{X1:'●',X2:'●'},
     call:[{en:'X1',t:'hν rompe Cl–Cl',dx:17,dy:-10},{en:'X2',t:'radical Cl•',dx:-2,dy:10}]},
    {tit:'Sale el H',rot:'Propagación (parte 1): un Cl• le quita un H al metano y forma HCl. Queda el radical metilo, CH₃•, con un electrón sin pareja; el otro Cl• sigue libre.',
-    pos:{X1:[54,28]},enl:{'R-H':0,'H-X1':1},q:{R:'•',X2:'•'},roles:{H:'sale'},
+    pos:{X1:[54,28]},enl:{'R-H':0,'H-X1':1},q:{R:'●',X2:'●'},roles:{H:'sale'},
     call:[{en:'H',t:'sale el H como HCl',dx:12,dy:-14},{en:'R',t:'radical CH₃•',dx:-4,dy:-10}]},
    {tit:'Entra el Cl',rot:'Propagación (parte 2): el radical CH₃• le quita un Cl a la otra molécula Cl₂. Se forma CH₃–Cl y queda libre un nuevo radical Cl•, que puede repetir la etapa anterior: por eso es una cadena.',
-    pos:{X3:[24,44],X4:[58,44]},enl:{'X3-X4':0,'R-X3':1},q:{X2:'•',X4:'•'},roles:{X3:'entra'},
+    pos:{X3:[24,44],X4:[58,44]},enl:{'X3-X4':0,'R-X3':1},q:{X2:'●',X4:'●'},roles:{X3:'entra'},
     call:[{en:'X3',t:'entra el Cl',dx:16,dy:6}]},
    {tit:'Producto',rot:'Producto: clorometano, CH₃–Cl, y cloruro de hidrógeno, HCl. Los átomos se conservan: 1 C, 4 H y 4 Cl antes y después. Los dos radicales Cl• que quedan siguen la cadena con otras moléculas de metano.',
-    q:{X2:'•',X4:'•'},
-    call:[{en:'X3',t:'clorometano',dx:-8,dy:-12},{en:'X1',t:'HCl',dx:10,dy:-9},{en:'X2',t:'siguen la cadena',dx:-4,dy:10},{en:'X4',t:'radical Cl•',dx:22,dy:0}]}
+    q:{X2:'●',X4:'●'},
+    call:[{en:'X3',t:'clorometano',dx:16,dy:6},{en:'X1',t:'HCl',dx:10,dy:-9},{en:'X2',t:'siguen la cadena',dx:-4,dy:10},{en:'X4',t:'radical Cl•',dx:22,dy:0}]}
   ]}
 },
 
@@ -157,7 +157,7 @@ Object.assign(window.RXNVIDEO_DATOS,{
     call:[{en:'Hp',t:'sale el H⁺',dx:18,dy:0}]},
    {tit:'Producto',rot:'Producto: un éster (R–COO–R′) y agua; el H⁺ del catalizador queda libre. El agua se forma con el OH del ácido y el H del alcohol; el grupo O–R′ del alcohol queda en el éster. Es un equilibrio reversible: se desplaza hacia el éster con exceso de alcohol o quitando el agua.',
     q:{Hp:'+'},
-    call:[{en:'C',t:'éster',dx:-20,dy:-8},{en:'O2',t:'agua',dx:14,dy:-8},{en:'Hp',t:'H⁺ regenerado',dx:18,dy:-1}]}
+    call:[{en:'C',t:'éster',dx:-20,dy:-8},{en:'O2',t:'agua',dx:14,dy:-8},{en:'Hp',t:'H⁺ libre',dx:16,dy:-1}]}
   ]},
  ejemplo:{nom:'Ejemplo: ácido etanoico + etanol',
   at:[{id:'R',t:'CH₃'},{id:'C',t:'C'},{id:'O1',t:'O'},{id:'O2',t:'O'},{id:'Ha',t:'H'},{id:'Hp',t:'H'},{id:'O3',t:'O'},{id:'Hb',t:'H'},{id:'R2',t:'CH₂CH₃'},
@@ -191,7 +191,7 @@ Object.assign(window.RXNVIDEO_DATOS,{
     call:[{en:'Hp',t:'sale el H⁺',dx:18,dy:0}]},
    {tit:'Producto',rot:'Producto: etanoato de etilo (acetato de etilo), CH₃–COO–CH₂CH₃, un éster de olor afrutado, y agua; el H⁺ queda libre. El agua se forma con el OH del ácido y el H del etanol. Es un equilibrio reversible: se desplaza hacia el éster con exceso de etanol o quitando el agua.',
     q:{Hp:'+'},
-    call:[{en:'C',t:'etanoato de etilo',dx:-4,dy:16},{en:'O2',t:'agua',dx:14,dy:-8},{en:'Hp',t:'H⁺ regenerado',dx:18,dy:-1}]}
+    call:[{en:'C',t:'etanoato de etilo',dx:-4,dy:16},{en:'O2',t:'agua',dx:14,dy:-8},{en:'Hp',t:'H⁺ libre',dx:16,dy:-1}]}
   ]}
 }
 
