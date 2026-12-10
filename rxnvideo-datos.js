@@ -66,7 +66,7 @@ Object.assign(window.RXNVIDEO_DATOS,{
     fl:[{a:'X',b:'c2',k:1}],
     call:[{en:'X',t:'entra el Br',dx:22,dy:2}]},
    {tit:'Producto',rot:'Producto: 2-bromopropano, CH₃–CHBr–CH₃. El H que entró ahora forma parte del grupo CH₃ del extremo. No salió ningún átomo.',
-    pos:{H:[26,20,0]},etq:{c1:'CH₃',c2:'CHBr'},enl:{'H-c1':0},
+    pos:{H:[26,20,0]},etq:{c1:'CH₃'},enl:{'H-c1':0},
     call:[{en:'c2',t:'2-bromopropano',dx:-20,dy:-12}]}
   ]}
 },

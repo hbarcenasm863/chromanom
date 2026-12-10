@@ -21,6 +21,7 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 - Prueba completa en Chromium: 42 videos, ambas escenas, todas las etapas, sin errores de consola.
 
 - Corrección posterior (revisión del docente en el celular): en al-0 (halogenación de alcanos) sobraban átomos de cloro y no se cumplía la conservación de la masa. Se rehízo con UNA sola molécula de X₂ (dos átomos): un X• arranca el H (forma HX) y el otro X• se une al R• (forma R–X); el rótulo final aclara que en un matraz real ocurre como cadena. Se quitó la etapa de terminación provisional. CACHE v150, `?v=100`. Pendiente: revisar con el mismo criterio de balance de átomos las demás reacciones con radicales (al-4, aq-6).
+- Revisión de balance de átomos de las 42 reacciones (pedida por el docente): se contó automáticamente cada elemento del primer y del último cuadro de las 42 reacciones, modelo general y ejemplo. De los 25 casos con diferencia, 24 son legítimos (reactivos de 2 equivalentes en ai-0/ai-1, catalizadores que se van como Hg²⁺ o BH₃, agua o H⁺ que aportan o se llevan átomos, fórmulas con coeficientes n en al-1/al-2, Zn que toma un O en aq-4). Solo uno era un error real y se corrigió: en aq-0 (ejemplo) el producto decía «CHBr» y además dibujaba el Br aparte (Br duplicado). al-4, aq-6, ar-0 y ar-1 cuadran. CACHE v151, `?v=101`. Pendiente: revisar también la carga neta de cada cuadro con un conteo automático.
 
 **Pasos manuales.** Ninguno.
 
