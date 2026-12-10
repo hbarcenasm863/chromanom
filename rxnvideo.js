@@ -99,7 +99,7 @@ function montar(box){
   var DUR=2.1;
   function radio(t){return Math.max(3.2,1.2+t.length*1.15);}
   function bola(x,y,t,al,s){
-    var w=Math.max(6.4,1.8+t.length*2.5)*s,h=6.4*s;ctx.globalAlpha=al;
+    var w=Math.max(6.4,1.8+t.length*3.1)*s,h=6.4*s;ctx.globalAlpha=al;
     ctx.fillStyle='#f1f5f9';ctx.strokeStyle=GR;ctx.lineWidth=1.6;
     ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-w/2,y-h/2,w,h,h/2);else ctx.rect(x-w/2,y-h/2,w,h);ctx.fill();ctx.stroke();
     ctx.fillStyle=TX;ctx.font='800 '+Math.round(3.6*s)+'px "Outfit",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y+.3*s);ctx.globalAlpha=1;
@@ -130,7 +130,7 @@ function montar(box){
       if(!P[ab[0]]||!P[ab[1]])continue;var al=Math.min(AL[ab[0]],AL[ab[1]]);
       if(idx===0||oa===ob)bnd(P[ab[0]],P[ab[1]],ob,GR,al,false,1);
       else if(ob>oa){bnd(P[ab[0]],P[ab[1]],ob,AZ,al*(.25+.75*t),false,1);}
-      else{bnd(P[ab[0]],P[ab[1]],oa,RJ,al*(.9-.45*t),true,1);if(ob>0)bnd(P[ab[0]],P[ab[1]],ob,GR,al,false,1);}}
+      else{bnd(P[ab[0]],P[ab[1]],oa,RJ,al*(.95-.3*t),true,1.2);if(ob>0)bnd(P[ab[0]],P[ab[1]],ob,GR,al,false,1);}}
     /* flechas de electrones */
     var ka=t>.55?(t-.55)/.45:0;
     B.fl.forEach(function(f){if(P[f.a]&&P[f.b])flecha(P[f.a],P[f.b],f.k||1,1,ka);});
@@ -138,18 +138,21 @@ function montar(box){
     var salidas={};
     e.fr[0] && Object.keys(B.pos).forEach(function(k2){var r=B.roles[k2];if(r&&AL[k2]>.05){var c=r==='entra'?AZ:RJ;ctx.globalAlpha=.25+.2*Math.sin(performance.now()/260)*(u>=1?1:0)+.1;ctx.fillStyle=c;ctx.beginPath();ctx.arc(P[k2][0],P[k2][1],6.6,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=c;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(P[k2][0],P[k2][1],6.6,0,Math.PI*2);ctx.stroke();}});
     Object.keys(B.pos).forEach(function(k2){var tx=B.etq[k2];bola(P[k2][0],P[k2][1],tx,AL[k2],1);
-      var qq=B.q[k2];if(qq&&AL[k2]>.05){ctx.globalAlpha=AL[k2];ctx.fillStyle=(qq==='•')?TX:(qq.indexOf('−')>=0?RJ:'#b45309');ctx.fillStyle=TX;ctx.font='800 4.2px "Outfit",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(qq,P[k2][0]+Math.max(3.8,(1.8+tx.length*2.5)/2)+1.6,P[k2][1]-4.6);ctx.globalAlpha=1;}});
+      var qq=B.q[k2];if(qq&&AL[k2]>.05){ctx.globalAlpha=AL[k2];ctx.fillStyle=(qq==='•')?TX:(qq.indexOf('−')>=0?RJ:'#b45309');ctx.fillStyle=TX;ctx.font='800 5.2px "Outfit",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(qq,P[k2][0]+Math.max(3.8,(1.8+tx.length*3.1)/2)+2.4,P[k2][1]-5.2);ctx.globalAlpha=1;}});
     /* rótulos dentro del dibujo (aparecen al final del movimiento) */
     var ra=Math.max(0,(t-.6)/.4);
     B.call.forEach(function(c){var p=Array.isArray(c.en)?c.en:P[c.en];if(!p)return;var col=GR;
       if(B.roles[c.en])col=B.roles[c.en]==='entra'?AZ:RJ;
       var x=p[0]+(c.dx||0),y=p[1]+(c.dy||0),r=rotulo(c.t,x,y,col,1,ra,p);
-      ctx.globalAlpha=ra*.7;ctx.strokeStyle=col;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(r[0],r[1]+(p[1]>r[1]?r[3]/2:-r[3]/2));ctx.lineTo(p[0],p[1]+(p[1]>r[1]?-4:4));ctx.stroke();ctx.globalAlpha=1;});
+      ctx.globalAlpha=ra*.7;ctx.strokeStyle=col;ctx.lineWidth=.7;ctx.beginPath();var sx=Math.max(r[0]-r[2]/2,Math.min(r[0]+r[2]/2,p[0])),sy=(Math.abs(p[1]-r[1])>r[3]/2)?r[1]+(p[1]>r[1]?1:-1)*r[3]/2:r[1];
+        if(Math.abs(p[1]-r[1])<=r[3]/2)sx=r[0]+(p[0]>r[0]?1:-1)*r[2]/2;
+        var ddx=p[0]-sx,ddy=p[1]-sy,dl=Math.hypot(ddx,ddy)||1,fin=Math.max(0,dl-4);
+        if(dl>4.5){ctx.moveTo(sx,sy);ctx.lineTo(sx+ddx/dl*fin,sy+ddy/dl*fin);ctx.stroke();}ctx.globalAlpha=1;});
     /* leyenda */
     ctx.font='700 3px "Outfit",sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
-    ctx.fillStyle=AZ;ctx.fillRect(2,2.3,6,1.4);ctx.fillText('entra · enlace nuevo',9.5,3);
-    ctx.fillStyle=RJ;ctx.fillRect(40,2.3,6,1.4);ctx.fillText('sale · enlace que se rompe',47.5,3);
-    ctx.fillStyle=VI;ctx.fillRect(81,2.3,6,1.4);ctx.fillText('electrones',88.5,3);
+    ctx.fillStyle=AZ;ctx.fillRect(2,2.3,6,1.4);ctx.fillText('entra · se forma',9.5,3);
+    ctx.fillStyle=RJ;ctx.fillRect(36,2.3,6,1.4);ctx.fillText('sale · se rompe',43.5,3);
+    ctx.fillStyle=VI;ctx.fillRect(66,2.3,6,1.4);ctx.fillText('electrones',73.5,3);
     ctx.restore();}
 
   /* ── bucle ── */

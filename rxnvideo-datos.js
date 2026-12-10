@@ -84,7 +84,7 @@ Object.assign(window.RXNVIDEO_DATOS,{
    {tit:'Iniciación',rot:'La luz (hν) o el calor (Δ) rompen el enlace X–X: cada átomo se queda con UN electrón. Son dos radicales X•, muy reactivos.',
     pos:{X1:[58,14],X2:[90,14]},enl:{'X1-X2':0},q:{X1:'•',X2:'•'},
     call:[{en:'X1',t:'hν o Δ rompe X–X',dx:6,dy:-8},{en:'X2',t:'radical X•',dx:-2,dy:8}]},
-   {tit:'Sale el H',rot:'Un radical X• le quita un H al alcano. Se forma el enlace H–X (sale como HX) y el alcano queda como radical R•.',
+   {tit:'Sale el H',rot:'Un radical X• (radical: átomo con un electrón sin pareja) le quita un H al alcano. Se forma el enlace H–X (sale como HX) y el alcano queda como radical R•.',
     pos:{X1:[56,26],H:[44,32]},enl:{'R-H':0,'H-X1':1},q:{R:'•',X2:'•'},roles:{H:'sale'},
     call:[{en:'H',t:'sale el H',dx:2,dy:-7},{en:'R',t:'radical R•',dx:-2,dy:-9}]},
    {tit:'Propagación',rot:'El radical R• ataca una molécula nueva de X₂: se forma el enlace R–X y sale otro X•, que repite el ciclo. Por eso es una reacción en cadena.',
@@ -134,10 +134,10 @@ Object.assign(window.RXNVIDEO_DATOS,{
    {tit:'Un H pasa a otro OH',rot:'Un H⁺ se transfiere de un oxígeno a otro: el OH original del ácido se convierte en H₂O⁺, un grupo que sale con mucha facilidad.',
     pos:{Hb:[66,36],Hp:[46,12,0]},enl:{'O3-Hb':0,'O2-Hb':1,'Hp-O1':0},q:{O2:'+'},
     call:[{en:'O2',t:'ahora es H₂O⁺',dx:6,dy:12}]},
-   {tit:'Sale el agua',rot:'El agua se va llevando el enlace C–O. El carbono vuelve a formar su doble enlace con el oxígeno y el catalizador se libera.',
+   {tit:'Sale el agua',rot:'El agua se va llevando el enlace C–O. El carbono vuelve a formar su doble enlace con el oxígeno y el catalizador H⁺ se regenera.',
     pos:{O2:[82,46],Ha:[92,50],Hb:[72,50]},enl:{'C-O2':0,'C-O1':2},roles:{O2:'sale'},
     call:[{en:'O2',t:'sale el H₂O',dx:0,dy:-8}]},
-   {tit:'Producto',rot:'Producto: un éster (R–COO–R′) y agua. El OH del ácido salió; el grupo O–R′ del alcohol entró.',
+   {tit:'Producto',rot:'Producto: un éster (R–COO–R′) y agua. El OH del ácido salió; el grupo O–R′ del alcohol entró. Es un equilibrio reversible: se desplaza hacia el éster con exceso de alcohol o quitando el agua.',
     pos:{O3:[56,30],R2:[74,32]},
     call:[{en:'C',t:'éster',dx:-6,dy:-18},{en:'O2',t:'agua',dx:0,dy:-8}]}
   ]},
@@ -161,7 +161,7 @@ Object.assign(window.RXNVIDEO_DATOS,{
    {tit:'Sale el agua',rot:'Sale una molécula de agua (el OH que venía del ácido) y el carbono recupera su doble enlace con el oxígeno.',
     pos:{O2:[82,46],Ha:[92,50],Hb:[72,50]},enl:{'C-O2':0,'C-O1':2},roles:{O2:'sale'},
     call:[{en:'O2',t:'sale el H₂O',dx:0,dy:-8}]},
-   {tit:'Producto',rot:'Producto: acetato de etilo (CH₃–COO–CH₂CH₃), un éster de olor afrutado, más agua.',
+   {tit:'Producto',rot:'Producto: acetato de etilo (CH₃–COO–CH₂CH₃), un éster de olor afrutado, más agua. Es un equilibrio reversible: se desplaza hacia el éster con exceso de etanol o quitando el agua.',
     pos:{O3:[56,30],R2:[80,34]},
     call:[{en:'C',t:'acetato de etilo',dx:-6,dy:-18},{en:'O2',t:'agua',dx:0,dy:-8}]}
   ]}

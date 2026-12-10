@@ -9,7 +9,7 @@ const E=(id,m)=>{errs++;console.log('ERROR  '+id+': '+m);},Wn=(id,m)=>{warns++;c
 const win={};
 for(const f of files){try{vm.runInNewContext(fs.readFileSync(f,'utf8'),{window:win});}catch(e){E(path.basename(f),'no se puede leer: '+e.message);}}
 const D=win.RXNVIDEO_DATOS||{};
-const anch=t=>Math.max(6.4,1.8+t.length*2.5);
+const anch=t=>Math.max(6.4,1.8+t.length*3.1);
 for(const rid of Object.keys(D)){
   const R=D[rid];total++;
   if(!R.titulo)E(rid,'falta titulo');
@@ -32,7 +32,9 @@ for(const rid of Object.keys(D)){
       etq=Object.assign({},etq,c.etq||{});
       for(const k in etq)if(/[()]/.test(etq[k]))E(w,'paréntesis en «'+etq[k]+'»');
       const vis=Object.keys(ids).filter(k=>{if(!pos[k]){E(w,'átomo sin posición '+k);return false;}return pos[k][2]>.5;});
-      vis.forEach(k=>{const [x,y]=pos[k];if(x<5||x>95||y<10||y>52)E(w,k+' fuera del lienzo ('+x+','+y+')');});
+      vis.forEach(k=>{const [x,y]=pos[k];if(x<5||x>95||y<10||y>52)E(w,k+' fuera del lienzo ('+x+','+y+')');
+      vis.forEach(k=>{const [x,y]=pos[k];if(c.roles&&c.roles[k]&&(x<6.8||x>93.2||y>49.4||y<10))E(w,k+' con aro de rol fuera del lienzo ('+x+','+y+')');
+        const hw=anch(etq[k])/2;if(x-hw<1||x+hw>99)E(w,k+' «'+etq[k]+'» desborda el ancho del lienzo ('+x+')');});});
       for(let a=0;a<vis.length;a++)for(let b=a+1;b<vis.length;b++){const A=pos[vis[a]],B=pos[vis[b]];
         const dx=Math.abs(A[0]-B[0]),dy=Math.abs(A[1]-B[1]);
         if(dx<(anch(etq[vis[a]])+anch(etq[vis[b]]))/2+.6&&dy<7.2)E(w,vis[a]+' y '+vis[b]+' se tapan');}
@@ -46,7 +48,7 @@ for(const rid of Object.keys(D)){
       (c.call||[]).forEach(k=>{if(!ids[k.en]){E(w,'rótulo de átomo inexistente '+k.en);return;}
         const ls=k.t.split('\n');if(ls.some(l=>l.length>30))E(w,'rótulo con línea muy larga: '+k.t);
         
-        const bw=Math.max(...ls.map(l=>l.length))*1.8+4,bh=ls.length*4.1+2.4;
+        const bw=Math.max(...ls.map(l=>l.length))*1.85+4,bh=ls.length*4.1+2.4;
         let x=pos[k.en][0]+(k.dx||0),y=pos[k.en][1]+(k.dy||0);x=Math.max(bw/2+1,Math.min(99-bw/2,x));y=Math.max(bh/2+7,Math.min(55-bh/2,y));
         const an=pos[k.en];if(Math.abs(an[0]-x)<bw/2+5&&Math.abs(an[1]-y)<bh/2+5){y=an[1]+(y<=an[1]?-1:1)*(bh/2+6);if(y<bh/2+7)y=an[1]+bh/2+6;}
         vis.forEach(o=>{const P=pos[o];if(Math.abs(P[0]-x)<bw/2+(anch(etq[o]))/2&&Math.abs(P[1]-y)<bh/2+3.6)Wn(w,'rótulo «'+k.t+'» tapa a '+o);});
