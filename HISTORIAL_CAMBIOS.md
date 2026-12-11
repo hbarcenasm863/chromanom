@@ -7,6 +7,29 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-11 (245) — Auditoría estricta de las 42 animaciones: materia, carga y mecanismo exactos
+
+**Contexto.** El docente revisó en el celular y halló cloros de más en la halogenación de alcanos. Estableció la regla: en química no hay errores «menores»; todo debe cumplir la conservación de la materia y de la energía y el mecanismo exacto de cada reacción. Antes los auditores habían leído sobre todo los textos, y un átomo duplicado (Br en aq-0) y radicales sueltos (al-0) pasaron.
+
+**Cambios.**
+- `herramientas/balance-rxnvideo.js` (nuevo): cuenta los átomos visibles de cada elemento en el primer y último cuadro de las 84 escenas y falla si no son iguales (solo se permite declarar `ext` en la escena si algo entra o sale de forma exacta). Resultado: 84 escenas, 0 errores. `validar-rxnvideo.js`: 0 errores, 0 avisos. Hay que correr ambos al tocar un guion.
+- Segunda auditoría, estricta, con 8 agentes (uno por archivo de guiones) más uno para las tarjetas de `reacciones.html`. Cada uno verificó cuadro por cuadro átomos, carga neta, flechas de electrones y mecanismo, y rehízo lo inexacto. Los cambios más grandes:
+  - al-0: cadena exacta (iniciación, dos propagaciones, terminación) con 2 Cl₂ al inicio; entran CH₄ + 2 Cl₂ y salen CH₃Cl + HCl + Cl₂ sobrante. Decisión del docente entre tres opciones.
+  - al-2 (balance con átomos explícitos), al-3 (sin carbocatión primario), al-4 (R• + •NO₂), aq-0 (flechas desde el enlace), aq-3, aq-4 (cargas del ozono y Zn balanceado), aq-5 (Baeyer con Mn(V), 3:2 y agua), ai-0/ai-1 (los dos equivalentes visibles), ai-2 (adsorción en Pd), ai-3 (tautomería en dos pasos con H⁺), ai-4, ar-0 (complejo Br–Br–FeBr₃, sin Br⁺ libre), ar-2 (SO₃ real), ar-3, ar-4 (AlCl₃ no se consume), hg-0 (estado de transición con enlaces parciales), hg-1 (plano trigonal), hg-2, ao-0 (temperaturas por tipo de alcohol), ao-1 (éster de cromato), ao-2 (ejemplo etanol + HBr), ao-3 (Fischer con H⁺ visible), am-1, am-2, cb-0 (H unido a dos átomos), cb-1 (BH₄⁻), cb-2, cb-3 (enolato con carga en O), cb-4 (Tollens balanceado), ac-0, ac-1 (el O viene del agua), dv-0, dv-1, dv-2 (H₃O⁺ y pasos reales).
+  - 17 correcciones en las tarjetas de `reacciones.html` para que coincidan con los videos (incluido el objeto `RF` que reescribe textos al cargar): al-3, al-4, aq-1, aq-5, ai-0, ai-3, ar-0, ar-3, ar-4, ao-0 a ao-3, am-2, cb-0, cb-4, ac-1, dv-1, dv-2.
+- Prueba completa en Chromium: 42 videos, ambas escenas, todas las etapas, sin errores de consola. `sw.js` CACHE v152, `?v=102`.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.**
+1. La narración de voz (🔊) de los videos no está hecha.
+2. Límites del motor, rotulados en los videos: no hay flecha de un solo electrón (homólisis), ni enlaces parciales ni de tres centros, ni el oxidante Cr(VI) como átomo.
+3. aq-6 conserva la unidad repetitiva entre paréntesis, `—(CH₂—CH₂)ₙ—` (notación de polímero); si el docente prefiere corchetes, es un cambio aparte.
+4. Falta contar también la carga neta automáticamente (los auditores la revisaron cuadro por cuadro a mano).
+5. Las demás páginas del sitio (fuera de `reacciones.html`) no se auditaron con este criterio.
+
+---
+
 ## 2026-12-10 (244) — Videos de las 42 reacciones y auditoría de expertos
 
 **Contexto.** El docente aprobó el piloto y pidió hacer todas las reacciones restantes y auditarlas con químicos expertos para evitar errores conceptuales.

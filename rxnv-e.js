@@ -373,7 +373,7 @@ Object.assign(window.RXNVIDEO_DATOS,{
     call:[{en:'Hx',t:'entra el H⁺',dx:-4,dy:-12}]},
    {tit:'Sale H₂O: ion nitrosonio',
     rot:'Sale una molécula de agua (el OH y el H⁺ que llegó). Queda el ion nitrosonio, N≡O⁺, que es el electrófilo: busca electrones y es el que ataca a la amina.',
-    pos:{Oh:[80,49],Hx:[68,49]},
+    pos:{Oh:[76,49],Hx:[64,49]},
     enl:{'Oh-Nn':0,'Nn-On':3},
     q:{On:'+',Cl:'−'},
     roles:{Oh:'sale',Hx:'sale'},
@@ -413,7 +413,7 @@ Object.assign(window.RXNVIDEO_DATOS,{
     rot:'Producto: la sal de diazonio, Ar–N₂⁺ Cl⁻, y 2 H₂O. Balance: ArNH₂ + HNO₂ + HCl → ArN₂⁺ Cl⁻ + 2 H₂O. Debe mantenerse a 0–5 °C: si se calienta, pierde N₂.',
     pos:{Cl:[50,14]},
     q:{N:'+',Cl:'−'},
-    call:[{en:'Nn',t:'N₂⁺ (sal de\ndiazonio)',dx:-6,dy:2},{en:'Cl',t:'Cl⁻',dx:14,dy:-2}]}
+    call:[{en:'Nn',t:'N₂⁺ (sal de\ndiazonio)',dx:-10,dy:2},{en:'Cl',t:'Cl⁻',dx:14,dy:-2}]}
   ]},
  ejemplo:{nom:'Ejemplo: anilina + NaNO₂/HCl',
   at:[{id:'r0',t:'C'},{id:'r1',t:'CH'},{id:'r2',t:'CH'},{id:'r3',t:'CH'},{id:'r4',t:'CH'},{id:'r5',t:'CH'},{id:'N',t:'N'},{id:'Ha',t:'H'},{id:'Hb',t:'H'},{id:'Oh',t:'OH'},{id:'Nn',t:'N'},{id:'On',t:'O'},{id:'Hx',t:'H'},{id:'Cl',t:'Cl'}],
@@ -433,7 +433,7 @@ Object.assign(window.RXNVIDEO_DATOS,{
     call:[{en:'Hx',t:'entra el H⁺',dx:-4,dy:-12}]},
    {tit:'Sale H₂O: ion nitrosonio',
     rot:'Sale una molécula de agua y queda el ion nitrosonio, N≡O⁺, que es el electrófilo: es el que ataca a la anilina.',
-    pos:{Oh:[80,49],Hx:[68,49]},
+    pos:{Oh:[76,49],Hx:[64,49]},
     enl:{'Oh-Nn':0,'Nn-On':3},
     q:{On:'+',Cl:'−'},
     roles:{Oh:'sale',Hx:'sale'},
@@ -473,7 +473,7 @@ Object.assign(window.RXNVIDEO_DATOS,{
     rot:'Producto: cloruro de bencenodiazonio, C₆H₅–N₂⁺ Cl⁻, y 2 H₂O. Balance: C₆H₅NH₂ + HNO₂ + HCl → C₆H₅N₂⁺ Cl⁻ + 2 H₂O. Es inestable: sin el frío (0–5 °C) pierde N₂ y da fenol.',
     pos:{Cl:[50,14]},
     q:{N:'+',Cl:'−'},
-    call:[{en:'Nn',t:'N₂⁺ (sal de\ndiazonio)',dx:-6,dy:2},{en:'Cl',t:'Cl⁻',dx:14,dy:-2}]}
+    call:[{en:'Nn',t:'N₂⁺ (sal de\ndiazonio)',dx:-10,dy:2},{en:'Cl',t:'Cl⁻',dx:14,dy:-2}]}
   ]}
 },
 
@@ -492,7 +492,7 @@ Object.assign(window.RXNVIDEO_DATOS,{
    {tit:'Se forma el CN⁻',
     rot:'El OH⁻ le quita el H⁺ al HCN y forma agua. Sus electrones quedan en el C: aparece el ion cianuro, CN⁻, el nucleófilo.',
     pos:{Ob:[40,16]},
-    enl:{'Hc-Cc':0,'Hc-Ob':1},
+    enl:{'Cc-Hc':0,'Hc-Ob':1},
     q:{Cc:'−'},
     roles:{Hc:'sale'},
     fl:[{a:'Ob',b:'Hc',k:1},{a:'Hc',b:'Cc',k:-1}],
@@ -530,7 +530,7 @@ Object.assign(window.RXNVIDEO_DATOS,{
    {tit:'Se forma el CN⁻',
     rot:'El OH⁻ le quita el H⁺ al HCN y forma agua. Queda el ion cianuro, CN⁻, el nucleófilo.',
     pos:{Ob:[40,16]},
-    enl:{'Hc-Cc':0,'Hc-Ob':1},
+    enl:{'Cc-Hc':0,'Hc-Ob':1},
     q:{Cc:'−'},
     roles:{Hc:'sale'},
     fl:[{a:'Ob',b:'Hc',k:1},{a:'Hc',b:'Cc',k:-1}],
