@@ -17,7 +17,7 @@ for(const rid of Object.keys(D)){
     const sc=R[cual],id=rid+'/'+cual;
     if(!sc){E(id,'falta la escena');continue;}
     if(!sc.nom)E(id,'falta nom');
-    if(!sc.f||sc.f.length<4||sc.f.length>9)E(id,'debe tener entre 4 y 9 etapas');
+    if(!sc.f||sc.f.length<4||sc.f.length>12)E(id,'debe tener entre 4 y 12 etapas');
     const ids={};(sc.at||[]).forEach(a=>{if(ids[a.id])E(id,'átomo repetido '+a.id);ids[a.id]=1;if(/[()]/.test(a.t))E(id,'paréntesis en la fórmula «'+a.t+'»');});
     let pos={},enl={},etq={};(sc.at||[]).forEach(a=>etq[a.id]=a.t);
     (sc.f||[]).forEach((c,i)=>{

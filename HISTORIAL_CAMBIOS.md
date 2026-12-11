@@ -19,6 +19,8 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
   - 17 correcciones en las tarjetas de `reacciones.html` para que coincidan con los videos (incluido el objeto `RF` que reescribe textos al cargar): al-3, al-4, aq-1, aq-5, ai-0, ai-3, ar-0, ar-3, ar-4, ao-0 a ao-3, am-2, cb-0, cb-4, ac-1, dv-1, dv-2.
 - Prueba completa en Chromium: 42 videos, ambas escenas, todas las etapas, sin errores de consola. `sw.js` CACHE v152, `?v=102`.
 
+- Ajuste final pedido por el docente en al-0: el ejemplo ahora muestra la cloración completa hasta CCl₄ (tetraclorometano) con 12 etapas: iniciación, cuatro rondas de propagación (CH₃Cl, CH₂Cl₂, CHCl₃, CCl₄) con sus cuatro HCl, y terminación. Se explica de dónde sale el Cl₂ sobrante: es el de la molécula que inició la reacción (se rompe al empezar y se regenera al terminar). Entran CH₄ + 5 Cl₂, salen CCl₄ + 4 HCl + Cl₂; neto CH₄ + 4 Cl₂ → CCl₄ + 4 HCl. El validador admite hasta 12 etapas. CACHE v153, `?v=103`.
+
 **Pasos manuales.** Ninguno.
 
 **Pendiente.**
