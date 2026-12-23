@@ -7,6 +7,31 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-23 (247) — Laboratorio: 4 prácticas nuevas, ensayos repetidos y vista de partículas
+
+**Contexto.** El docente preguntó qué diría un experto en química que falta en los simuladores y pidió hacer todo lo de esa lista.
+
+**Prácticas nuevas (ya son 15).** Cromatografía de pigmentos, extracción ácido-base, punto de fusión y fermentación. Están en `lab3d-practicas2.js`.
+
+**Mejoras para todas las prácticas.**
+- **Cada estudiante tiene su muestra.** Los datos o la muestra desconocida cambian según el número de muestra, que sale impreso en el informe. En unas pocas prácticas solo varían un poco las lecturas. En `docente.html`, la pestaña «🥽 Laboratorio» da la clave de cada muestra para comprobar un informe.
+- **El avance se guarda.** Si la página se recarga o el celular se apaga, una práctica terminada se recupera completa con su informe. Si quedó a medias, se conservan los datos y el puntaje, y se repite el procedimiento con la misma muestra.
+- **Medir como en un laboratorio.** En las prácticas con un resultado numérico que se puede comparar, se repiten ensayos y se calcula promedio, dispersión y error porcentual. Cada instrumento trae su incertidumbre y las respuestas piden cifras significativas.
+- **Errores con consecuencia.** Los errores de procedimiento quedan anotados como incidentes, y algunos cambian el resultado. Una lectura mal anotada, si el estudiante insiste, pasa a sus cálculos.
+- **«Diseña tú».** El estudiante no ve los pasos: escribe variables, muestra control y procedimiento antes de tocar el mesón.
+- **Vista de partículas.** Cada práctica muestra lo que pasa con los átomos, iones y moléculas. `herramientas/probar-particulas.js` comprueba que cada etapa conserve átomos y carga.
+- **Rúbrica** en el informe, con autoevaluación y columna para el docente.
+
+**Auditoría.** Cinco agentes expertos independientes revisaron los dos sitios: química inorgánica (28 hallazgos), química orgánica (33), evaluación Icfes y currículo MEN (30), datos e incertidumbre (28) y didáctica, seguridad y accesibilidad (24). Se corrigió, entre otros: la densidad del butan-2-ol, el rendimiento de la extracción, las temperaturas de las mezclas en el punto de fusión y el CO₂ que queda disuelto en la fermentación. el formulario tapaba el aparato en el celular, los lectores de pantalla no recibían las lecturas de los instrumentos y faltaban riesgos de algunos reactivos.
+
+**Pruebas.** `herramientas/probar-laboratorio.js` hace todas las prácticas de principio a fin, en computador y en celular (390 px). También se probaron recargar la página, repetir ensayos, el modo «Diseña tú», el informe y la pestaña del docente.
+
+**Service worker.** `chromanom-v155`; los archivos del laboratorio se piden con `?v=99`.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** Probar las prácticas en celulares reales de los estudiantes.
+
 ## 2026-12-23 (246) — Laboratorio virtual en 3D y piezas hechas en Blender
 
 **Contexto.** El docente pidió arreglar con Blender las animaciones y simulaciones de laboratorio, y que cada sitio tenga su página de laboratorio, donde el estudiante haga prácticas y con sus observaciones escriba el informe. Entregó el guion de la prueba de Tollens y pidió generar los que faltaran según los temas.

@@ -462,6 +462,7 @@ body.sin-eval .solo-eval{display:none}
     <button type="button" role="tab" id="tab-cripto" data-tab="criptograma" data-panel="cr" aria-controls="panel-cr" aria-selected="false" tabindex="-1">🔐 Criptograma</button>
     <button type="button" role="tab" id="tab-mapa" data-tab="mapa" data-panel="mp" aria-controls="panel-mp" aria-selected="false" tabindex="-1">🗺️ Mapa conceptual</button>
     <button type="button" role="tab" id="tab-detective" data-tab="detective" data-panel="dt" aria-controls="panel-dt" aria-selected="false" tabindex="-1">🕵️ Detective químico</button>
+    <button type="button" role="tab" id="tab-laboratorio" data-tab="laboratorio" data-panel="lb" aria-controls="panel-lb" aria-selected="false" tabindex="-1">🥽 Laboratorio</button>
     <button type="button" role="tab" id="tab-ori" data-tab="orientaciones" data-panel="ori" aria-controls="panel-ori" aria-selected="false" tabindex="-1">📖 Orientaciones</button>
   </div>
 
@@ -795,6 +796,7 @@ body.sin-eval .solo-eval{display:none}
   <section class="panel act-panel" id="panel-cr" role="tabpanel" aria-labelledby="tab-cripto" hidden><div id="cr-app" class="ex-app" data-estilo="cn"></div></section>
   <section class="panel act-panel" id="panel-mp" role="tabpanel" aria-labelledby="tab-mapa" hidden><div id="mp-app" class="ex-app" data-estilo="cn"></div></section>
   <section class="panel act-panel" id="panel-dt" role="tabpanel" aria-labelledby="tab-detective" hidden><div id="dt-app" class="ex-app" data-estilo="cn"></div></section>
+  <section class="panel" id="panel-lb" role="tabpanel" aria-labelledby="tab-laboratorio" hidden><div id="lb-app"><p>Cargando…</p></div></section>
   <section class="panel" id="panel-ori" role="tabpanel" aria-labelledby="tab-ori" hidden>
     <div class="aviso" style="margin:0 0 16px">Esta sección resume cómo usar ChromaNom en clase. Puede imprimirla completa o solo la secuencia y las rúbricas.</div>
   <div class="doc-tools">
@@ -1139,7 +1141,7 @@ window.addEventListener('afterprint',function(){
 (function(){
   var btns=[].slice.call(document.querySelectorAll('.tabs [role=tab]'));
   var IDS=btns.map(function(b){return b.dataset.tab;});
-  var PANELES={gen:'panel-gen',bs:'panel-bs',lab:'panel-lab',cz:'panel-cz',ah:'panel-ah',sp:'panel-sp',cr:'panel-cr',mp:'panel-mp',dt:'panel-dt',ori:'panel-ori'};
+  var PANELES={gen:'panel-gen',bs:'panel-bs',lab:'panel-lab',cz:'panel-cz',ah:'panel-ah',sp:'panel-sp',cr:'panel-cr',mp:'panel-mp',dt:'panel-dt',lb:'panel-lb',ori:'panel-ori'};
   var oriIds=['metodo','mapa','secuencia','curriculo','rubricas','seguimiento','evaluacion','faq'];
   function aplicarTipo(tipo){
     var r=document.querySelector('input[name=tipodoc][value="'+tipo+'"]');
@@ -1216,9 +1218,15 @@ window.addEventListener('afterprint',function(){
 <script src="extras.js?v=97"></script>
 <script src="pwa-install.js?v=97"></script>
 <script src="text-zoom.js?v=97"></script>
-<script src="site-ui.js?v=98"></script>
+<script src="site-ui.js?v=99"></script>
 <script src="calidad.js?v=97"></script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
 <script src="contador.js?v=3" data-sitio="chromanom" defer></script>
+<script>
+/* Pestaña «Laboratorio»: carga el laboratorio solo cuando se abre */
+(function(){var b=document.getElementById('tab-laboratorio'),c=document.getElementById('lb-app'),ya=false;if(!b||!c)return;
+  function abre(){if(ya)return;ya=true;var F=['lab3d.js?v=99','lab3d-mas.js?v=99','lab3d-practicas.js?v=99','lab3d-practicas2.js?v=99'],i=0;(function sig(){if(i>=F.length){LAB3D.docente(c,'laboratorio.html');return;}var s=document.createElement('script');s.src=F[i++];s.onload=sig;s.onerror=function(){ya=false;c.innerHTML='<p>No se pudo cargar. Revisa la conexión y abre otra vez esta pestaña.</p>';};document.body.appendChild(s);})();}
+  b.addEventListener('click',abre);b.addEventListener('focus',abre);if(location.hash==='#laboratorio'||b.getAttribute('aria-selected')==='true')abre();})();
+</script>
 </body>
 </html>

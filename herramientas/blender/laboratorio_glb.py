@@ -249,6 +249,23 @@ raiz('Lamina_Plastico', radio=.12, boca=.06); caja(.2, .15, .04, TIN, (0, 0, 0),
 raiz('Embudo_Separacion', radio=.4, boca=1.6, perfil=[[.03, .35], [.3, .75], [.34, .95], [.25, 1.2], [.1, 1.38]], cap=150)
 torno([(.03, 0), (.03, .3), (.05, .34), (.32, .74), (.36, .95), (.27, 1.21), (.11, 1.4), (.11, 1.52)], VID, 'Embudo_vidrio'); cil(.05, .3, TEF, (-.15, 0, .28), (0, PI/2, 0), n='Llave_Embudo'); cil(.1, .12, TEF, (0, 0, 1.48), n='Tapon_Embudo'); liquido([(.03, .35), (.3, .75), (.34, .95), (.25, 1.2)], .6)
 
+# Calorimetría, electrólisis, cromatografía, punto de fusión y colorimetría
+vidrio('Vaso_Icopor', [(.3, 0), (.32, .02), (.44, .95), (.47, .95)], [(.27, .05), (.4, .95)], 250, m=mat('Mat_Icopor', (246, 247, 244), .9), borde=.03)
+raiz('Bloque_Metal', radio=.16, boca=.4); cil(.15, .34, TIN, bis=.02, n='Bloque'); aro(.05, .014, MET, (0, 0, .4), (PI/2, 0, 0), 18, n='Gancho')
+raiz('Fuente_DC', radio=.7, boca=.8)
+caja(1.2, .6, .78, GRI, b=.05, n='Caja_Fuente'); caja(.62, .02, .28, PAN, (-.2, -.305, .4), b=0, n='Pantalla')
+cil(.09, .07, NEG, (.38, -.3, .55), (PI/2, 0, 0), n='Perilla'); cil(.05, .07, NEG, (-.3, -.3, .18), (PI/2, 0, 0), n='Borne_menos'); cil(.05, .07, CAU, (.1, -.3, .18), (PI/2, 0, 0), n='Borne_mas')
+raiz('Placa', radio=.35, boca=1.62); caja(.62, .03, 1.6, TIN, b=.004, n='Placa_silica'); caja(.6, .004, .012, GRI, (0, -.018, .2), b=0, n='Linea_origen')
+raiz('Mancha', radio=.05, boca=.05); cil(.045, .008, TIN, (0, -.02, 0), (PI/2, 0, 0), n='Pigmento')
+raiz('Camara', radio=.5, boca=2.0, perfil=[[.46, .04], [.46, 1.9]], cap=800)
+torno([(0, 0), (.48, 0), (.5, .03), (.5, 1.95)], VID, 'Camara_vidrio', 40); aro(.5, .022, VID, (0, 0, 1.95), n='Camara_borde'); liquido([(.46, .04), (.46, 1.9)], .06)
+raiz('Aparato_Fusion', radio=.8, boca=1.3)
+caja(1.1, .8, .5, GRI, b=.06, n='Base_Fusion'); caja(.5, .02, .24, PAN, (-.18, -.405, .14), b=0, n='Pantalla'); cil(.08, .07, NEG, (.34, -.4, .26), (PI/2, 0, 0), n='Perilla_Fusion')
+cil(.24, .42, OSC, (0, .05, .5), n='Bloque_calefactor'); cil(.13, .5, NEG, (0, -.05, .72), (PI/2+.35, 0, 0), n='Ocular_Fusion'); socket('Socket_Capilar', (0, .1, .92))
+raiz('Capilar', radio=.2, boca=.8); cil(.045, .8, VID, n='Capilar_vidrio'); cil(.036, .16, TIN, (0, 0, .02), n='Muestra_Capilar')
+raiz('Colorimetro', radio=.7, boca=.8)
+caja(1.2, .9, .45, BLA, b=.06, n='Caja_Colorimetro'); caja(.7, .02, .26, PAN, (-.12, -.455, .1), b=0, n='Pantalla'); cil(.17, .1, NEG, (.2, .1, .45), n='Portaceldas'); socket('Socket_Celda', (.2, .1, .5))
+
 bpy.ops.export_scene.gltf(filepath=SAL, export_format='GLB', export_apply=True, export_extras=True, export_yup=True, export_texcoords=False, export_animations=False, export_cameras=False, export_lights=False)
 tri = sum(len(p.vertices)-2 for o in bpy.data.objects if o.type == 'MESH' for p in o.data.polygons)
 print('objetos', sum(1 for o in bpy.data.objects if o.type == 'EMPTY' and not o.parent), 'triángulos', tri)

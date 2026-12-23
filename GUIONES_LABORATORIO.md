@@ -1,8 +1,8 @@
 # Guiones del laboratorio virtual
 
-Archivo generado con `herramientas/guiones-laboratorio.js` a partir de `lab3d-practicas.js`. No editarlo a mano: se cambia la práctica y se vuelve a generar.
+Archivo generado con `herramientas/guiones-laboratorio.js` a partir de `lab3d-practicas.js`, `lab3d-practicas2.js`, `lab3d-particulas.js`. No editarlo a mano: se cambia la práctica y se vuelve a generar.
 
-Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) y se exportan a `lab3d.glb`. Hay 11 prácticas.
+Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) y se exportan a `lab3d.glb`. Hay 15 prácticas.
 
 ---
 
@@ -35,6 +35,10 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 
 **Tabla de datos:** Muestra · Aspecto antes · Aspecto después de 4 min a 60 °C · Prueba de Tollens
 
+**Partículas:**
+- *Antes de calentar:* El propanal y el complejo de plata están disueltos. Na⁺ y NO₃⁻ son iones espectadores.
+- *El espejo de plata:* El propanal perdió 2 electrones y se oxidó a propanoato. Cada ion plata ganó uno y quedó como átomo de plata sobre el vidrio.
+
 **Preguntas de análisis:**
 1. ¿Qué parte de la estructura del aldehído explica que reaccione y la cetona no?
 2. En esta reacción, ¿qué sustancia se oxida y cuál se reduce? Usa la ecuación como evidencia.
@@ -49,9 +53,9 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 
 **Pregunta:** ¿Cómo se demuestra que una sustancia contiene carbono e hidrógeno?
 
-**Objetivo:** Detectar carbono e hidrógeno en tres sustancias con óxido de cobre (II), agua de cal y sulfato de cobre (II) anhidro, y clasificarlas como orgánicas o inorgánicas.
+**Objetivo:** Detectar carbono e hidrógeno en cuatro sustancias, una de ellas desconocida, con óxido de cobre (II), agua de cal y sulfato de cobre (II) anhidro, y clasificarlas como orgánicas o inorgánicas.
 
-**Materiales:** Tubo de ensayo resistente al calor, tubo de desprendimiento con tapón, soporte con pinza, mechero, óxido de cobre (II), agua de cal, sulfato de cobre (II) anhidro (sobre un algodón, en la salida del tubo de reacción), azúcar, almidón y sal de cocina.
+**Materiales:** Tubo de ensayo resistente al calor, tubo de desprendimiento con tapón, soporte con pinza, mechero, óxido de cobre (II), agua de cal, sulfato de cobre (II) anhidro (sobre un algodón, en la salida del tubo de reacción), azúcar, almidón, sal de cocina y muestra X.
 
 **Seguridad:**
 - Saca el tubo del agua de cal antes de apagar el mechero: si no, el líquido se devuelve al tubo caliente y lo rompe.
@@ -67,12 +71,18 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_02_MEZCLA` | Pon azúcar y luego CuO en el tubo de reacción. | Queda una mezcla negra en el fondo del tubo. | Calentar sin CuO: falta el oxidante. |
 | `STATE_03_MONTAJE` | Conecta el tubo de desprendimiento al tubo de reacción: su punta queda dentro del agua de cal. | El gas ya tiene por dónde salir. | Calentar sin conectar: el gas se pierde y no se detecta. |
 | `STATE_04_CALENTAR` | Enciende el mechero con los fósforos y observa el agua de cal y el CuSO₄. | Burbujas en el agua de cal, que se enturbia; el CuSO₄ se pone azul. | Apagar el mechero sin sacar el tubo: el agua de cal se devuelve. |
-| `STATE_05_OTRAS` | Repite con el almidón y con la sal: muestra al tubo, CuO, y fósforos al mechero. Los tubos se cambian solos por unos limpios. | El almidón da CO₂ y agua; la sal no. | — |
+| `STATE_05_OTRAS` | Repite con el almidón, con la sal y con la muestra X: muestra al tubo, CuO, y fósforos al mechero. Los tubos se cambian solos por unos limpios. | El almidón da CO₂ y agua; la sal no. La muestra X se compara con ellas. | — |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
 **Tabla de datos:** Muestra · Agua de cal · CuSO₄ anhidro · Conclusión
 
 **Cálculos:** 1, con tolerancia de 2 %.
+
+**Ensayos repetidos:** Porcentaje de carbono en el azúcar (%).
+
+**Partículas:**
+- *Agua de cal:* El agua de cal tiene iones Ca²⁺ y OH⁻ disueltos: es transparente.
+- *Llega el CO₂:* El carbono de la muestra sale como CO₂. Con el Ca²⁺ y el OH⁻ forma CaCO₃, un sólido blanco que enturbia el líquido, y agua.
 
 **Preguntas de análisis:**
 1. ¿Qué dato demuestra que el azúcar tiene hidrógeno? ¿Y cuál demuestra que tiene carbono?
@@ -110,6 +120,11 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 
 **Cálculos:** 1, con tolerancia de 2 %.
 
+**Partículas:**
+- *Hex-1-eno y bromo:* Moléculas de hex-1-eno y de bromo (de color naranja) en un solvente sin agua.
+- *Después de la adición:* Cada molécula de bromo se agregó a un enlace doble. Ya no queda Br₂ y el color desaparece. En agua de bromo también se forma otro producto, con un −OH.
+- *Hexano y bromo:* El hexano solo tiene enlaces simples. Sin luz no reacciona: el bromo, y su color, se quedan.
+
 **Preguntas de análisis:**
 1. Dibuja el producto de la adición de Br₂ (disuelto en un solvente sin agua) al hex-1-eno y escribe su nombre.
 2. ¿Qué hibridación tienen los carbonos que reaccionan y cuál tienen después de la adición?
@@ -138,13 +153,20 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 |---|---|---|---|
 | `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los reactivos. | Tocar cualquier frasco sin protección: «Equipa primero tu bata y gafas de seguridad». |
 | `STATE_02_CERO` | Pon la celda con agua en el polarímetro. Gira el analizador hasta que pase la menor luz y toca el polarímetro para leer. | El campo queda oscuro en 0,0°: el aparato está calibrado. | Leer sin buscar el mínimo de luz: el ángulo no corresponde a la muestra. |
-| `STATE_03_ENANTIOMEROS` | Mide el (S)-butan-2-ol y luego el (R)-butan-2-ol. | Los dos giran la luz el mismo ángulo, en sentidos opuestos. | Confundir el signo: a la derecha es (+) y a la izquierda (−). |
+| `STATE_03_ENANTIOMEROS` | Mide el (S)-butan-2-ol y luego el (R)-butan-2-ol. | Los dos giran la luz casi el mismo ángulo, en sentidos opuestos; la pequeña diferencia es el error de la medida. | Confundir el signo: a la derecha es (+) y a la izquierda (−). |
 | `STATE_04_MEZCLAS` | Mide la mezcla racémica y la muestra desconocida. | La racémica no gira la luz; la desconocida gira un ángulo menor que el puro. | — |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
 **Tabla de datos:** Muestra · Ángulo medido, α (°) · Gira la luz…
 
 **Cálculos:** 2, con tolerancia de 2 % y 3 %.
+
+**Ensayos repetidos:** Rotación específica del (S)-butan-2-ol (°).
+
+**Partículas:**
+- *(S) puro:* Todas las moléculas son del mismo enantiómero: cada una gira la luz un poco en el mismo sentido y los efectos se suman.
+- *(R) puro:* La imagen en el espejo: el mismo ángulo, en sentido contrario.
+- *Racémica:* Hay tantas moléculas (S) como (R). Lo que gira una lo anula la otra: el ángulo es cero.
 
 **Preguntas de análisis:**
 1. ¿Por qué la mezcla racémica no gira la luz si sus moléculas sí son quirales?
@@ -177,6 +199,10 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_03_DESCONOCIDA` | Haz la prueba con la muestra desconocida y clasifícala. | Su tiempo se compara con los patrones. | Probar la desconocida sin patrones: no hay con qué comparar. |
 
 **Tabla de datos:** Muestra · Tiempo en enturbiarse · Clase de alcohol
+
+**Partículas:**
+- *Antes de reaccionar:* Ejemplo con el alcohol terciario. El reactivo tiene mucho H⁺ y Cl⁻; el ZnCl₂, que es el catalizador, no se dibuja.
+- *Después de reaccionar:* El −OH salió como agua y un Cl⁻ ocupó su lugar. El cloruro de alquilo no se disuelve en agua: forma gotas muy pequeñas aparte y por eso se ve turbio.
 
 **Preguntas de análisis:**
 1. Un carbocatión unido a más carbonos es más estable. ¿Tus tiempos apoyan esta idea? Justifica con los tres alcoholes.
@@ -218,6 +244,12 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 
 **Cálculos:** 2, con tolerancia de 2 % y 2 %.
 
+**Ensayos repetidos:** Rendimiento de la síntesis (%).
+
+**Partículas:**
+- *Al inicio:* Hay más moléculas de ácido acético que de alcohol. El H⁺ del catalizador no se dibuja.
+- *En el equilibrio:* Tres moléculas de alcohol reaccionaron con tres de ácido y dieron éster y agua. Todavía quedan reactivos: la reacción también ocurre al revés.
+
 **Preguntas de análisis:**
 1. ¿Por qué se usa ácido acético en exceso si la relación es 1 a 1?
 2. ¿En qué pasos se pudo perder éster? Propón una mejora para subir el rendimiento.
@@ -256,6 +288,10 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 
 **Cálculos:** 1, con tolerancia de 0 %.
 
+**Partículas:**
+- *La mezcla:* Etanol y agua están mezclados, molécula a molécula.
+- *Al hervir:* Al vapor pasan los dos, pero el etanol pasa con más facilidad: el vapor queda más rico en etanol que el líquido. Las moléculas no cambian.
+
 **Preguntas de análisis:**
 1. ¿La curva tiene una parte plana perfecta? ¿Qué indica eso sobre la pureza de lo que destila?
 2. Explica con las fuerzas entre moléculas por qué el etanol hierve a menor temperatura que el agua.
@@ -271,7 +307,7 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 
 **Objetivo:** Identificar almidón, azúcares reductores, proteínas y lípidos en alimentos con pruebas de color, comparando con un control.
 
-**Materiales:** Gradilla con 5 tubos, maicena en agua, miel diluida, clara de huevo, aceite, agua de control, Lugol, Benedict, Biuret, Sudán III, baño maría.
+**Materiales:** Gradilla con 6 tubos, maicena en agua, miel diluida, clara de huevo, aceite, alimento X, agua de control, Lugol, Benedict, Biuret, Sudán III, baño maría.
 
 **Seguridad:**
 - El Biuret tiene NaOH, que quema la piel: guantes y gafas.
@@ -284,12 +320,16 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | Estado | Acción del estudiante | Evento en la escena | Error y aviso |
 |---|---|---|---|
 | `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los reactivos. | Tocar cualquier frasco sin protección: «Equipa primero tu bata y gafas de seguridad». |
-| `STATE_02_LUGOL` | Lleva el Lugol a la gradilla: caen 3 gotas en cada tubo. Compara los colores. | Solo la maicena se pone azul oscura. | Usar otro reactivo sobre los mismos tubos: por eso se cambian las muestras en cada prueba. |
-| `STATE_03_BENEDICT` | Lleva el Benedict a la gradilla y después pasa la gradilla al baño maría durante 3 minutos. | La miel cambia de azul a rojo ladrillo. | No calentar: el Benedict sigue azul en todos los tubos. |
-| `STATE_04_BIURET` | Lleva el Biuret a la gradilla. | La clara de huevo se pone violeta. | — |
-| `STATE_05_SUDAN` | Lleva el Sudán III a la gradilla. | El aceite se tiñe de rojo. | — |
+| `STATE_02_LUGOL` | Lleva el Lugol a la gradilla: caen 3 gotas en cada tubo. Compara los colores y averigua qué tiene el alimento X. | La maicena se pone azul oscura; el alimento X también, si tiene almidón. | Usar otro reactivo sobre los mismos tubos: por eso se cambian las muestras en cada prueba. |
+| `STATE_03_BENEDICT` | Lleva el Benedict a la gradilla y después pasa la gradilla al baño maría durante 3 minutos. | La miel cambia de azul a rojo ladrillo; el alimento X también, si tiene azúcares reductores. | No calentar: el Benedict sigue azul en todos los tubos. |
+| `STATE_04_BIURET` | Lleva el Biuret a la gradilla. | La clara de huevo se pone violeta; el alimento X también, si tiene proteínas. | — |
+| `STATE_05_SUDAN` | Lleva el Sudán III a la gradilla. | El aceite se tiñe de rojo; el alimento X también, si tiene lípidos. | — |
 
 **Tabla de datos:** Muestra · Lugol · Benedict · Biuret · Sudán III
+
+**Partículas:**
+- *Antes de calentar:* La glucosa de la miel con el reactivo de Benedict, que tiene Cu²⁺ (azul). El citrato, que mantiene disuelto el Cu²⁺, no se dibuja.
+- *Después de calentar:* La glucosa perdió 2 electrones. Cada Cu²⁺ ganó uno y se formó Cu₂O, el sólido rojo ladrillo.
 
 **Preguntas de análisis:**
 1. ¿Qué función cumple el tubo con agua en cada prueba?
@@ -320,7 +360,7 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | Estado | Acción del estudiante | Evento en la escena | Error y aviso |
 |---|---|---|---|
 | `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los reactivos. | Tocar cualquier frasco sin protección: «Equipa primero tu bata y gafas de seguridad». |
-| `STATE_02_ACEITE` | Pon el vaso del aceite en la balanza y agrega aceite: 50,0 g. | La balanza, ya tarada, marca 50,0 g. | — |
+| `STATE_02_ACEITE` | Pon el vaso del aceite en la balanza y agrega aceite. Lee la masa en la balanza. | La balanza, ya tarada, marca la masa de aceite. | — |
 | `STATE_03_SODA` | Calcula cuánto NaOH necesitas (con 5 % menos) y agrégalo al vaso con agua. Mezcla con la varilla. | La mezcla se calienta sola, sin plancha: la disolución es exotérmica. | Echar la soda directo al aceite: no se disuelve y queda soda sin reaccionar. |
 | `STATE_04_MEZCLA` | Vierte la solución de soda en el aceite y agita con la varilla hasta que espese y deje una marca al caer (traza). | La mezcla se pone espesa y de color crema. | Dejar de agitar: el aceite y la soda se separan. |
 | `STATE_05_PH` | Pasaron 4 semanas de curado (simuladas). Mide el pH del jabón con el papel indicador. | El papel queda azul verdoso. | — |
@@ -330,6 +370,10 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 **Tabla de datos:** Prueba · Resultado · Unidad
 
 **Cálculos:** 1, con tolerancia de 3 %.
+
+**Partículas:**
+- *Aceite y soda:* Ejemplo con el triglicérido más común del aceite de coco. Cada uno tiene 3 enlaces éster.
+- *Jabón y glicerol:* Cada OH⁻ rompió un enlace éster. De cada triglicérido salieron 3 iones de jabón y 1 molécula de glicerol.
 
 **Preguntas de análisis:**
 1. Dibuja una molécula de jabón y señala la parte que se une al agua y la que se une a la grasa.
@@ -346,7 +390,7 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 
 **Objetivo:** Identificar cuatro plásticos por su densidad con pruebas de flotación en tres líquidos y relacionar cada polímero con su uso y su código de reciclaje.
 
-**Materiales:** Cuatro trozos de plástico sin etiqueta, tres vasos con alcohol y agua (0,93 g/mL), agua (1,00 g/mL) y salmuera (1,19 g/mL), pinzas, balanza.
+**Materiales:** Cuatro trozos de plástico sin etiqueta, tres vasos con alcohol y agua (0,93 g/mL), agua (1,00 g/mL) y salmuera (1,19 g/mL), pinzas, balanza, picnómetro.
 
 **Seguridad:**
 - El alcohol es inflamable: lejos de llamas.
@@ -366,6 +410,10 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 **Tabla de datos:** Muestra · Alcohol y agua (0,93 g/mL) · Agua (1,00 g/mL) · Salmuera (1,19 g/mL) · Plástico
 
 **Cálculos:** 1, con tolerancia de 1 %.
+
+**Partículas:**
+- *PET:* Cada partícula del dibujo es una unidad de la cadena de PET. En la muestra real, cada cadena tiene más de cien unidades unidas.
+- *PET en agua (se hunde):* Las cadenas de PET no reaccionan con el agua ni se disuelven. Se hunden porque en cada mililitro de PET hay más masa (1,38 g) que en cada mililitro de agua (1,00 g).
 
 **Preguntas de análisis:**
 1. Según tus pruebas de flotación, ¿entre qué valores está la densidad de cada muestra, o por encima o por debajo de cuál?
@@ -405,7 +453,188 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 
 **Cálculos:** 1, con tolerancia de 2 %.
 
+**Partículas:**
+- *Vinagre y bicarbonato:* El ácido acético tiene un grupo carboxilo, que cede H⁺.
+- *Después de reaccionar:* Cada molécula de ácido le cedió un H⁺ a un HCO₃⁻: se formaron acetato, agua y CO₂, el gas de las burbujas.
+- *Etanol y bicarbonato:* El −OH del etanol casi no cede su H⁺: el bicarbonato se disuelve, pero no reacciona.
+
 **Preguntas de análisis:**
 1. ¿Qué parte de la estructura del ácido acético explica las burbujas? ¿Por qué el −OH del etanol no las produce?
 2. ¿Qué otra prueba harías para saber si una muestra neutra es un alcohol o una cetona?
 3. El jugo de limón también hace burbujas con bicarbonato. ¿Qué grupo funcional puede tener? ¿Bastan las burbujas para asegurarlo?
+
+---
+
+## 12. Cromatografía: ¿cuántos pigmentos hay en una hoja?
+
+**Tema:** Polaridad y separación · **Tiempo:** 15 min · **Dirección:** `laboratorio.html#cromatografia`
+
+**Pregunta:** ¿Por qué los pigmentos de una hoja verde se separan al subir por una placa?
+
+**Objetivo:** Separar los pigmentos de la espinaca por cromatografía en capa delgada, calcular el Rf de cada uno e identificar un pigmento desconocido.
+
+**Materiales:** Placa de sílica gel, extracto de espinaca en acetona, muestra desconocida, dos capilares, cámara con hexano y acetona (7:3), regla, lápiz.
+
+**Seguridad:**
+- El hexano y la acetona son inflamables: sin llamas. El hexano es tóxico para los nervios: trabaja en campana.
+- Tapa la cámara para no respirar los vapores.
+- Toma la placa por los bordes.
+- Lleva el solvente a residuos orgánicos no halogenados (sin cloro, bromo ni yodo).
+
+**Referentes:** Repaso de 6.° y profundización. DBA 6.2 (técnicas de separación); apoya 11.4 · Estándar: grupos funcionales y propiedades · Priorizado: 11.°, polaridad y reactividad
+
+| Estado | Acción del estudiante | Evento en la escena | Error y aviso |
+|---|---|---|---|
+| `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los reactivos. | Tocar cualquier frasco sin protección: «Equipa primero tu bata y gafas de seguridad». |
+| `STATE_02_SIEMBRA` | Pon una gota pequeña de extracto y una de pigmento X sobre la línea de origen de la placa. | Quedan dos manchas pequeñas sobre la línea dibujada con lápiz. | Dibujar la línea con esfero: la tinta también sube y se confunde. |
+| `STATE_03_CORRIDA` | Mete la placa en la cámara. El solvente debe quedar por debajo de la línea de origen. | El solvente sube y arrastra los pigmentos a distintas alturas. | Solvente por encima de la línea: las manchas se disuelven en el fondo y no suben. |
+| `STATE_04_MEDIR` | Saca la placa (tócala), marca el frente del solvente y mide las cuatro manchas y la de X. | Cada mancha queda registrada con su distancia. | Medir desde el borde de la placa: se mide desde la línea de origen. |
+| `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
+
+**Tabla de datos:** Mancha · Distancia de la mancha (cm) · Distancia del solvente (cm)
+
+**Cálculos:** 2, con tolerancia de 2 % y 2 %.
+
+**Ensayos repetidos:** Rf de la clorofila a.
+
+**Partículas:**
+- *En el solvente:* Ejemplo con dos pigmentos: el β-caroteno (C₄₀H₅₆) es un hidrocarburo; la luteína (C₄₀H₅₆O₂) tiene además dos grupos −OH.
+- *Sobre la placa:* En un instante cualquiera, la mayor parte de la luteína (cerca de 7 de cada 10 moléculas) está pegada a la sílica (abajo, quieta), porque sus −OH forman puentes de hidrógeno con ella. El β-caroteno casi siempre va con el solvente: por eso sube más. Las moléculas no cambian.
+
+**Preguntas de análisis:**
+1. Ordena los pigmentos del menos polar al más polar y di qué dato usaste.
+2. ¿Por qué la muestra desconocida se corre en la misma placa que el extracto?
+3. Si usaras solo hexano como solvente, ¿los Rf de las clorofilas subirían o bajarían? Explica con la polaridad.
+
+---
+
+## 13. Extracción: separar un ácido orgánico de una mezcla
+
+**Tema:** Ácidos carboxílicos · **Tiempo:** 20 min · **Dirección:** `laboratorio.html#extraccion`
+
+**Pregunta:** ¿Cómo se separan dos sólidos orgánicos que se disuelven en el mismo solvente?
+
+**Objetivo:** Separar ácido benzoico y naftaleno con una reacción ácido-base y un embudo de separación, y calcular el porcentaje de ácido en la mezcla.
+
+**Materiales:** Mezcla de ácido benzoico y naftaleno, acetato de etilo, NaHCO₃ al 8 %, HCl 3 M, embudo de separación, dos vasos, balanza, papel de filtro.
+
+**Seguridad:**
+- El acetato de etilo es inflamable: sin llamas.
+- El CO₂ aumenta la presión en el embudo: abre la llave con frecuencia.
+- El naftaleno es tóxico y posible cancerígeno, y puede dañar los glóbulos rojos de personas con deficiencia de la enzima G6PD: solo en campana y con guantes.
+- El ácido benzoico irrita los ojos.
+- Lleva el acetato de etilo con el naftaleno a residuos orgánicos no halogenados (sin cloro, bromo ni yodo).
+- El HCl 3 M es corrosivo e irrita piel, ojos y vías respiratorias: guantes y campana. Agrégalo poco a poco: con el bicarbonato que sobra hace mucha espuma.
+
+**Referentes:** DBA 11.4; repasa 9.2 · Estándar: grupos funcionales y propiedades · Priorizado: 11.°, grupos funcionales
+
+| Estado | Acción del estudiante | Evento en la escena | Error y aviso |
+|---|---|---|---|
+| `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los reactivos. | Tocar cualquier frasco sin protección: «Equipa primero tu bata y gafas de seguridad». |
+| `STATE_02_MASA` | Pon el vaso 1 en la balanza, agrega la mezcla y anota la masa. | La balanza, ya tarada, muestra la masa de la mezcla. | — |
+| `STATE_03_DISOLVER` | Disuelve la mezcla con acetato de etilo en el vaso 1 y pásala al embudo. | Los dos sólidos se disuelven. | Disolver en agua: ninguno de los dos se disuelve bien. |
+| `STATE_04_EXTRAER` | Agrega NaHCO₃ al embudo. Toca el embudo para agitar y soltar la presión. | Sale CO₂ y se forman dos capas. Las dos son incoloras; aquí la de agua se pinta de azul claro para verla. | No abrir la llave: la presión puede botar el tapón. |
+| `STATE_05_SEPARAR` | Recoge la capa de agua: lleva el vaso 2 debajo del embudo. | La capa de abajo sale por la llave; el acetato de etilo se queda en el embudo. | — |
+| `STATE_06_ACIDIFICAR` | Agrega HCl al vaso 2 hasta que el líquido quede ácido (pH 2). Observa qué pasa. | Salen burbujas de CO₂, porque el HCl reacciona primero con el NaHCO₃ que sobró, y aparece un sólido blanco: el ácido benzoico. | Agregar poco HCl: parte del benzoato queda disuelto y se pierde. |
+| `STATE_07_PESAR` | El vaso se enfría en hielo; el sólido se filtra, se lava con poca agua helada y se seca. Lleva el vaso 2 a la balanza. | La balanza muestra la masa del ácido benzoico seco. | Pesarlo húmedo: el agua aumenta la masa. |
+| `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
+
+**Tabla de datos:** Medida u observación · Resultado · Unidad
+
+**Cálculos:** 2, con tolerancia de 1 % y 2 %.
+
+**Ensayos repetidos:** Porcentaje de ácido benzoico en la mezcla (sale un poco bajo, porque una parte se pierde) (%).
+
+**Partículas:**
+- *La mezcla disuelta:* Ácido benzoico y naftaleno, los dos en acetato de etilo. Aquí el fondo azul es el acetato de etilo, no agua.
+- *Con bicarbonato:* A la izquierda, la capa de acetato de etilo; a la derecha, la de agua. Cada molécula de ácido benzoico le cedió un H⁺ a un HCO₃⁻. El benzoato tiene carga y pasa al agua; el naftaleno no reacciona.
+- *Capa de agua con HCl:* Ya sin el naftaleno ni el CO₂, cada benzoato recibe un H⁺ y vuelve a ser ácido benzoico, que no se disuelve bien en agua: aparece el sólido.
+
+**Preguntas de análisis:**
+1. ¿Por qué el ácido benzoico pasa a la capa de agua y el naftaleno no? Usa los grupos funcionales.
+2. ¿Qué pasaría si usaras NaCl en vez de NaHCO₃?
+3. ¿Cómo recuperarías el naftaleno que quedó en el embudo?
+
+---
+
+## 14. Punto de fusión: identificar un sólido y saber si es puro
+
+**Tema:** Propiedades físicas · **Tiempo:** 20 min · **Dirección:** `laboratorio.html#fusion`
+
+**Pregunta:** ¿Cómo se sabe qué sustancia es un polvo blanco y si está pura?
+
+**Objetivo:** Medir el intervalo de fusión de un sólido, reconocer el efecto de calentar rápido y confirmar su identidad con el punto de fusión de una mezcla.
+
+**Materiales:** Aparato de punto de fusión, capilares, muestra desconocida, frascos de referencia de acetanilida, ácido benzoico, urea y ácido salicílico, vidrio de reloj.
+
+**Seguridad:**
+- El bloque del aparato quema: no lo toques.
+- La acetanilida es nociva; el ácido salicílico y el ácido benzoico dañan los ojos.
+- Los capilares se rompen con facilidad. Los usados van al recipiente de vidrio contaminado, no al de vidrio común.
+- No huelas ni pruebes los polvos.
+- Recoge los residuos en el recipiente rotulado que indique el docente; no los botes al desagüe.
+
+**Referentes:** Repaso de 6.°. DBA 6.2; apoya 11.4 · Estándar: sustancias puras y mezclas (6.° y 7.°); error experimental (10.° y 11.°) · Priorizado: 11.°, construcción del conocimiento: margen de error
+
+| Estado | Acción del estudiante | Evento en la escena | Error y aviso |
+|---|---|---|---|
+| `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los reactivos. | Tocar cualquier frasco sin protección: «Equipa primero tu bata y gafas de seguridad». |
+| `STATE_02_RAPIDO` | Mete el capilar 1 en el aparato y tócalo para calentar rápido, a 10 °C por minuto. Así sabrás dónde buscar. | El sólido se funde; la lectura sale más alta porque el termómetro se adelanta. | Tomar este valor como el definitivo. |
+| `STATE_03_LENTO` | Deja enfriar, mete el capilar 2, baja la rapidez a 2 °C por minuto o menos y toca el aparato. | El intervalo de fusión es corto: la muestra está pura. | Calentar rápido: el punto de fusión sale alto. |
+| `STATE_04_MEZCLA` | ¿Quién es X? Lleva el frasco de referencia que sospechas al vidrio de reloj para mezclarlo con X. Luego mete el capilar 3 en el aparato y tócalo. | Si es la misma sustancia, el punto de fusión no baja. | Mezclar con otra sustancia: el punto de fusión baja y el intervalo se hace ancho. |
+
+**Tabla de datos:** Ensayo · Empieza a fundirse (°C) · Termina de fundirse (°C) · Intervalo (°C)
+
+**Partículas:**
+- *Sólido puro:* Ejemplo con ácido benzoico. Todas las moléculas son iguales y encajan en un orden regular.
+- *Líquido:* A 122 °C las moléculas tienen energía suficiente para salir de su lugar. Como todas están unidas con la misma fuerza, se funden casi al tiempo.
+- *Sólido con impurezas:* En el sólido, cada sustancia forma sus propios cristales. Donde se tocan, las moléculas se mezclan en el líquido y eso facilita la fusión: empieza a menor temperatura.
+
+**Preguntas de análisis:**
+1. ¿Qué sustancia es X y es pura? Usa como evidencia el intervalo del capilar 2 y el ensayo de la mezcla.
+2. ¿Por qué el capilar 1 dio una temperatura más alta que el capilar 2?
+3. ¿Por qué no basta con comparar el punto de fusión con una tabla para estar seguro de quién es X?
+
+---
+
+## 15. Fermentación: del azúcar al alcohol
+
+**Tema:** Alcoholes y biomoléculas · **Tiempo:** 20 min · **Dirección:** `laboratorio.html#fermentacion`
+
+**Pregunta:** ¿Qué necesita la levadura para convertir el azúcar en etanol y CO₂?
+
+**Objetivo:** Comparar el CO₂ que produce la levadura con y sin azúcar y a tres temperaturas, y calcular la masa de etanol formada.
+
+**Materiales:** Cuatro matraces, levadura seca, glucosa, agua, cuatro globos, dos baños a 35 °C, un baño a 70 °C, un baño de agua con hielo a 5 °C, probeta grande para medir el gas.
+
+**Seguridad:**
+- No cierres herméticamente un recipiente con levadura y azúcar: el CO₂ aumenta la presión y puede estallar.
+- No pruebes la mezcla: no es una bebida.
+- Sin llamas cerca: se forma etanol, que es inflamable.
+- Los globos de látex pueden causar alergia.
+- El baño a 70 °C quema.
+- La mezcla de levadura se bota por el desagüe con bastante agua.
+
+**Referentes:** DBA 11.4 · Estándar: cambios químicos en la cocina, la industria y el ambiente; microorganismos en la industria alimenticia · Priorizado: 11.°, biomoléculas en el metabolismo
+
+| Estado | Acción del estudiante | Evento en la escena | Error y aviso |
+|---|---|---|---|
+| `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los reactivos. | Tocar cualquier frasco sin protección: «Equipa primero tu bata y gafas de seguridad». |
+| `STATE_02_LEVADURA` | Agrega la misma cantidad de levadura a los cuatro matraces. El matraz 2 no tiene azúcar: es el control. | Los cuatro matraces quedan con levadura. | Cantidades distintas de levadura: no se sabría qué causó la diferencia. |
+| `STATE_03_GLOBOS` | Pon un globo en la boca de cada matraz para recoger el gas. | Los cuatro globos quedan desinflados. | — |
+| `STATE_04_ESPERA` | Toca el reloj para dejar pasar 2 horas y luego enfriar los matraces a 25 °C. | Al volver a 25 °C, el globo 1 queda muy inflado y el 3 un poco; el 2 y el 4 quedan desinflados. Mientras está a 70 °C, el globo 4 se infla algo por el aire caliente y el vapor de agua, no por CO₂. | — |
+| `STATE_05_MEDIR` | Toca cada matraz para medir el gas de su globo. | Se registra el volumen de CO₂ de cada uno. | — |
+| `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
+
+**Tabla de datos:** Matraz · Azúcar · Temperatura (°C) · CO₂ en 2 horas (mL)
+
+**Cálculos:** 2, con tolerancia de 2 % y 3 %.
+
+**Partículas:**
+- *Glucosa:* Moléculas de glucosa disueltas, antes de que actúe la levadura.
+- *Después de fermentar:* De cada molécula de glucosa salieron 2 de etanol, que quedan en el agua, y 2 de CO₂, que inflan el globo.
+
+**Preguntas de análisis:**
+1. ¿Qué matraces comparas para saber el efecto del azúcar y cuáles para el de la temperatura? ¿Qué variables quedaron iguales? ¿Para qué sirve el matraz 2?
+2. Explica la diferencia entre los matraces 1, 3 y 4 usando la palabra enzima.
+3. En la masa del pan también se forma etanol. ¿Qué le pasa en el horno y qué función cumple el CO₂?
