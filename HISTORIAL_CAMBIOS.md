@@ -7,6 +7,31 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-23 (246) — Laboratorio virtual en 3D y piezas hechas en Blender
+
+**Contexto.** El docente pidió arreglar con Blender las animaciones y simulaciones de laboratorio, y que cada sitio tenga su página de laboratorio, donde el estudiante haga prácticas y con sus observaciones escriba el informe. Entregó el guion de la prueba de Tollens y pidió generar los que faltaran según los temas.
+
+**Página nueva: `laboratorio.html`.** 11 prácticas: Tollens, detectar carbono e hidrógeno, insaturaciones, polarímetro, Lucas, esterificación, destilación, biomoléculas, jabón, clasificar plásticos y reconocer un ácido carboxílico.
+- Cada práctica tiene pregunta, hipótesis, seguridad, pasos, errores con aviso y puntaje, tabla de datos, cálculos con pistas (donde aplican) e informe para imprimir o abrir en Word.
+- Las estructuras van dibujadas con todos sus enlaces, sin ramas entre paréntesis.
+- Los modelos se hacen en Blender (`herramientas/blender/laboratorio_glb.py` → `lab3d.glb`). `lab3d.js` es el mismo motor de IonNom: si se cambia en un repositorio, se copia al otro. Las prácticas están en `lab3d-practicas.js`.
+- `GUIONES_LABORATORIO.md` reúne los guiones en el formato del docente. Se genera con `node herramientas/guiones-laboratorio.js`.
+- Está enlazada en la portada, en los menús y al final de cada tema, con las prácticas que le corresponden.
+
+**Animaciones del sitio.** `sim4.js`, `simx.js` y `rxnvideo.js` usan piezas dibujadas en Blender (`r3d.js`, `img/r3d/`). Los guiones de las 42 reacciones no cambiaron (balance: 84 escenas, 0 errores). En el efecto invernadero, el agua lleva ahora el oxígeno rojo y los hidrógenos blancos, y la leyenda coincide. Se dejaron como estaban la hibridación y las curvas de energía, que son esquemas y no objetos.
+
+**Auditoría.** Ocho revisiones de agentes expertos independientes. Cinco revisaron las prácticas iniciales de los dos sitios (química inorgánica, química orgánica, currículo MEN, evaluación y datos, didáctica y seguridad) y tres las prácticas nuevas (química, evaluación, currículo y didáctica). Ninguna clave numérica estaba mal. Hallaron y se corrigió: el peligro del reactivo de Tollens envejecido (forma nitruro de plata, que explota), el aviso de que otros ácidos también hacen burbujas con el bicarbonato, conclusiones que se llenaban solas y ahora escoge el estudiante, avisos de residuos y los referentes (DBA, estándar y priorizado) de cada práctica.
+
+**Pruebas.** `herramientas/probar-laboratorio.js` hace las 11 prácticas de principio a fin. También se revisaron el celular (390 px), el aviso por trabajar sin protección y la galería.
+
+**Service worker.** CACHE v154.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** El informe queda en el celular o computador del estudiante: no se envía al docente por el sitio. Sigue pendiente la narración de voz de los videos de reacciones.
+
+---
+
 ## 2026-12-11 (245) — Auditoría estricta de las 42 animaciones: materia, carga y mecanismo exactos
 
 **Contexto.** El docente revisó en el celular y halló cloros de más en la halogenación de alcanos. Estableció la regla: en química no hay errores «menores»; todo debe cumplir la conservación de la materia y de la energía y el mecanismo exacto de cada reacción. Antes los auditores habían leído sobre todo los textos, y un átomo duplicado (Br en aq-0) y radicales sueltos (al-0) pasaron.

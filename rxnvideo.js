@@ -100,8 +100,9 @@ function montar(box){
   function radio(t){return Math.max(3.2,1.2+t.length*1.15);}
   function bola(x,y,t,al,s){
     var w=Math.max(6.4,1.8+t.length*3.1)*s,h=6.4*s;ctx.globalAlpha=al;
-    ctx.fillStyle='#f1f5f9';ctx.strokeStyle=GR;ctx.lineWidth=1.6;
-    ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-w/2,y-h/2,w,h,h/2);else ctx.rect(x-w/2,y-h/2,w,h);ctx.fill();ctx.stroke();
+    /* ficha 3D de Blender en gris perla (neutra: el azul es lo que entra y el rojo lo que sale) */
+    if(!(window.R3D&&R3D.capsula(ctx,x-w/2-.5*s,y-h/2-.3*s,w+s,h+.6*s,'#e8eef5'))){ctx.fillStyle='#f1f5f9';ctx.strokeStyle=GR;ctx.lineWidth=1.6;
+    ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-w/2,y-h/2,w,h,h/2);else ctx.rect(x-w/2,y-h/2,w,h);ctx.fill();ctx.stroke();}
     ctx.fillStyle=TX;ctx.font='800 '+Math.round(3.6*s)+'px "Outfit",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y+.3*s);ctx.globalAlpha=1;
     return w/2;}
   function bnd(a,b,o,col,al,dash,s){
@@ -166,6 +167,7 @@ function montar(box){
     if(vis&&corre&&(u<1||solo||hayRoles()))pedir();else ult=0;}
   function hayRoles(){return Object.keys(E().fr[idx].roles).length>0;}
   function pedir(){if(!id2)id2=requestAnimationFrame(cuadro);}
+  if(window.R3D)R3D.alCargar(pedir);
   if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis)pedir();}).observe(cv);
   if('ResizeObserver' in window){var anc=0;new ResizeObserver(function(){var w=box.clientWidth;if(Math.abs(w-anc)>2){anc=w;tam();pedir();}}).observe(box);}
   window.addEventListener('resize',function(){tam();pedir();});

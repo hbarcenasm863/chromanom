@@ -19,6 +19,7 @@
   ];
   var MAS=[
     {href:'carbono.html',ico:'⚛️',txt:'Fase 1: El carbono (hibridación, tipos de C, cadenas)'},
+    {href:'laboratorio.html',ico:'🥽',txt:'Laboratorio virtual (prácticas e informe)'},
     {href:'guias.html',ico:'📋',txt:'Guías de referencia (PDF)'},
     {href:'isomeria.html',ico:'🔀',txt:'Isomería'},
     {href:'moleculas3d.html',ico:'📐',txt:'Moléculas en 3D (gira, acerca y mide)'},
@@ -285,4 +286,15 @@ window.CN_FASES_EXTRA=[];
     pie.appendChild(d);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aviso);else aviso();
+})();
+
+/* Al final de cada tema: las prácticas del laboratorio virtual que le corresponden. */
+(function(){
+  var LAB={"grupos.html":[["tollens","Prueba de Tollens: ¿aldehído o cetona?"],["lucas","Prueba de Lucas: ¿alcohol primario, secundario o terciario?"],["esterificacion","Aroma de banano: síntesis de un éster"],["biomoleculas","¿Qué hay en los alimentos? Pruebas de biomoléculas"],["acidos","¿Cuál muestra es un ácido carboxílico?"]],"reacciones.html":[["tollens","Prueba de Tollens: ¿aldehído o cetona?"],["lucas","Prueba de Lucas: ¿alcohol primario, secundario o terciario?"],["esterificacion","Aroma de banano: síntesis de un éster"],["jabon","De aceite a jabón: saponificación"],["acidos","¿Cuál muestra es un ácido carboxílico?"]],"carbono.html":[["carbono","¿Tiene carbono? Detectar C e H en una sustancia"]],"cadenas.html":[["carbono","¿Tiene carbono? Detectar C e H en una sustancia"],["insaturaciones","¿Enlaces simples o dobles? Prueba de insaturación"]],"tipos-carbono.html":[["insaturaciones","¿Enlaces simples o dobles? Prueba de insaturación"]],"orbitales.html":[["insaturaciones","¿Enlaces simples o dobles? Prueba de insaturación"]],"isomeria.html":[["polarimetro","Moléculas en el espejo: medir la actividad óptica"]],"propiedades.html":[["destilacion","Separar alcohol y agua por destilación"]],"ambiente.html":[["destilacion","Separar alcohol y agua por destilación"],["plasticos","Clasificar plásticos para reciclar"]],"biomoleculas.html":[["biomoleculas","¿Qué hay en los alimentos? Pruebas de biomoléculas"],["jabon","De aceite a jabón: saponificación"]]};
+  var p=(location.pathname.split('/').pop()||'').toLowerCase(),L=LAB[p];if(!L)return;
+  function pon(){var f=document.querySelector('footer');if(!f||document.getElementById('lab-tema'))return;
+    var d=document.createElement('div');d.id='lab-tema';d.style.cssText='margin:22px auto 10px;max-width:980px;padding:14px 16px;border:1.5px solid #cbd8e3;border-radius:14px;background:#f5f9fc;color:#0d2d42;font-size:.95rem;line-height:1.6;box-sizing:border-box';
+    d.innerHTML='<b>🥽 Practica en el laboratorio virtual</b><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'+L.map(function(x){return '<a href="laboratorio.html#'+x[0]+'" style="display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:12px;background:#fff;border:1.5px solid #9db4c7;color:#0d4a73;font-weight:700;text-decoration:none">'+x[1]+'</a>';}).join('')+'</div>';
+    f.parentNode.insertBefore(d,f);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pon);else pon();
 })();
