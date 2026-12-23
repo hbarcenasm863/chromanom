@@ -7,6 +7,22 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-23 (248) — El laboratorio aparece en «Recursos» de los menús
+
+**Contexto.** El docente no encontraba el laboratorio en los menús y pidió que estuviera en «Recursos». En el celular no salía: el filtro que arma esa sección del menú «Más» lo dejaba por fuera.
+
+- `site-ui.js`: el laboratorio es el primer enlace de «Recursos» en el menú «Más». En computador, el menú de arriba muestra su nombre además del ícono.
+- `index.html`: el laboratorio es una ramificación nueva en la molécula-menú.
+- `generador.html` y `referencia.html`: les faltaba el enlace en el menú de arriba.
+
+**Pruebas.** Se revisaron los menús de todas las páginas.
+
+**Service worker.** `chromanom-v156`; `site-ui.js` se pide con `?v=100`.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** Nada.
+
 ## 2026-12-23 (247) — Laboratorio: 4 prácticas nuevas, ensayos repetidos y vista de partículas
 
 **Contexto.** El docente preguntó qué diría un experto en química que falta en los simuladores y pidió hacer todo lo de esa lista.

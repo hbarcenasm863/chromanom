@@ -958,6 +958,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var GR={ra:{t:'Ramificaciones',c:'#0891b2',n:'① RAMIFICACIONES · APOYO',q:'Recursos que cuelgan de la cadena: tenlos a mano en cualquier momento de la ruta.'},fg:{t:'Tu progreso',c:'#9a4a78',n:'④ GRUPO FUNCIONAL · TU PROGRESO'}};
   FASES.forEach(function(f){GR['f'+f.n]={t:f.t,c:f.c,n:'FASE '+f.n+' · '+f.sub.toUpperCase(),q:Q[f.n],fase:f};});
   AT.push({id:'guias.html',g:'ra',x:160,y:58,e:'📋',l:'Guías',t:'Guías de referencia (PDF)',d:'Doce hojas de repaso descargables: nomenclatura, carbono, cadenas, grupos, isomería, reacciones y más.',lp:'t'});
+  AT.push({id:'laboratorio.html',g:'ra',x:340,y:58,e:'🥽',l:'Laboratorio',t:'Laboratorio virtual',d:'Quince prácticas en 3D: mides, registras tus datos y descargas el informe de laboratorio.',lp:'t'});
   AT.push({id:'docente.html',g:'ra',x:430,y:422,e:'📘',l:'Docente',t:'Guías, talleres y evaluaciones',d:'Para el docente: guías, talleres y evaluaciones tipo Saber 11 de todos los temas, también los de la Fase 1.',lp:'b'});
   AT.push({id:'_fg',g:'fg',x:262,y:526,l:'Progreso',lp:'r'});
   var BEST={fase4:'Fase 4: Vida y ambiente',carbono:'Fase 1: El carbono',hidrocarburos:'Hidrocarburos',oxigenados:'Oxigenados',nitrogenados:'Nitrogenados',completo:'Nomenclatura + reacciones',constructor:'Constructor molecular',isomeria:'Isomería'};
@@ -979,7 +980,7 @@ document.addEventListener('DOMContentLoaded',function(){
   // ── Enlaces ── (la parada siguiente recibe el doble enlace dorado)
   var BONDS=[];
   for(var i=0;i<route.length-1;i++)BONDS.push([route[i].id,route[i+1].id,'ch']);
-  BONDS.push([route[1].id,'guias.html','ra'],[route[6].id,'docente.html','ra'],[route[route.length-1].id,'_fg','fg']);
+  BONDS.push([route[1].id,'guias.html','ra'],[route[3].id,'laboratorio.html','ra'],[route[6].id,'docente.html','ra'],[route[route.length-1].id,'_fg','fg']);
   var gB=el('g',{},svg), bonds=[];
   BONDS.forEach(function(b){
     var dbl=b[2]==='ch'&&next&&next.id===b[1];
@@ -1136,7 +1137,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 <script src="pwa-install.js?v=97"></script>
 <script src="text-zoom.js?v=97"></script>
-<script src="site-ui.js?v=99"></script>
+<script src="site-ui.js?v=100"></script>
 <script src="calidad.js?v=97"></script>
 <script src="narracion.js?v=97"></script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
