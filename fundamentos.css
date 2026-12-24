@@ -70,7 +70,7 @@ a.tree-leaf:hover{border-color:var(--brand)}
 .tbl-wrap{overflow-x:auto;margin:10px 0;border:1px solid var(--brd);border-radius:var(--rs)}
 table.tbl{border-collapse:collapse;width:100%;font-size:.84rem}
 .tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--brd);text-align:left;vertical-align:top;line-height:1.45}
-.tbl th{background:var(--surf2);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dimmer)}
+.tbl th{background:var(--surf2);font-size:.7rem;letter-spacing:.01em;color:var(--dimmer)}
 .tbl tr:last-child td{border-bottom:none}
 
 /* Práctica (mismo aspecto que isomeria.html) */

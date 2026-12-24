@@ -7,6 +7,38 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-24 (249) — Seguridad y medición, identificar compuestos, tioles, R/S y bancos pequeños
+
+**Contexto.** El docente preguntó qué diría que falta un experto en química y pidió hacerlo todo, en el orden recomendado.
+
+**Páginas y secciones nuevas**
+- `seguridad.html` (pictogramas, accidentes, residuos, medición) e `identificar.html` (pruebas químicas y, como profundización, espectros IR, RMN y masas con práctica).
+- `grupos.html`: grupo «Tioles» con cinco ejercicios. `isomeria.html`: «¿R o S?», con práctica al azar.
+- Enlaces en «Recursos», dos tarjetas en la portada y mapa del sitio.
+
+**Preguntas**
+- `temas-lab.js` (nuevo): 27 preguntas de laboratorio e identificación, en el Juego y en el panel docente.
+- 41 preguntas para los temas que tenían muy pocas: nitrilos, fenoles, alquinos, reacciones de aromáticos, del carbonilo, de alcanos y de alcoholes, tioles y R/S.
+- Las opciones se mezclan de verdad al azar y se recortaron respuestas correctas que se delataban por largas. Quedan 14 con más de 15 caracteres de ventaja.
+- 119 preguntas antiguas que no tenían nivel de desempeño ya lo tienen (`revision-ref.js`).
+- Ahorcado: 14 palabras de laboratorio.
+
+**Auditoría con agentes expertos.** Participaron siete agentes independientes entre los dos sitios; cinco revisaron este.
+- *Química orgánica:* resolvió a ciegas 68 preguntas (68 de 68 con la clave) y halló 17 puntos: una división con cifras mal redondeadas, el −OH del ácido láctico con el color equivocado, el enlace dibujado hacia el H en tres moléculas (dos eran anteriores), una fórmula con paréntesis y advertencias de seguridad.
+- *Evaluación Icfes:* etiquetó las 68 y corrigió 15 opciones o situaciones; a varias les faltaba el dato para leer el espectro.
+- *Currículo MEN:* el tema laboratorio queda sin DBA y con dos estándares de medición y error; las pruebas químicas llevan DBA 11.4 y los espectros se marcan como profundización.
+- *Niveles:* 119 preguntas etiquetadas y cuatro corregidas.
+- *Datos, tablas y gráficas:* revisó las preguntas con tabla o gráfica (cuentas, claves y ejes bien) y miró las páginas en computador y celular. El espectro infrarrojo no se leía en el celular y ahora se dibuja más grande; los encabezados de las tablas pasaban las unidades a mayúsculas; la «muestra misteriosa» dejaba escrito el nombre de otro compuesto.
+**Orden del repositorio.** Se quitaron imágenes sueltas que ninguna página usaba (`undefined/`, `shots/`, `f_*.png`). `herramientas/revisar-sitio.js` (nuevo) revisa enlaces, sintaxis y preguntas antes de publicar.
+
+**Pruebas.** Páginas nuevas en computador y celular, juego por tema, panel docente, R/S y tioles, sin errores; `revisar-sitio.js` sin fallas.
+
+**Service worker.** `chromanom-v157`.
+
+**Pasos manuales.** Ninguno: no se tocó `chromanom-analytics.gs`.
+
+**Pendiente.** Que el docente revise las páginas nuevas; escribir la explicación de 102 preguntas antiguas que no la tienen.
+
 ## 2026-12-23 (248) — El laboratorio aparece en «Recursos» de los menús
 
 **Contexto.** El docente no encontraba el laboratorio en los menús y pidió que estuviera en «Recursos». En el celular no salía: el filtro que arma esa sección del menú «Más» lo dejaba por fuera.

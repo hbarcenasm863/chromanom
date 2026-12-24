@@ -31,7 +31,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fundamentos.css?v=97">
+<link rel="stylesheet" href="fundamentos.css?v=101">
 <style>
 :root{
   --bg:#f6fafe;--surf:#fff;--surf2:#e8f4fb;--brd:#d0e6f5;
@@ -128,7 +128,7 @@ a.tree-leaf:hover{border-color:var(--brand)}
 .tbl-wrap{overflow-x:auto;margin:10px 0;border:1px solid var(--brd);border-radius:var(--rs)}
 table.tbl{border-collapse:collapse;width:100%;font-size:.84rem;min-width:0}
 .tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--brd);text-align:left;vertical-align:top;line-height:1.45}
-.tbl th{background:var(--surf2);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dimmer)}
+.tbl th{background:var(--surf2);font-size:.7rem;letter-spacing:.01em;color:var(--dimmer)}
 .tbl tr:last-child td{border-bottom:none}
 
 /* ── PRÁCTICA ── */
@@ -234,6 +234,7 @@ table.tbl{border-collapse:collapse;width:100%;font-size:.84rem;min-width:0}
   <a href="#posfun">De posición y de función</a>
   <a href="#geometrica">Cis / trans</a>
   <a href="#optica">Carbono quiral</a>
+  <a href="#rs">R y S</a>
   <a href="#repaso">Practica</a>
   <a href="#resumen">Resumen</a>
 </nav>
@@ -410,7 +411,7 @@ table.tbl{border-collapse:collapse;width:100%;font-size:.84rem;min-width:0}
 
   <h3>¿En qué se diferencian dos enantiómeros?</h3>
   <p>Tienen el mismo punto de ebullición, la misma densidad y la misma solubilidad. Se diferencian en dos cosas: <b>desvían la luz polarizada en sentidos opuestos</b> (por eso a esta isomería se le llama <i>óptica</i>) y <b>reaccionan distinto con otras moléculas quirales</b>, como los receptores del olfato o las enzimas del cuerpo. Una mezcla 50 % / 50 % de los dos se llama <b>mezcla racémica</b>.</p>
-  <p><b>Para saber más — R y S:</b> para nombrar cada enantiómero por separado, IUPAC usa los descriptores <b>(R)</b> y <b>(S)</b>, que se asignan ordenando los cuatro grupos por prioridad (reglas CIP, que se estudian más adelante). Por ejemplo, el ácido láctico de los músculos es el ácido (S)-2-hidroxipropanoico, y la alanina de nuestras proteínas es la (S)-alanina (también llamada L-alanina).</p>
+  <p><b>Para saber más — R y S:</b> para nombrar cada enantiómero por separado, IUPAC usa los descriptores <b>(R)</b> y <b>(S)</b>, que se asignan ordenando los cuatro grupos por prioridad (reglas CIP; mira cómo en la sección <a href="#rs">¿R o S?</a>). Por ejemplo, el ácido láctico de los músculos es el ácido (S)-2-hidroxipropanoico, y la alanina de nuestras proteínas es la (S)-alanina (también llamada L-alanina).</p>
 
   <div class="life">
     <div class="life-h">👃 En la vida diaria: olores, medicamentos y una lección histórica</div>
@@ -420,6 +421,20 @@ table.tbl{border-collapse:collapse;width:100%;font-size:.84rem;min-width:0}
   </div>
 
   <div class="prac" id="prac-optica"></div>
+</section>
+
+<section class="sec" id="rs">
+  <div class="sec-kicker">Profundización · Para saber más</div>
+  <h2>¿R o S? Cómo se nombra cada enantiómero</h2>
+  <p>Los dos enantiómeros comparten el nombre, así que hace falta algo que los distinga: los descriptores <b>(R)</b> y <b>(S)</b>. Se asignan con las reglas de Cahn, Ingold y Prelog (CIP). No es un tema obligatorio de 11.°.</p>
+  <ol style="margin:8px 0 12px 22px;line-height:1.65">
+    <li><b>Ordena los cuatro grupos.</b> Gana el que tenga el átomo de mayor número atómico unido al C*: Br &gt; Cl &gt; O &gt; N &gt; C &gt; H.</li>
+    <li><b>Si hay empate,</b> compara los átomos siguientes: el etilo (C, H, H) le gana al metilo (H, H, H).</li>
+    <li><b>Mira la molécula con el grupo 4 hacia atrás</b> (casi siempre es el H, con enlace a rayas).</li>
+    <li><b>Recorre 1 → 2 → 3.</b> Si gira como las manecillas del reloj es <b>R</b>; si gira al contrario, <b>S</b>.</li>
+  </ol>
+  <div class="key">🔑 <b>R y S no dicen hacia dónde gira la luz.</b> Eso se mide con el polarímetro y se escribe (+) o (−). Hay compuestos R que son (+) y otros que son (−).</div>
+  <div class="prac" id="rs-box" data-pantalla="¿R o S?" style="border-top:none"></div>
 </section>
 
 <!-- ═══════════════ 5. RESUMEN ═══════════════ -->
@@ -865,6 +880,38 @@ document.addEventListener('click',e=>{
   else if(b.dataset.reset){renderPractice(b.dataset.reset);document.getElementById('prac-'+b.dataset.reset).scrollIntoView({behavior:'smooth',block:'start'});}
 });
 Object.keys(PRACT).forEach(renderPractice);
+
+// ── ¿R o S? Práctica al azar: el H siempre va hacia atrás (enlace a rayas) ──
+(function(){
+  const box=document.getElementById('rs-box');if(!box)return;
+  const G={OH:{t:'OH',tl:'HO',r:'g',z:[8]},NH2:{t:'NH₂',tl:'H₂N',r:'r',z:[7]},Br:{t:'Br',r:'r',z:[35]},Cl:{t:'Cl',r:'r',z:[17]},
+    COOH:{t:'COOH',tl:'HOOC',r:'g',z:[6,8,8,8]},Et:{t:'CH₂−CH₃',tl:'CH₃−CH₂',r:'c',z:[6,6,1,1]},Me:{t:'CH₃',tl:'H₃C',r:'c',z:[6,1,1,1]}};
+  const M=[['butan-2-ol',['OH','Et','Me']],['ácido láctico',['OH','COOH','Me']],['alanina',['NH2','COOH','Me']],['2-bromobutano',['Br','Et','Me']],['2-clorobutano',['Cl','Et','Me']]];
+  const mayor=(a,b)=>{for(let i=0;i<4;i++){const d=(G[b].z[i]||0)-(G[a].z[i]||0);if(d)return d;}return 0;};
+  const POS=['ul','ur','w'];// en pantalla: 10, 2 y 7 del reloj; el recorrido ul→ur→w va como el reloj
+  let m,lug,ok,hechos=0,bien=0;
+  function nuevo(){
+    m=M[Math.floor(Math.random()*M.length)];lug=m[1].slice().sort(()=>Math.random()-.5);
+    const o=m[1].slice().sort(mayor).map(g=>lug.indexOf(g));ok=((o[1]-o[0]+3)%3===1)?'R':'S';pinta('');
+  }
+  function pinta(msg,cl){
+    const S={h:{t:'H',r:'n'}};POS.forEach((p,i)=>S[p]=lug[i]==='OH'&&m[1].includes('COOH')?Object.assign({},G.OH,{r:'r'}):G[lug[i]]);
+    const d=new Mol();drawQ(d,0,S,1);
+    const fin=cl==='ok',ord=m[1].slice().sort(mayor).map(g=>G[g].t).concat('H');
+    box.innerHTML='<div class="prac-head"><div class="prac-title">🔄 ¿R o S? · '+m[0]+'</div><div class="prac-score">Al primer intento: '+bien+' de '+hechos+'</div></div>'+
+      '<div class="fig">'+d.svg('Carbono quiral de '+m[0]+' con sus cuatro grupos en el espacio; el hidrógeno apunta hacia atrás',1.5)+'</div>'+
+      '<p style="font-size:.86rem;color:var(--dim)">La cuña llena sale hacia ti; la línea a rayas va hacia atrás. El H ya está atrás.</p>'+
+      '<div class="links-row"><button type="button" class="btn-sm" data-r="R"'+(fin?' disabled':'')+'>R · como el reloj</button><button type="button" class="btn-sm" data-r="S"'+(fin?' disabled':'')+'>S · contrario al reloj</button><button type="button" class="btn-sm" data-r="n">🔀 Otra molécula</button></div>'+
+      '<div class="pq-fb'+(msg?' show '+cl:'')+'" aria-live="polite">'+(msg||'')+'</div>'+(fin?'<p style="font-size:.9rem"><b>Orden:</b> '+ord.map((t,i)=>(i+1)+' = '+t).join(' · ')+'</p>':'');
+  }
+  let intento=false;
+  box.addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;const r=b.dataset.r;
+    if(r==='n'){intento=false;nuevo();return;}
+    if(!intento){intento=true;hechos++;if(r===ok)bien++;}
+    if(r===ok)pinta('<span class="h">✓ ¡Correcto! Es ('+ok+')</span>Al recorrer 1 → 2 → 3 el giro es '+(ok==='R'?'como el de las manecillas del reloj.':'contrario al de las manecillas del reloj.'),'ok');
+    else pinta('<span class="h">✗ Todavía no</span>Escribe el orden de prioridad de los tres grupos y recórrelo con el dedo sobre el dibujo.','fail');});
+  nuevo();
+})();
 </script>
 
 <!-- FOOTER COPYRIGHT -->
@@ -874,7 +921,7 @@ Object.keys(PRACT).forEach(renderPractice);
   <div>Licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" style="color:#fff;text-decoration:underline">CC BY-NC 4.0</a> (uso libre sin fines comerciales, citando al autor) · <a href="citar.html" style="color:#fff;text-decoration:underline">Cómo citar</a> · <a href="mailto:harvey.barcenas604@educacionbogota.edu.co" style="color:#fff;text-decoration:underline">Contacto</a> · <a href="citar.html#privacidad" style="color:#fff;text-decoration:underline">Privacidad</a></div>
   <div style="font-size:.7rem;opacity:.9">Privacidad: en modo libre no se registra nada; en modo estudiante solo se escribe un código, que el docente asocia con el nombre en su propia hoja.</div>
 </footer>
-<script src="fundamentos.js?v=98"></script>
+<script src="fundamentos.js?v=101"></script>
 <script>
 (function(){
 var FU=window.FUND;if(!FU)return;
@@ -918,7 +965,7 @@ document.querySelector('#giro-seg [data-m="2"]').click();
 <script src="pwa-install.js?v=97"></script>
 <script src="text-zoom.js?v=97"></script>
 <script src="fx-libro.js?v=97"></script>
-<script src="site-ui.js?v=100"></script>
+<script src="site-ui.js?v=101"></script>
 <script src="calidad.js?v=97"></script>
 <script src="tarjetas.js?v=1"></script>
 <script>window.PANTALLA_EXTRA=['.lab'];</script>

@@ -1084,6 +1084,15 @@ select.modal-input{appearance:none;background-image:url("data:image/svg+xml,%3Cs
         <div class="nivel-icon">🌎</div>
         <div><div class="nivel-name">Química orgánica y ambiente</div><div class="nivel-desc">Combustión y CO₂, plásticos, ozono, plaguicidas y biocombustibles</div><div class="nivel-count">23 preguntas · 20 por sesión</div></div>
       </button>
+      <div class="fase-titulo" style="--fc:#0e7490"><span class="ft-n">Recursos</span><span class="ft-t">Laboratorio</span><span class="ft-s">Seguridad, medición e identificación de compuestos</span></div>
+      <button class="nivel-card f4" onclick="openLevelModal('laboratorio')">
+        <div class="nivel-icon">🦺</div>
+        <div><div class="nivel-name">Seguridad, medición y laboratorio</div><div class="nivel-desc">Pictogramas, residuos, exactitud, variables y rendimiento</div><div class="nivel-count">14 preguntas</div></div>
+      </button>
+      <button class="nivel-card f4" onclick="openLevelModal('identificar')">
+        <div class="nivel-icon">🔎</div>
+        <div><div class="nivel-name">Identificar compuestos</div><div class="nivel-desc">Profundización: pruebas químicas, infrarrojo, RMN y masas</div><div class="nivel-count">13 preguntas</div></div>
+      </button>
       <div class="fase-titulo" style="--fc:#b45309"><span class="ft-n">Especial</span><span class="ft-t">Ahorcado, crucigrama y sopa de letras</span><span class="ft-s">Palabras clave de las cuatro fases, con pistas progresivas y tiempo según la dificultad</span></div>
       <button class="nivel-card ah" onclick="openLevelModal('ahorcado')">
         <div class="nivel-icon">🪢</div>
@@ -1266,13 +1275,14 @@ select.modal-input{appearance:none;background-image:url("data:image/svg+xml,%3Cs
 <script src="mdec-moleculas.js?v=2"></script>
 <script src="mol3d.js?v=98"></script>
 <script src="mol3d-embed.js?v=98"></script>
-<script src="fundamentos.js?v=98"></script>
+<script src="fundamentos.js?v=101"></script>
 <script src="temas-extra.js?v=97"></script>
 <script src="temas-11.js?v=97"></script>
-<script src="ahorcado-datos.js?v=99"></script>
+<script src="temas-lab.js?v=101"></script>
+<script src="ahorcado-datos.js?v=101"></script>
 <script src="saber-icfes.js?v=99"></script>
 <script src="icfes-datos.js?v=97"></script>
-<script src="saber-juego.js?v=115"></script>
+<script src="saber-juego.js?v=116"></script>
 <script src="retos.js?v=97"></script>
 <script>
 // ════════════════════════════════════════════════════════
@@ -2662,6 +2672,9 @@ const NIVEL_TOPICS={
   fuerzas_inter:    ['fuerzas_inter'],
   biomoleculas:     ['biomoleculas'],
   quimica_ambiente: ['quimica_ambiente'],
+  // Laboratorio y espectros — temas-lab.js
+  laboratorio:      ['laboratorio'],
+  identificar:      ['identificar'],
   // Retos de nomenclatura (temas nuevos; etiquetas nuevas en la hoja)
   retos:            ['cadena_principal','cazar_errores','haluros','polifuncionales'],
   cadena_principal: ['cadena_principal'],
@@ -2719,6 +2732,8 @@ const NIVEL_LABELS={
   fuerzas_inter:    '💧 Fuerzas intermoleculares y propiedades',
   biomoleculas:     '🧬 Biomoléculas',
   quimica_ambiente: '🌎 Química orgánica y ambiente',
+  laboratorio:      '🦺 Seguridad, medición y laboratorio',
+  identificar:      '🔎 Identificar compuestos (profundización)',
   retos:            '🧠 Retos de nomenclatura',
   cadena_principal: '🔎 Encuentra la cadena',
   cazar_errores:    '🕵️ Cazadores de errores',
@@ -2809,7 +2824,8 @@ function _claveNombre(s){
      .replace(/acetiloxi/g,'acetoxi');
   return k;
 }
-function shuffle(arr){return [...arr].sort(()=>Math.random()-.5);}
+// Mezcla uniforme (Fisher-Yates): sort(()=>Math.random()-.5) dejaba la primera opción más veces en A y en D.
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
 
 // ── Streak (racha de aciertos) ──
@@ -3070,7 +3086,7 @@ function startGame(){
   } else {
     pool=NIVEL_TOPICS[currentLevel]
       ?QBANK.filter(q=>NIVEL_TOPICS[currentLevel].includes(q.topic))
-      :QBANK.filter(q=>!FUND_TOPICS.includes(q.topic)&&!F4_TOPICS.includes(q.topic));
+      :QBANK.filter(q=>!FUND_TOPICS.includes(q.topic)&&!F4_TOPICS.includes(q.topic)&&!LAB_TOPICS.includes(q.topic));
   }
   const n=Math.min(pool.length,20);
   questions=shuffle(pool).slice(0,n);
@@ -7382,6 +7398,8 @@ const EXTRA_TOPICS=window.EXTRA_TOPICS||[];
 // Temas de la Fase 4 (temas-11.js): tienen sus propias tarjetas y no entran
 // al «Juego completo» (nomenclatura + reacciones).
 const F4_TOPICS=Object.keys(window.TEMAS11||{});
+// Laboratorio e identificación de compuestos (temas-lab.js): también con tarjeta propia.
+const LAB_TOPICS=Object.keys((window.TEMAS_LAB||{}).titulos||{});
 const QBANK_FUNDAMENTOS=[...(window.FUND_BANCO||[])];
 QBANK.push(...QBANK_FUNDAMENTOS);
 // ── Preguntas tipo Saber 11 en el Juego ──
@@ -7755,14 +7773,14 @@ function actualizarConteosNiveles(){
     const n=QBANK.filter(q=>NIVEL_TOPICS[nv].includes(q.topic)).length;
     pon(`.nivel-card[onclick*="'${nv}'"] .nivel-count`,n+' preguntas');
   });
-  pon(`.nivel-card[onclick*="'completo'"] .nivel-count`,QBANK.filter(q=>!FUND_TOPICS.includes(q.topic)&&!F4_TOPICS.includes(q.topic)).length+' preguntas');
+  pon(`.nivel-card[onclick*="'completo'"] .nivel-count`,QBANK.filter(q=>!FUND_TOPICS.includes(q.topic)&&!F4_TOPICS.includes(q.topic)&&!LAB_TOPICS.includes(q.topic)).length+' preguntas');
   pon('#stat-f4-count',QBANK.filter(q=>F4_TOPICS.includes(q.topic)).length+' preguntas · 4 temas');
   pon('#stat-fund-count',QBANK.filter(q=>NIVEL_TOPICS.carbono.includes(q.topic)).length+' preguntas · 3 temas');
   pon('#stat-iso-count',QBANK.filter(q=>q.topic==='isomeria').length+' preguntas');
   pon('#stat-build-count',QBANK.filter(q=>q.type==='build').length+' moléculas');
   pon('.nivel-card[onclick*="openRxnPicker"] .nivel-count',QBANK.filter(q=>q.type==='rxnq').length+' preguntas');
   pon('#stat-retos-count',QBANK.filter(q=>NIVEL_TOPICS.retos.includes(q.topic)).length+' preguntas');
-  ['principios','tipos_reaccion','orbitales_mol','fuerzas_inter','biomoleculas','quimica_ambiente'].forEach(nv=>{
+  ['principios','tipos_reaccion','orbitales_mol','fuerzas_inter','biomoleculas','quimica_ambiente','laboratorio','identificar'].forEach(nv=>{
     pon(`.nivel-card[onclick*="'${nv}'"] .nivel-count`,QBANK.filter(q=>q.topic===nv).length+' preguntas');
   });
   pon(`.nivel-card[onclick*="'funcional'"] .nivel-count`,DRILL_CATEGORIES.funcional.items.length+' grupos');
@@ -8233,10 +8251,10 @@ function confirmExitGame(){
 <script src="pwa-install.js?v=97"></script>
 <script src="text-zoom.js?v=97"></script>
 <script src="fx-libro.js?v=97"></script>
-<script src="site-ui.js?v=100"></script>
+<script src="site-ui.js?v=101"></script>
 <script src="calidad.js?v=97"></script>
 <!-- DBA y curso de cada pregunta del Juego según la revisión del banco (agentes expertos); MDEC no lleva DBA -->
-<script src="revision-ref.js?v=7"></script>
+<script src="revision-ref.js?v=121"></script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
 </body>
 </html>

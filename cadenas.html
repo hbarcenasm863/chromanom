@@ -31,7 +31,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fundamentos.css?v=97">
+<link rel="stylesheet" href="fundamentos.css?v=101">
 <link rel="stylesheet" href="chromanom.css?v=97">
 <style>
 #morph text{font-family:'JetBrains Mono',monospace}
@@ -169,7 +169,7 @@
 <div class="fase-sig" id="fase-sig"></div>
 </div>
 
-<script src="fundamentos.js?v=98"></script>
+<script src="fundamentos.js?v=101"></script>
 <script src="cadmapa.js?v=97"></script>
 <script>
 (function(){
@@ -255,7 +255,7 @@ document.getElementById('esq').innerHTML='<div class="fig">'+F.fu_butano()+'<div
   ];
   var orden=[],cur=null,sel=[],intento=0,ok=0,tot=0,pasos=document.getElementById('cl-pasos'),msg=document.getElementById('cl-msg'),btn=document.getElementById('cl-ok');
   function nueva(){
-    if(!orden.length)orden=C.map(function(_,k){return k;}).sort(function(){return Math.random()-.5;});
+    if(!orden.length){orden=C.map(function(_,k){return k;});for(var z=orden.length-1;z>0;z--){var y=Math.floor(Math.random()*(z+1)),tmp=orden[z];orden[z]=orden[y];orden[y]=tmp;}}
     cur=C[orden.pop()];sel=[];intento=0;
     document.getElementById('cl-fig').innerHTML=F[cur[0]]();msg.textContent='Clasifica la cadena del dibujo.';pinta();
   }
@@ -309,7 +309,7 @@ FU.practica('prac-cad','cadenas',8,'Practica: clasificación de cadenas');
 <script src="pwa-install.js?v=97"></script>
 <script src="text-zoom.js?v=97"></script>
 <script src="fx-libro.js?v=97"></script>
-<script src="site-ui.js?v=100"></script>
+<script src="site-ui.js?v=101"></script>
 <script src="calidad.js?v=97"></script>
 <script src="tarjetas.js?v=1"></script>
 <script>window.PANTALLA_EXTRA=['.lab'];</script>

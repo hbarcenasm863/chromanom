@@ -8,11 +8,25 @@
    adivinar (la A descubre también la Á; la Ñ es una letra aparte).
    ═════════════════════════════════════════════════════════════════════ */
 window.AHORCADO_SITIO='ChromaNom';
-window.AHORCADO_GRUPOS=[["carbono", "⚛️ Fase 1 · El carbono", ["carbono"]], ["nombres", "🏷️ Fase 2 · Nomenclatura", ["nombres"]], ["fase3", "🔬 Fase 3 · Isomería y reacciones", ["fase3"]], ["fase4a", "🌈 Fase 4 · Orbitales y propiedades", ["fase4a"]], ["bio", "🧬 Fase 4 · Biomoléculas", ["bio"]], ["amb", "🌎 Fase 4 · Ambiente", ["amb"]]];
+window.AHORCADO_GRUPOS=[["carbono", "⚛️ Fase 1 · El carbono", ["carbono"]], ["nombres", "🏷️ Fase 2 · Nomenclatura", ["nombres"]], ["fase3", "🔬 Fase 3 · Isomería y reacciones", ["fase3"]], ["fase4a", "🌈 Fase 4 · Orbitales y propiedades", ["fase4a"]], ["bio", "🧬 Fase 4 · Biomoléculas", ["bio"]], ["amb", "🌎 Fase 4 · Ambiente", ["amb"]], ["lab", "🥽 Laboratorio e identificación", ["lab"]]];
 /* Tema del generador de guías y talleres → grupo de palabras e historias
    (para las actividades dentro de los talleres: ACT_TALLER, extras.js). */
-window.ACT_TEMA_GRUPO={carbono:'carbono',tipos_carbono:'carbono',cadenas:'carbono',cadena:'nombres',alcanos:'nombres',alquenos:'nombres',aromaticos:'nombres',haluros:'nombres',alcoholes:'nombres',carbonilos:'nombres',acidos:'nombres',nitrogenados:'nombres',polifuncionales:'nombres',isomeria:'fase3',reacciones:'fase3',orbitales:'fase4a',propiedades:'fase4a',biomoleculas:'bio',ambiente:'amb'};
+window.ACT_TEMA_GRUPO={carbono:'carbono',tipos_carbono:'carbono',cadenas:'carbono',cadena:'nombres',alcanos:'nombres',alquenos:'nombres',aromaticos:'nombres',haluros:'nombres',alcoholes:'nombres',carbonilos:'nombres',acidos:'nombres',nitrogenados:'nombres',polifuncionales:'nombres',isomeria:'fase3',reacciones:'fase3',orbitales:'fase4a',propiedades:'fase4a',biomoleculas:'bio',ambiente:'amb',laboratorio:'lab',identificar:'lab'};
 window.BANCO_AHORCADO=[
+["PICTOGRAMA", "lab", "Dibujo dentro de un rombo rojo.", "Está en la etiqueta de un reactivo.", "La llama indica que es inflamable."],
+["INFLAMABLE", "lab", "Peligro de casi todos los solventes orgánicos.", "Se enciende con facilidad.", "Etanol, acetona y hexano lo son."],
+["CORROSIVO", "lab", "Quema la piel y los ojos.", "Su pictograma muestra una mano y un metal dañados.", "El NaOH es un ejemplo."],
+["EXACTITUD", "lab", "Cualidad de una buena medida.", "Qué tan cerca está del valor aceptado.", "No es lo mismo que precisión."],
+["PRECISIÓN", "lab", "Cualidad de las medidas repetidas.", "Se parecen mucho entre sí.", "Puede haberla sin exactitud."],
+["MENISCO", "lab", "Curva que forma un líquido.", "Se ve en la probeta y la bureta.", "En el agua se lee su fondo."],
+["PROBETA", "lab", "Instrumento de vidrio.", "Mide volúmenes.", "Es alta, con rayas y una base."],
+["RESIDUO", "lab", "Lo que queda después de una práctica.", "No siempre va por el desagüe.", "El aceite de cocina usado es uno."],
+["HALOGENADO", "lab", "Tipo de solvente que se separa de los otros.", "Tiene F, Cl, Br o I.", "El diclorometano es uno."],
+["RENDIMIENTO", "lab", "Se expresa en porcentaje.", "Compara lo obtenido con lo esperado.", "Pierde valor si se derrama producto."],
+["ESPECTRO", "lab", "Gráfica que da un instrumento.", "Muestra qué radiación absorbe una sustancia.", "El infrarrojo tiene bandas."],
+["INFRARROJO", "lab", "Radiación que hace vibrar los enlaces.", "Su energía es menor que la de la luz visible.", "El C=O absorbe cerca de 1700 cm⁻¹."],
+["CROMATOGRAFÍA", "lab", "Separa los componentes de una mezcla.", "Una fase se mueve y otra se queda quieta.", "Sirve para los pigmentos de una hoja."],
+["BURBUJAS", "lab", "Señal que se ve a simple vista.", "Indican que se forma un gas.", "Un ácido con NaHCO₃ las produce."],
 [
 "TETRAVALENCIA",
 "carbono",

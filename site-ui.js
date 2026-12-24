@@ -20,6 +20,8 @@
   var MAS=[
     {href:'carbono.html',ico:'⚛️',txt:'Fase 1: El carbono (hibridación, tipos de C, cadenas)'},
     {href:'laboratorio.html',ico:'🥽',txt:'Laboratorio virtual (prácticas e informe)'},
+    {href:'seguridad.html',ico:'🦺',txt:'Seguridad y medición en el laboratorio'},
+    {href:'identificar.html',ico:'🔎',txt:'Identificar compuestos: pruebas y espectros'},
     {href:'guias.html',ico:'📋',txt:'Guías de referencia (PDF)'},
     {href:'isomeria.html',ico:'🔀',txt:'Isomería'},
     {href:'moleculas3d.html',ico:'📐',txt:'Moléculas en 3D (gira, acerca y mide)'},
@@ -115,7 +117,7 @@
     sheet.innerHTML='<h3>La ruta por fases</h3>'+F.map(function(f){return '<div class="bf" style="--fc:'+f.c+'"><div class="bf-h"><b>Fase '+f.n+'</b> · '+f.t+'</div>'+
         f.st.map(function(x){return '<a href="'+x.id+'"'+(x.id===page?' class="on"':'')+'><span aria-hidden="true">'+x.e+'</span>'+x.t+'</a>';}).join('')+'</div>';}).join('')+
       '<h3 style="margin-top:12px">Recursos</h3>'+
-      MAS.filter(function(m){return /laboratorio|guias|referencia|docente/.test(m.href);}).map(function(m){return '<a href="'+m.href+'"><span aria-hidden="true">'+m.ico+'</span>'+m.txt+'</a>';}).join('')+
+      MAS.filter(function(m){return /laboratorio|seguridad|identificar|guias|referencia|docente/.test(m.href);}).map(function(m){return '<a href="'+m.href+'"><span aria-hidden="true">'+m.ico+'</span>'+m.txt+'</a>';}).join('')+
       '<h3 style="margin-top:14px">Tamaño del texto</h3>'+
       '<div class="tz"><button type="button" data-tz="tz-minus" aria-label="Reducir texto">A−</button>'+
       '<span id="bnav-tz-label"></span>'+

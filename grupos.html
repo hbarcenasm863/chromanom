@@ -616,6 +616,29 @@ const GROUPS = [
     ]
   },
 
+  // ── TIOLES ──────────────────────────────────────────────
+  {
+    id:'tioles', icon:'−SH', iconTxt:true, name:'Tioles', priority:9, priorityNote:'justo después de alcoholes y fenoles',
+    formula:'R−SH', badge:'-tiol', suffix:'-tiol', secondary:'sulfanil-',
+    color:'var(--c4)', colorb:'var(--c4b)',
+    desc:'Se parecen a los alcoholes, pero con azufre en lugar de oxígeno: tienen el grupo −SH (sulfanilo). Muchos huelen muy fuerte.',
+    iupac:'IUPAC 2013: sufijo -tiol añadido al nombre completo del hidrocarburo, sin quitar la «o»: etanotiol, propano-1-tiol. Como prefijo se usa sulfanil- (antes mercapto-). El nombre «mercaptano» es antiguo.',
+    rules:[
+      {t:'La «o» no se quita',d:'El sufijo -tiol empieza por consonante, por eso el nombre conserva la «o» de −ano. <em>Ej: CH₃−CH₂−SH → <b style="color:var(--c2t)">et</b><b style="color:var(--c3t)">an</b><b style="color:var(--c4t)">otiol</b>; en cambio, CH₃−CH₂−OH es <b style="color:var(--c2t)">et</b><b style="color:var(--c3t)">an</b><b style="color:var(--c4t)">ol</b>, sin la «o».</em>',svgs:['etanotiol','etanol'],svgLabels:{'etanotiol':'etanotiol','etanol':'etanol'},svgBd:{'etanotiol':[{t:'et',cls:'c',l:'2C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'otiol',cls:'g',l:'−SH'}],'etanol':[{t:'et',cls:'c',l:'2C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'ol',cls:'g',l:'−OH'}]}},
+      {t:'Localizador',d:'El carbono del −SH recibe el número más bajo posible, y el número va justo antes de -tiol. <em>Ej: CH₃−CH₂−CH₂−SH → <b style="color:var(--c2t)">prop</b><b style="color:var(--c3t)">an</b><b style="color:var(--c4t)">o-1-tiol</b>.</em>',svgs:['propano1tiol','propano2tiol'],svgLabels:{'propano1tiol':'propano-1-tiol','propano2tiol':'propano-2-tiol'},svgBd:{'propano1tiol':[{t:'prop',cls:'c',l:'3C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'o-1-tiol',cls:'g',l:'−SH en C1'}],'propano2tiol':[{t:'prop',cls:'c',l:'3C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'o-2-tiol',cls:'g',l:'−SH en C2'}]}},
+      {t:'Si hay un alcohol, el −SH es prefijo',d:'El −OH tiene más prioridad: el −SH se nombra como <b>sulfanil-</b>. <em>Ej: HO−CH₂−CH₂−SH → <b style="color:var(--c1t)">2-sulfanil</b><b style="color:var(--c2t)">et</b><b style="color:var(--c3t)">an</b><b style="color:var(--c4t)">-1-ol</b>.</em>',svgs:['sulfaniletanol'],svgLabels:{'sulfaniletanol':'2-sulfaniletan-1-ol'},svgBd:{'sulfaniletanol':[{t:'2-sulfanil',cls:'r',l:'−SH prefijo'},{t:'et',cls:'c',l:'2C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'-1-ol',cls:'g',l:'−OH en C1'}]}},
+      {t:'Propiedades y usos',d:'El enlace S−H es casi apolar y casi no forma puentes de hidrógeno: el etanotiol hierve a 35 °C y el etanol a 78 °C. <b>En la vida diaria:</b> al gas natural y al propano se les agrega un tiol para que una fuga se note por el olor; el zorrillo se defiende con 3-metilbutano-1-tiol; el aminoácido cisteína tiene −SH, y dos cisteínas unidas forman el puente disulfuro (−S−S−) que da forma a las proteínas y al cabello.'}
+    ],
+    example:{name:'propano-1-tiol', parts:[{t:'prop',cls:'c',l:'Cadena 3C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'o-1-tiol',cls:'g',l:'−SH en C1'}]},
+    exercises:[
+      {svgKey:'metanotiol',ans:'metanotiol',accepted:['metanotiol','metil mercaptano','metilmercaptano'],bd:[{t:'met',cls:'c',l:'1C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'otiol',cls:'g',l:'−SH'}],hints:['1 C con −SH: ¿cuál es la cadena?','metano + tiol.'],expl:'1C + SH → <b>metanotiol</b>.'},
+      {svgKey:'etanotiol',ans:'etanotiol',accepted:['etanotiol','etil mercaptano','etilmercaptano'],bd:[{t:'et',cls:'c',l:'2C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'otiol',cls:'g',l:'−SH'}],hints:['2 C con −SH.','etano + tiol: la «o» de etano no se quita.'],expl:'2C + SH → <b>etanotiol</b>.'},
+      {svgKey:'propano1tiol',ans:'propano-1-tiol',accepted:['propano-1-tiol','1-propanotiol'],bd:[{t:'prop',cls:'c',l:'3C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'o-1-tiol',cls:'g',l:'−SH en C1'}],hints:['3 C con −SH en el extremo.','El localizador va justo antes de -tiol.'],expl:'3C, SH en C1 → <b>propano-1-tiol</b>.'},
+      {svgKey:'propano2tiol',ans:'propano-2-tiol',accepted:['propano-2-tiol','2-propanotiol'],bd:[{t:'prop',cls:'c',l:'3C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'o-2-tiol',cls:'g',l:'−SH en C2'}],hints:['3 C con −SH en el carbono del centro.','Se numera para que el −SH tenga el localizador más bajo.'],expl:'3C, SH en C2 → <b>propano-2-tiol</b>.'},
+      {svgKey:'metilButano1tiol',ans:'3-metilbutano-1-tiol',accepted:['3-metilbutano-1-tiol','3-metil-1-butanotiol'],bd:[{t:'3-metil',cls:'r',l:'Sust.'},{t:'but',cls:'c',l:'4C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'o-1-tiol',cls:'g',l:'−SH en C1'}],hints:['4 C con un metilo; el −SH manda en la numeración.','−SH en C1 y metilo en C3.'],expl:'4C, SH en C1, metilo en C3 → <b>3-metilbutano-1-tiol</b>.'},
+    ]
+  },
+
   // ── 7. ÉTERES ───────────────────────────────────────────
   {
     id:'eteres', icon:'🔀', name:'Éteres', priority:11,
@@ -964,7 +987,7 @@ const GROUPS = [
     desc:'Moléculas con dos o más grupos funcionales distintos. Solo UNO, el de mayor prioridad, se nombra como sufijo ④; los demás pasan a ser prefijos ① (hidroxi-, oxo-, amino-…).',
     iupac:'IUPAC 2013: (1) el grupo de mayor prioridad es el grupo principal y va como sufijo; (2) la cadena principal debe contenerlo y se numera para darle el localizador más bajo; (3) los demás grupos se nombran como prefijos, en orden alfabético con los alquilos y halógenos. Los dobles y triples enlaces nunca pasan a prefijo: siempre van como "-en-"/"-in-".',
     rules:[
-      {t:'Paso 1: elige el grupo principal',d:'Compara los grupos con la escala de prioridad del sitio: el que tenga el número más bajo es el <b style="color:var(--c4t)">grupo principal ④</b> y da el sufijo. Todos los demás se convierten en <b style="color:var(--c1t)">prefijos ①</b>.<span style="display:block;overflow-x:auto;margin:8px 0"><table style="border-collapse:collapse;font-size:.78rem;min-width:280px"><tr style="background:var(--surf2)"><th style="padding:4px 8px;text-align:left">Prioridad</th><th style="padding:4px 8px;text-align:left">Grupo</th><th style="padding:4px 8px;text-align:left">Como sufijo ④</th><th style="padding:4px 8px;text-align:left">Como prefijo ①</th></tr><tr><td style="padding:3px 8px">1</td><td style="padding:3px 8px">ácido carboxílico</td><td style="padding:3px 8px">ácido …-oico</td><td style="padding:3px 8px">carboxi-</td></tr><tr><td style="padding:3px 8px">2–4</td><td style="padding:3px 8px">anhídrido, éster, haluro de ácido</td><td style="padding:3px 8px">anhídrido …, …-oato de …, haluro de …-oilo</td><td style="padding:3px 8px">alcoxicarbonil-, halocarbonil-</td></tr><tr><td style="padding:3px 8px">5</td><td style="padding:3px 8px">amida</td><td style="padding:3px 8px">-amida</td><td style="padding:3px 8px">carbamoil-</td></tr><tr><td style="padding:3px 8px">6</td><td style="padding:3px 8px">nitrilo</td><td style="padding:3px 8px">-nitrilo</td><td style="padding:3px 8px">ciano-</td></tr><tr><td style="padding:3px 8px">7</td><td style="padding:3px 8px">aldehído</td><td style="padding:3px 8px">-al</td><td style="padding:3px 8px">oxo- (o formil-)</td></tr><tr><td style="padding:3px 8px">8</td><td style="padding:3px 8px">cetona</td><td style="padding:3px 8px">-ona</td><td style="padding:3px 8px">oxo-</td></tr><tr><td style="padding:3px 8px">9</td><td style="padding:3px 8px">alcohol, fenol</td><td style="padding:3px 8px">-ol</td><td style="padding:3px 8px">hidroxi-</td></tr><tr><td style="padding:3px 8px">10</td><td style="padding:3px 8px">amina</td><td style="padding:3px 8px">-amina</td><td style="padding:3px 8px">amino-</td></tr><tr><td style="padding:3px 8px">11</td><td style="padding:3px 8px">éter</td><td style="padding:3px 8px">—</td><td style="padding:3px 8px">metoxi-, etoxi-…</td></tr><tr><td style="padding:3px 8px">—</td><td style="padding:3px 8px">halógeno (haluro de alquilo)</td><td style="padding:3px 8px">nunca</td><td style="padding:3px 8px">fluoro-, cloro-, bromo-, yodo-</td></tr></table></span><em>Ej: en CH₃−CO−CH₂−CH(OH)−CH₃ hay una cetona (8) y un alcohol (9): manda la cetona → sufijo −ona, y el OH pasa a <b style="color:var(--c1t)">hidroxi-</b>.</em>',svgs:['hidroxiPentan2ona'],svgLabels:{'hidroxiPentan2ona':'4-hidroxipentan-2-ona'},svgBd:{'hidroxiPentan2ona':[{t:'4-hidroxi',cls:'r',l:'OH → prefijo'},{t:'pent',cls:'c',l:'5C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'-2-ona',cls:'g',l:'Cetona: principal'}]}},
+      {t:'Paso 1: elige el grupo principal',d:'Compara los grupos con la escala de prioridad del sitio: el que tenga el número más bajo es el <b style="color:var(--c4t)">grupo principal ④</b> y da el sufijo. Todos los demás se convierten en <b style="color:var(--c1t)">prefijos ①</b>.<span style="display:block;overflow-x:auto;margin:8px 0"><table style="border-collapse:collapse;font-size:.78rem;min-width:280px"><tr style="background:var(--surf2)"><th style="padding:4px 8px;text-align:left">Prioridad</th><th style="padding:4px 8px;text-align:left">Grupo</th><th style="padding:4px 8px;text-align:left">Como sufijo ④</th><th style="padding:4px 8px;text-align:left">Como prefijo ①</th></tr><tr><td style="padding:3px 8px">1</td><td style="padding:3px 8px">ácido carboxílico</td><td style="padding:3px 8px">ácido …-oico</td><td style="padding:3px 8px">carboxi-</td></tr><tr><td style="padding:3px 8px">2–4</td><td style="padding:3px 8px">anhídrido, éster, haluro de ácido</td><td style="padding:3px 8px">anhídrido …, …-oato de …, haluro de …-oilo</td><td style="padding:3px 8px">alcoxicarbonil-, halocarbonil-</td></tr><tr><td style="padding:3px 8px">5</td><td style="padding:3px 8px">amida</td><td style="padding:3px 8px">-amida</td><td style="padding:3px 8px">carbamoil-</td></tr><tr><td style="padding:3px 8px">6</td><td style="padding:3px 8px">nitrilo</td><td style="padding:3px 8px">-nitrilo</td><td style="padding:3px 8px">ciano-</td></tr><tr><td style="padding:3px 8px">7</td><td style="padding:3px 8px">aldehído</td><td style="padding:3px 8px">-al</td><td style="padding:3px 8px">oxo- (o formil-)</td></tr><tr><td style="padding:3px 8px">8</td><td style="padding:3px 8px">cetona</td><td style="padding:3px 8px">-ona</td><td style="padding:3px 8px">oxo-</td></tr><tr><td style="padding:3px 8px">9</td><td style="padding:3px 8px">alcohol, fenol</td><td style="padding:3px 8px">-ol</td><td style="padding:3px 8px">hidroxi-</td></tr><tr><td style="padding:3px 8px">9, tras el alcohol</td><td style="padding:3px 8px">tiol</td><td style="padding:3px 8px">-tiol</td><td style="padding:3px 8px">sulfanil-</td></tr><tr><td style="padding:3px 8px">10</td><td style="padding:3px 8px">amina</td><td style="padding:3px 8px">-amina</td><td style="padding:3px 8px">amino-</td></tr><tr><td style="padding:3px 8px">11</td><td style="padding:3px 8px">éter</td><td style="padding:3px 8px">—</td><td style="padding:3px 8px">metoxi-, etoxi-…</td></tr><tr><td style="padding:3px 8px">—</td><td style="padding:3px 8px">halógeno (haluro de alquilo)</td><td style="padding:3px 8px">nunca</td><td style="padding:3px 8px">fluoro-, cloro-, bromo-, yodo-</td></tr></table></span><em>Ej: en CH₃−CO−CH₂−CH(OH)−CH₃ hay una cetona (8) y un alcohol (9): manda la cetona → sufijo −ona, y el OH pasa a <b style="color:var(--c1t)">hidroxi-</b>.</em>',svgs:['hidroxiPentan2ona'],svgLabels:{'hidroxiPentan2ona':'4-hidroxipentan-2-ona'},svgBd:{'hidroxiPentan2ona':[{t:'4-hidroxi',cls:'r',l:'OH → prefijo'},{t:'pent',cls:'c',l:'5C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'-2-ona',cls:'g',l:'Cetona: principal'}]}},
       {t:'Paso 2: cadena y numeración desde el grupo principal',d:'La cadena principal debe contener el grupo principal, y se numera para que <b>él</b> tenga el localizador más bajo, aunque los prefijos queden con números altos. <em>Ej: CH₃−CO−CH₂−CH(OH)−CH₃ → la C=O recibe el 2 → <b style="color:var(--c1t)">4-hidroxi</b><b style="color:var(--c2t)">pent</b><b style="color:var(--c3t)">an</b><b style="color:var(--c4t)">-2-ona</b> (no "2-hidroxipentan-4-ona"). CH₃−CH(OH)−CH₂−CHO → el C del CHO es siempre C1 → <b style="color:var(--c1t)">3-hidroxi</b><b style="color:var(--c2t)">but</b><b style="color:var(--c3t)">an</b><b style="color:var(--c4t)">al</b>.</em>',svgs:['hidroxiPentan2ona','hidroxiButanal'],svgLabels:{'hidroxiPentan2ona':'4-hidroxipentan-2-ona','hidroxiButanal':'3-hidroxibutanal'},svgBd:{'hidroxiPentan2ona':[{t:'4-hidroxi',cls:'r',l:'OH en C4'},{t:'pent',cls:'c',l:'5C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'-2-ona',cls:'g',l:'C=O en C2'}],'hidroxiButanal':[{t:'3-hidroxi',cls:'r',l:'OH en C3'},{t:'but',cls:'c',l:'4C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'al',cls:'g',l:'CHO = C1'}]}},
       {t:'Paso 3: los demás grupos como prefijos ①',d:'Los grupos que no son el principal se escriben como prefijos con su localizador. Si un C=O no es el grupo principal se nombra <b style="color:var(--c1t)">oxo-</b> (sea de cetona o de aldehído dentro de la cadena). <em>Ej: CH₃−CO−CH₂−COOH → manda el ácido → ácido <b style="color:var(--c1t)">3-oxo</b><b style="color:var(--c2t)">but</b><b style="color:var(--c3t)">an</b><b style="color:var(--c4t)">oico</b> (ácido acetoacético); CH₃−CO−CH₂−CH₂−CHO → manda el aldehído → <b style="color:var(--c1t)">4-oxo</b><b style="color:var(--c2t)">pent</b><b style="color:var(--c3t)">an</b><b style="color:var(--c4t)">al</b>.</em>',more:'<b>formil-</b> y <b>carboxi-</b>: cuando el carbono del −CHO o del −COOH <b>no puede contarse</b> dentro de la cadena o anillo principal (por ejemplo, porque cuelga de un anillo o de una cadena que ya tiene el grupo principal en otro sitio), el grupo completo se nombra como <b style="color:var(--c1t)">formil-</b> (−CHO) o <b style="color:var(--c1t)">carboxi-</b> (−COOH). Ej: ácido 3-formilciclohexano-1-carboxílico.',svgs:['acido3oxobutanoico','oxoPentanal'],svgLabels:{'acido3oxobutanoico':'ácido 3-oxobutanoico','oxoPentanal':'4-oxopentanal'},svgBd:{'acido3oxobutanoico':[{t:'ácido ',cls:'g',l:'G.F.'},{t:'3-oxo',cls:'r',l:'C=O → prefijo'},{t:'but',cls:'c',l:'4C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'oico',cls:'g',l:'COOH'}],'oxoPentanal':[{t:'4-oxo',cls:'r',l:'C=O en C4'},{t:'pent',cls:'c',l:'5C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'al',cls:'g',l:'CHO = C1'}]}},
       {t:'Aminoácidos e hidroxiácidos',d:'Muchas moléculas de los seres vivos son polifuncionales. En los <b>aminoácidos</b> el ácido manda y el −NH₂ es <b style="color:var(--c1t)">amino-</b>; en los <b>hidroxiácidos</b> el −OH es <b style="color:var(--c1t)">hidroxi-</b>. <em>Ej: alanina, CH₃−CH(NH₂)−COOH → ácido <b style="color:var(--c1t)">2-amino</b><b style="color:var(--c2t)">prop</b><b style="color:var(--c3t)">an</b><b style="color:var(--c4t)">oico</b>; ácido láctico, CH₃−CH(OH)−COOH → ácido <b style="color:var(--c1t)">2-hidroxi</b><b style="color:var(--c2t)">prop</b><b style="color:var(--c3t)">an</b><b style="color:var(--c4t)">oico</b>. Con dos prefijos, orden alfabético: serina, HOCH₂−CH(NH₂)−COOH → ácido <b style="color:var(--c1t)">2-amino-3-hidroxi</b><b style="color:var(--c2t)">prop</b><b style="color:var(--c3t)">an</b><b style="color:var(--c4t)">oico</b>. Su C2 es un carbono quiral (ver la página de Isomería).</em>',svgs:['alanina','acidoLactico'],svgLabels:{'alanina':'ácido 2-aminopropanoico\n(alanina)','acidoLactico':'ácido 2-hidroxipropanoico\n(ácido láctico)'},svgBd:{'alanina':[{t:'ácido ',cls:'g',l:'G.F.'},{t:'2-amino',cls:'r',l:'NH₂ → prefijo'},{t:'prop',cls:'c',l:'3C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'oico',cls:'g',l:'COOH'}],'acidoLactico':[{t:'ácido ',cls:'g',l:'G.F.'},{t:'2-hidroxi',cls:'r',l:'OH → prefijo'},{t:'prop',cls:'c',l:'3C'},{t:'an',cls:'i',l:'Sin ins.'},{t:'oico',cls:'g',l:'COOH'}]}},
@@ -996,7 +1019,7 @@ function mkDevSVG(ch){
   if(!ch||!ch.length)return '';
   const HU=72,VU=56;
   function lbl(s,h){const y=s||'C';return h<=0?y:h===1?y+'H':h===2?y+'H₂':h===3?y+'H₃':y+'H₄';}
-  function aCol(s){return s==='O'?'#c8230a':s==='N'?'#0033aa':s==='Cl'?'#1a7a1a':s==='Br'?'#8b1a1a':s==='F'?'#3366aa':s==='I'?'#6b21a8':'#0d2d42';}
+  function aCol(s){return s==='O'||s==='HO'?'#c8230a':s==='N'?'#0033aa':s==='Cl'?'#1a7a1a':s==='Br'?'#8b1a1a':s==='F'?'#3366aa':s==='I'?'#6b21a8':s==='S'?'#7a5c00':'#0d2d42';}
   const nds=[],eds=[];
   function addN(x,y,s,h){nds.push({x,y,lb:lbl(s,h),cl:aCol(s)});}
   function addE(x1,y1,x2,y2,o){eds.push({x1,y1,x2,y2,o});}
@@ -1078,6 +1101,12 @@ const MOLDES_G={
   // ── ALCOHOLES ──
   etanol:[{h:3,bn:1},{h:2,bn:1},{s:'O',h:1}],
   propan1ol:[{h:3,bn:1},{h:2,bn:1},{h:2,bn:1},{s:'O',h:1}],
+  metanotiol:[{h:3,bn:1},{s:'S',h:1}],
+  etanotiol:[{h:3,bn:1},{h:2,bn:1},{s:'S',h:1}],
+  propano1tiol:[{h:3,bn:1},{h:2,bn:1},{h:2,bn:1},{s:'S',h:1}],
+  propano2tiol:[{h:3,bn:1},{h:1,bn:1,bd:[{s:'S',h:1}]},{h:3}],
+  metilButano1tiol:[{h:3,bn:1},{h:1,bn:1,bd:_C3},{h:2,bn:1},{h:2,bn:1},{s:'S',h:1}],
+  sulfaniletanol:[{s:'HO',h:0,bn:1},{h:2,bn:1},{h:2,bn:1},{s:'S',h:1}],
   butan2ol:[{h:3,bn:1},{h:1,bn:1,bd:_O1},{h:2,bn:1},{h:3}],
   pentan2ol:[{h:3,bn:1},{h:1,bn:1,bd:_O1},{h:2,bn:1},{h:2,bn:1},{h:3}],
   hex3ol:[{h:3,bn:1},{h:2,bn:1},{h:1,bn:1,bd:_O1},{h:2,bn:1},{h:2,bn:1},{h:3}],
@@ -1193,8 +1222,8 @@ const MOLDES_G={
   oxoPentanal:[{h:3,bn:1},{h:0,bn:1,bu:_O0,buBn:2},{h:2,bn:1},{h:2,bn:1},{h:1,bu:_O0,buBn:2}],
   serina:[{h:2,bn:1,bd:_O1},{h:1,bn:1,bd:_N2},{h:0,bu:_O0,buBn:2,bd:_O1}],
   pent3en2ona:[{h:3,bn:1},{h:0,bn:1,bu:_O0,buBn:2},{h:1,bn:2},{h:1,bn:1},{h:3}],
-  aminoetanol:[{s:'O',h:1,bn:1},{h:2,bn:1},{h:2,bn:1},{s:'N',h:2}],
-  acido4hidroxibutanoico:[{s:'O',h:1,bn:1},{h:2,bn:1},{h:2,bn:1},{h:2,bn:1},{h:0,bu:_O0,buBn:2,bd:_O1}],
+  aminoetanol:[{s:'HO',h:0,bn:1},{h:2,bn:1},{h:2,bn:1},{s:'N',h:2}],
+  acido4hidroxibutanoico:[{s:'HO',h:0,bn:1},{h:2,bn:1},{h:2,bn:1},{h:2,bn:1},{h:0,bu:_O0,buBn:2,bd:_O1}],
 };
 let exMolView = 'skel';
 
@@ -1219,6 +1248,7 @@ function getEx(gid){ return exState[gid] || (exState[gid]={idx:0,hints:0,answere
 const CATS = [
   {label:'Hidrocarburos', ids:['alcanos','cicloalcanos','alquenos','alquinos','benceno']},
   {label:'Oxigenados neutros', ids:['alcoholes','fenoles','eteres','aldehidos','cetonas']},
+  {label:'Con azufre', ids:['tioles']},
   {label:'Ácidos y derivados', ids:['acidos','haluros','anhidridos','esteres','amidas']},
   {label:'Con nitrógeno', ids:['nitrilos','aminas']},
   {label:'Halogenados y polifuncionales', ids:['haloalcanos','polifuncionales']},
@@ -1749,6 +1779,12 @@ function mkSVG(content){
 
 // ── Molecule library for nomorg_grupos ──
 const MOLS={
+  metanotiol(){_pts=[];const p=zz(0,0,2,true);let s=chain(p);s+=atm(p[0].x,p[0].y,'H₃C');s+=atm(p[1].x,p[1].y,'SH');return mkSVG(s);},
+  etanotiol(){_pts=[];const p=zz(0,0,3,true);let s=chain(p);s+=atm(p[2].x,p[2].y,'SH');return mkSVG(s);},
+  propano1tiol(){_pts=[];const p=zz(0,0,4,true);let s=chain(p);s+=atm(p[3].x,p[3].y,'SH');return mkSVG(s);},
+  propano2tiol(){_pts=[];const p=zz(0,0,3,true);let s=chain(p);s+=ln(p[1].x,p[1].y,p[1].x,p[1].y+(p[1].y>p[0].y?BL:-BL));s+=atm(p[1].x,p[1].y+(p[1].y>p[0].y?BL:-BL),'SH');return mkSVG(s);},
+  metilButano1tiol(){_pts=[];const p=zz(0,0,5,true);let s=chain(p);s+=atm(p[4].x,p[4].y,'SH');s+=ln(p[1].x,p[1].y,p[1].x,p[1].y+(p[1].y>p[0].y?BL:-BL));_reg(p[1].x,p[1].y+(p[1].y>p[0].y?BL:-BL));return mkSVG(s);},
+  sulfaniletanol(){_pts=[];const p=zz(0,0,4,true);let s=chain(p);s+=atm(p[0].x,p[0].y,'HO');s+=atm(p[3].x,p[3].y,'SH');return mkSVG(s);},
   // ALCANOS
   pentano(){_pts=[];return mkSVG(chain(zz(0,0,5)));},
   metilPentano(){_pts=[];const p=zz(0,0,5);let s=chain(p);s+=ln(p[1].x,p[1].y,p[1].x,p[1].y+BL);return mkSVG(s);},
@@ -2528,7 +2564,7 @@ function speakRuleBtn(e,text){e.stopPropagation();
 <script src="pwa-install.js?v=97"></script>
 <script src="text-zoom.js?v=97"></script>
 <script src="fx-libro.js?v=97"></script>
-<script src="site-ui.js?v=100"></script>
+<script src="site-ui.js?v=101"></script>
 <script src="calidad.js?v=97"></script>
 <script src="narracion.js?v=97"></script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>

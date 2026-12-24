@@ -530,7 +530,7 @@ function practica(box,topic,n,titulo){
   var h='<div class="prac-head"><div class="prac-title">✏️ '+(titulo||'Practica')+'</div><div class="prac-score" id="'+id+'-s" aria-live="polite"></div></div>';
   qs.forEach(function(q,i){
     var opts=barajar(q.opts.map(function(t,j){return j;}));
-    h+='<div class="pq" data-i="'+i+'"><div class="pq-n">Pregunta '+(i+1)+' de '+qs.length+'</div><div class="pq-q">'+q.q+'</div>'+
+    h+='<div class="pq" data-i="'+i+'"><div class="pq-n">Pregunta '+(i+1)+' de '+qs.length+'</div>'+(q.ctx?'<div class="pq-ctx" style="font-size:.9rem;line-height:1.5;margin:4px 0 6px;color:var(--dim)">'+q.ctx+'</div>'+(window.SABER_ICFES?SABER_ICFES.extraHTML(q):''):'')+'<div class="pq-q">'+q.q+'</div>'+
       (q.mol&&F[q.mol]?'<div class="pq-fig"><div class="fig">'+F[q.mol]()+'</div></div>':'')+
       '<div class="pq-opts">'+opts.map(function(j){return '<button type="button" class="opt" data-o="'+j+'">'+q.opts[j]+'</button>';}).join('')+'</div>'+
       '<div class="pq-fb" aria-live="polite"></div></div>';

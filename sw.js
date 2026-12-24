@@ -3,7 +3,7 @@
 // JS y CSS: red primero. Íconos y fuentes: stale-while-revalidate (rápido y se
 // autoactualiza en segundo plano). Todo funciona offline como respaldo.
 
-const CACHE = 'chromanom-v156';
+const CACHE = 'chromanom-v157';
 const FONT_CACHE = 'chromanom-fonts-v1';
 
 const ASSETS = [
@@ -34,6 +34,9 @@ const ASSETS = [
   './fotos-datos.js',
   './simx.js',
   './laboratorio.html',
+  './seguridad.html',
+  './identificar.html',
+  './temas-lab.js',
   './three.min.js',
   './lab3d.js',
   './lab3d-mas.js',
