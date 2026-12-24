@@ -7,6 +7,33 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-24 (250) — Explicaciones que faltaban y más preguntas de nivel 4
+
+**Contexto.** El docente pidió completar el banco de preguntas y subir el número de preguntas de nivel 4 (el más exigente del Icfes) en cada sitio.
+
+**Cambios (`docente-datos.js`).**
+- Las 102 preguntas antiguas que no tenían explicación ya la tienen: dice por qué la respuesta es correcta y qué error hay en las otras. No queda ninguna sin explicación.
+- Al revisarlas se corrigieron también 8 situaciones o enunciados y 15 grupos de opciones: el olor del limoneno (dos preguntas se contradecían), tres fórmulas con ramas entre paréntesis y varios distractores con relleno. Sus etiquetas se movieron en `revision-ref.js`.
+- 28 preguntas nuevas de nivel 4 en 20 temas: el total pasa de 45 a 73, con 3 o más en cada tema, salvo «Identificar compuestos», con 1.
+- La leyenda de una gráfica antigua (hidruros de los grupos 14 y 16) se montaba: quedó más corta.
+- `saber-juego.js` regenerado: las nuevas también salen en el Juego, en los temas que allí existen.
+
+**Auditoría con agentes expertos.** Siete lecturas independientes para los dos sitios:
+- Química inorgánica y química orgánica: ninguna clave errada; 12 preguntas con ajustes de datos o de precisión.
+- Evaluación Saber 11: 17 de las 70 preguntas no llegaban de verdad al nivel 4. Se reescribieron para que lo sean, en vez de bajarles el nivel. También se igualaron opciones que delataban la respuesta.
+- Currículo MEN: 25 ajustes, casi todos de DBA (por ejemplo, la lluvia ácida es del 11.5 y no del 11.1; Bohr y las propiedades coligativas quedan como profundización).
+- Datos, tablas y gráficas: 21 ajustes; siete tablas pasaron a gráfica.
+- Explicaciones de ChromaNom: 23 de 102 corregidas.
+- Segunda lectura a ciegas de la versión final, hecha por otro experto: 42 de 42 en IonNom y 28 de 28 en ChromaNom. Fue necesaria porque en la primera las opciones habían quedado mal barajadas.
+
+**Pruebas.** `herramientas/revisar-sitio.js` sin errores (903 preguntas, 0 sin explicación); panel docente y Juego abiertos en navegador sin errores; tablas y gráficas nuevas revisadas a la vista.
+
+**Service worker.** `chromanom-v158`; `docente-datos.js` y `revision-ref.js?v=122`, `saber-juego.js?v=117`.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** 14 preguntas antiguas tienen la respuesta correcta bastante más larga que las otras. Las preguntas nuevas son sobre todo de indagación: para una evaluación completa conviene combinarlas con las de uso y explicación.
+
 ## 2026-12-24 (249) — Seguridad y medición, identificar compuestos, tioles, R/S y bancos pequeños
 
 **Contexto.** El docente preguntó qué diría que falta un experto en química y pidió hacerlo todo, en el orden recomendado.
