@@ -133,6 +133,26 @@ página. Si se agrega algo nuevo, usar esas clases o variables (o exactamente es
 cambia un tono, se cambia en todo el sitio a la vez. El color nunca se usa en un botón ni para otra cosa que
 las cuatro partes del nombre.
 
+## El banco del panel docente vive en `datos/` (24-12-2026)
+
+`docente-datos.js` y `saber-juego.js` se **generan**: no se editan a mano. La fuente es `datos/`:
+- `datos/saber/<tema>.json`: preguntas tipo Saber 11, **una por línea**, cada una con su `id` fijo. El `id` lo pone el
+  programa y **nunca se cambia**, aunque se corrija el texto (Aldebaran lo usa para el historial de «ya usadas»).
+- `datos/temas.json`, `datos/abiertas.json`, etc.: lo demás. Las expresiones de búsqueda se escriben `"$re:/^alcanos$/"`.
+- `datos/logica.js`: lo poco que se calcula en la página (los temas de `temas-lab.js`).
+
+**Para agregar o corregir preguntas:** editar el archivo del tema (la nueva va sin `id`) y correr `node herramientas/datos.js`.
+Un tema nuevo es un archivo nuevo en `datos/saber/`. **Ya no se agregan bloques de parches al final de `docente-datos.js`**; si una sesión
+los agregó por costumbre, `node herramientas/datos.js absorber` los pasa a `datos/`.
+Las etiquetas del Icfes y del MEN (`c`, `af`, `ev`, `nd`, `dba`, `curso`) van en cada pregunta; `revision-ref.js` solo conserva las
+de preguntas que vienen de otros archivos.
+
+El programa **no genera nada** si una pregunta no tiene cuatro opciones distintas, explicación o afirmación, si `c` contradice a `af`,
+si hay `id` o preguntas repetidas, o si la explicación nombra opciones por su posición («la opción B», «la segunda»), porque el sitio
+las baraja. Avisa si un tema baja de 30 preguntas o si la correcta es bastante más larga que las demás.
+GitHub corre lo mismo en cada cambio (`.github/workflows/revisar.yml`): si sale una ✗ roja, hay que arreglarlo.
+`herramientas/datos.js` es el mismo archivo en los tres sitios: si se cambia en uno, copiarlo a los otros dos.
+
 ## Otras convenciones del repositorio
 
 - El usuario es docente de química (no necesariamente técnico); las

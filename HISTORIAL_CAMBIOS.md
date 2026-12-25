@@ -7,7 +7,7 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
-## 2026-12-25 (251) — Los resultados los decide el estudiante, celular en horizontal y nombres que se quitan
+## 2026-12-25 (252) — Los resultados los decide el estudiante, celular en horizontal y nombres que se quitan
 
 **Contexto.** El docente pidió, para ChromaNom e IonNom, tres cosas: que el laboratorio se pueda usar con el celular **en horizontal**, que las **etiquetas** (los nombres de los objetos) se puedan poner y quitar, porque a veces tapan el montaje, y que la **tabla de datos no entregue sola los resultados** (por ejemplo si una muestra es saturada o insaturada): que el estudiante los decida después de medir.
 
@@ -25,6 +25,22 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 **Service worker.** `CACHE` sube a `chromanom-v159` y se agrega `lab3d-sonido.js`; los archivos del laboratorio se piden con `?v=100`.
 
 **Pasos manuales.** Ninguno. Quien tenga la app instalada puede necesitar cerrarla y volver a abrirla para que acepte la pantalla horizontal.
+## 2026-12-24 (251) — El banco por temas, con identificador fijo y revisión automática
+
+**Contexto.** El docente pidió que se arreglara todo lo que un programador y un probador de software sénior corregirían, pensando en que el banco crece constantemente.
+
+**Cambios.**
+- **Banco por temas:** `docente-datos.js` era un archivo de parches sobre parches. Ahora la fuente es `datos/` (un archivo por tema, una pregunta por línea, con `id` fijo) y `herramientas/datos.js` genera lo que carga la página. Se comprobó con programa que el sitio recibe exactamente las mismas preguntas, temas, abiertas y expresiones de búsqueda. El archivo pasó de 1,58 MB a 1,24 MB.
+- **Revisión automática en GitHub** (`.github/workflows/revisar.yml`) en cada cambio.
+- **31 preguntas nuevas:** laboratorio (14) e identificar compuestos (17); los dos temas llegan a 30 o más.
+- **Afirmación del Icfes en las 74 que faltaban:** dos lecturas independientes y un tercer experto en las diferencias (12 cambiaron de competencia).
+- **23 preguntas** tenían la correcta bastante más larga que las demás: opciones equilibradas y revisadas por otro experto. Una explicación decía «segunda opción» y se corrigió. «2,4-DNPH» pasa a «2,4-DNFH» en todo el banco.
+- **Agentes expertos (para los tres sitios):** 3 autores de preguntas, 2 editores de opciones, 2 lectores de afirmaciones, 2 auditores de ciencias (resolvieron a ciegas 113 de 113 bien), 1 de Icfes y MEN, 1 de datos y gráficas y 2 revisores de opciones. Encontraron 3 distractores defendibles en las nuevas y 2 en las editadas; todo se aplicó.
+- `CLAUDE.md`: cómo agregar preguntas desde ahora. `?v=` y `CACHE` actualizados.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** El KMnO₄ y el Fehling aparecen en preguntas nuevas, pero no en la tabla de pruebas de `identificar.html`.
 
 ---
 
