@@ -2895,7 +2895,7 @@ function _openLevelModalInner(nivel){
   if(gameActive||_iniciandoPartida)return;
   currentLevel=nivel;
   if(freeMode){
-    studentName=''; studentCourse=''; studentCode='';
+    studentName=''; studentCourse=''; studentCode=''; borrarEstudianteLab();
     if(!freeConsent){
       document.getElementById('modal-consent').classList.add('open');
     } else {
@@ -2980,14 +2980,23 @@ function validarCodigoInline(){
         errDiv.style.display='block'; return;
       }
       studentName=data.nombre; studentCourse=cod.substring(0,4); studentCode=cod;
+      guardarEstudianteLab();
       document.getElementById('wi-name').textContent='✓ '+studentName;
       document.getElementById('wi-course').textContent='Curso '+studentCourse+' · Código '+studentCode;
       actualizarPanelesEstudiante();
       cargarProgresoInline();
     });
 }
+/* El laboratorio virtual (laboratorio.html) lee a este estudiante para llenar
+   su informe: así no escribe otra vez su nombre y el docente ve el código.
+   Dura 12 horas y se borra al cambiar de estudiante o volver a Modo libre. */
+function guardarEstudianteLab(){
+  var cur=/^\d{4}$/.test(studentCourse)?parseInt(studentCourse.slice(0,2),10)+'°'+studentCourse.slice(2):studentCourse; /* 1101 → 11°01, como en el resto del sitio */
+  try{ localStorage.setItem('chromanom_estudiante', JSON.stringify({cod:studentCode, nom:studentName, cur:cur, t:Date.now()})); }catch(e){}
+}
+function borrarEstudianteLab(){ try{ localStorage.removeItem('chromanom_estudiante'); }catch(e){} }
 function cambiarEstudiante(){
-  studentName=''; studentCourse=''; studentCode='';
+  studentName=''; studentCourse=''; studentCode=''; borrarEstudianteLab();
   const inp=document.getElementById('code-inp');
   inp.value='';
   document.getElementById('code-err').style.display='none';

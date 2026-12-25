@@ -7,6 +7,21 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-25 (253) — El laboratorio reconoce al estudiante del Modo Estudiante
+
+**Contexto.** El docente pidió revisar que el Modo Estudiante funcione con los laboratorios. **No funcionaba**: el juego y el laboratorio no se conocían entre sí. Un estudiante que entraba con su código en `juego.html` tenía que volver a escribir su nombre en el informe del laboratorio, y en el informe no quedaba ningún dato que permitiera saber de quién era.
+
+**Cambios.**
+- `juego.html` guarda al estudiante que entró con su código en `chromanom_estudiante` (código, nombre, curso y hora), y lo borra al cambiar de estudiante o volver a Modo libre. Vale 12 horas, una jornada.
+- `lab3d.js` (el mismo archivo en los tres sitios) lo lee: el informe ya no pide el nombre, muestra el aviso «🏫 Modo Estudiante · nombre · curso · código» y la hoja impresa y el Word llevan el **código** en el encabezado. El botón «No soy yo» borra esa identidad, por si el celular es prestado, y devuelve las casillas de nombre y curso.
+
+**Pruebas.** Con el código **110106** y el backend simulado, en los tres sitios: entrar en el juego → abrir el laboratorio → el informe ya trae nombre, curso y código, la hoja los imprime y «No soy yo» los quita. Además, las prácticas siguen llegando al final con 100 puntos.
+
+**Lo que sigue faltando (decisión del docente).** El informe del laboratorio **no se registra solo** en la hoja de cálculo: se entrega impreso, en Word o compartido desde el celular. Para que quede registrado habría que agregar un endpoint al `chromanom-analytics.gs` (y a los de los otros dos sitios) y volver a implementar la Web App a mano. Además, el **Modo Estudiante está oculto** este año en los tres sitios (en ChromaNom y BioNom con `MODO_ESTUDIANTE_ACTIVO=false` y en IonNom con el selector de modo oculto) y BioNom todavía no tiene la URL de su Apps Script, así que hoy el estudiante solo ve el Modo libre.
+
+**Pasos manuales.** Ninguno.
+
+
 ## 2026-12-25 (252) — Los resultados los decide el estudiante, celular en horizontal y nombres que se quitan
 
 **Contexto.** El docente pidió, para ChromaNom e IonNom, tres cosas: que el laboratorio se pueda usar con el celular **en horizontal**, que las **etiquetas** (los nombres de los objetos) se puedan poner y quitar, porque a veces tapan el montaje, y que la **tabla de datos no entregue sola los resultados** (por ejemplo si una muestra es saturada o insaturada): que el estudiante los decida después de medir.
