@@ -188,6 +188,17 @@ las cuatro partes del nombre.
   cambia mucho un CSS, subir `CACHE` en `sw.js` y el `?v=` de las páginas
   (`?v=69` → `?v=70`).
 
+## Regla: en el laboratorio virtual los resultados los decide el estudiante
+
+Establecida por el docente (25-12-2026, en los tres sitios). En las tablas de datos del laboratorio
+virtual, la página **nunca** escribe sola una conclusión (si una muestra es saturada o insaturada, si
+un hidróxido es anfótero, si una bacteria es sensible…). Una práctica con `res:1` —o con campos
+`res:1` o `_r` en su tabla— gana el paso `STATE_RESULTADOS`: mientras mide, esa casilla dice «lo
+decides al final», y al terminar el estudiante elige o calcula cada resultado y pulsa «Revisar mis
+resultados» (cada error cuesta 2 puntos y puede corregirlo o dejarlo así). Toda práctica nueva con
+conclusiones se escribe de esa forma. Además, el botón «🏷 Quitar nombres» de la escena deja ver el
+montaje sin los rótulos, y en celular horizontal el laboratorio ocupa toda la pantalla.
+
 - **Simulaciones, pantalla completa y fotos (sesión 179).** Las simulaciones
   nuevas se escriben en `simx.js` (`<div data-simx="nombre" data-titulo="…">`,
   mismo esquema que `sim4.js`, sin depender de `fase4.css`). **Toda simulación

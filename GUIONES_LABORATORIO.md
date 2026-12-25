@@ -33,6 +33,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_05_REACCION` | Saca los tubos con las pinzas y registra cómo quedó cada uno. | Un tubo queda con un espejo plateado (#C0C0C0, metálico); el otro no cambia. | Sacarlos antes de tiempo: queda un gris turbio y la reacción está incompleta. |
 | `STATE_06_DIAGNOSTICO_Y_DESECHO` | Toca la gradilla para decidir cuál muestra es el aldehído y vacía los dos tubos en residuos de plata. | Se registra el diagnóstico y los tubos quedan vacíos. | Botar la plata al lavabo: alerta crítica por contaminación. |
 
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
 **Tabla de datos:** Muestra · Aspecto antes · Aspecto después de 4 min a 60 °C · Prueba de Tollens
 
 **Partículas:**
@@ -73,6 +75,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_04_CALENTAR` | Enciende el mechero con los fósforos y observa el agua de cal y el CuSO₄. | Burbujas en el agua de cal, que se enturbia; el CuSO₄ se pone azul. | Apagar el mechero sin sacar el tubo: el agua de cal se devuelve. |
 | `STATE_05_OTRAS` | Repite con el almidón, con la sal y con la muestra X: muestra al tubo, CuO, y fósforos al mechero. Los tubos se cambian solos por unos limpios. | El almidón da CO₂ y agua; la sal no. La muestra X se compara con ellas. | — |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
+
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
 
 **Tabla de datos:** Muestra · Agua de cal · CuSO₄ anhidro · Conclusión
 
@@ -116,6 +120,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_04_DESECHO` | Lleva el agua de bromo que sobró a residuos halogenados. En el laboratorio real van allí también los tres tubos con bromo. | El reactivo queda en el contenedor correcto. | — |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
 **Tabla de datos:** Muestra · Gotas de agua de bromo decoloradas · KMnO₄ · Conclusión
 
 **Cálculos:** 1, con tolerancia de 2 %.
@@ -157,6 +163,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_04_MEZCLAS` | Mide la mezcla racémica y la muestra desconocida. | La racémica no gira la luz; la desconocida gira un ángulo menor que el puro. | — |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
 **Tabla de datos:** Muestra · Ángulo medido, α (°) · Gira la luz…
 
 **Cálculos:** 2, con tolerancia de 2 % y 3 %.
@@ -197,6 +205,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los reactivos. | Tocar cualquier frasco sin protección: «Equipa primero tu bata y gafas de seguridad». |
 | `STATE_02_PATRONES` | Cada tubo tiene unas 10 gotas de alcohol. Agrega 2 mL de reactivo de Lucas a los tres alcoholes conocidos y registra cuánto tarda en enturbiarse cada uno. | El terciario se enturbia de inmediato, el secundario a los 5 minutos y el primario sigue transparente. | Agregar dos veces al mismo tubo: cambia la proporción y el tiempo no sirve. |
 | `STATE_03_DESCONOCIDA` | Haz la prueba con la muestra desconocida y clasifícala. | Su tiempo se compara con los patrones. | Probar la desconocida sin patrones: no hay con qué comparar. |
+
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
 
 **Tabla de datos:** Muestra · Tiempo en enturbiarse · Clase de alcohol
 
@@ -325,7 +335,9 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_04_BIURET` | Lleva el Biuret a la gradilla. | La clara de huevo se pone violeta; el alimento X también, si tiene proteínas. | — |
 | `STATE_05_SUDAN` | Lleva el Sudán III a la gradilla. | El aceite se tiñe de rojo; el alimento X también, si tiene lípidos. | — |
 
-**Tabla de datos:** Muestra · Lugol · Benedict · Biuret · Sudán III
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
+**Tabla de datos:** Muestra · Lugol · Benedict · Biuret · Sudán III · ¿Qué biomoléculas tiene?
 
 **Partículas:**
 - *Antes de calentar:* La glucosa de la miel con el reactivo de Benedict, que tiene Cu²⁺ (azul). El citrato, que mantiene disuelto el Cu²⁺, no se dibuja.
@@ -404,8 +416,9 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los reactivos. | Tocar cualquier frasco sin protección: «Equipa primero tu bata y gafas de seguridad». |
 | `STATE_02_FLOTACION` | Lleva cada muestra a los líquidos, del menos denso al más denso: alcohol, agua y salmuera. Cuando una flote, pasa a la siguiente. En el laboratorio real seca cada trozo y quítale las burbujas antes de cambiarlo de líquido. | Cada trozo flota o se hunde según su densidad. | Saltarse un líquido: no se sabe entre qué densidades está la muestra. |
 | `STATE_03_DENSIDAD` | Hay un plástico que se hundió en los tres líquidos. Llévalo a la balanza para medir su densidad. | La balanza muestra la masa y se conoce el volumen desplazado. | Pesar otro plástico: su densidad ya está entre dos líquidos conocidos. |
-| `STATE_04_IDENTIFICACION` | Toca la balanza para identificar las cuatro muestras con la tabla del fundamento. | Cada muestra queda con su nombre y su código. | Identificación que no coincide con las pruebas de flotación. |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
+
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
 
 **Tabla de datos:** Muestra · Alcohol y agua (0,93 g/mL) · Agua (1,00 g/mL) · Salmuera (1,19 g/mL) · Plástico
 
@@ -446,10 +459,12 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los reactivos. | Tocar cualquier frasco sin protección: «Equipa primero tu bata y gafas de seguridad». |
 | `STATE_02_PH` | Mide el pH de los cuatro tubos con el papel indicador. En el laboratorio real usa una tira nueva para cada tubo. | El papel se pone rojo anaranjado en los ácidos y verde en las muestras neutras. | Agregar primero el bicarbonato: cambia el pH de la muestra. |
 | `STATE_03_BICARBONATO` | Agrega una punta de espátula de NaHCO₃ a cada tubo y observa. | Burbujas de CO₂ solo en las muestras con grupo carboxilo. | — |
-| `STATE_04_IDENTIFICACION` | Toca la gradilla para decidir si la muestra desconocida tiene grupo carboxilo. | Se registra la conclusión. | Conclusión que no coincide con las dos pruebas. |
+| `STATE_04_ALCANCE` | Toca la gradilla para pensar qué alcanzan a distinguir estas dos pruebas. | Se registra la respuesta. | — |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
-**Tabla de datos:** Muestra · pH · Con NaHCO₃
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
+
+**Tabla de datos:** Muestra · pH · Con NaHCO₃ · ¿Tiene grupo carboxilo?
 
 **Cálculos:** 1, con tolerancia de 2 %.
 
@@ -490,6 +505,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_03_CORRIDA` | Mete la placa en la cámara. El solvente debe quedar por debajo de la línea de origen. | El solvente sube y arrastra los pigmentos a distintas alturas. | Solvente por encima de la línea: las manchas se disuelven en el fondo y no suben. |
 | `STATE_04_MEDIR` | Saca la placa (tócala), marca el frente del solvente y mide las cuatro manchas y la de X. | Cada mancha queda registrada con su distancia. | Medir desde el borde de la placa: se mide desde la línea de origen. |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
+
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
 
 **Tabla de datos:** Mancha · Distancia de la mancha (cm) · Distancia del solvente (cm)
 
@@ -582,6 +599,8 @@ Las piezas 3D se modelan en Blender (`herramientas/blender/laboratorio_glb.py`) 
 | `STATE_02_RAPIDO` | Mete el capilar 1 en el aparato y tócalo para calentar rápido, a 10 °C por minuto. Así sabrás dónde buscar. | El sólido se funde; la lectura sale más alta porque el termómetro se adelanta. | Tomar este valor como el definitivo. |
 | `STATE_03_LENTO` | Deja enfriar, mete el capilar 2, baja la rapidez a 2 °C por minuto o menos y toca el aparato. | El intervalo de fusión es corto: la muestra está pura. | Calentar rápido: el punto de fusión sale alto. |
 | `STATE_04_MEZCLA` | ¿Quién es X? Lleva el frasco de referencia que sospechas al vidrio de reloj para mezclarlo con X. Luego mete el capilar 3 en el aparato y tócalo. | Si es la misma sustancia, el punto de fusión no baja. | Mezclar con otra sustancia: el punto de fusión baja y el intervalo se hace ancho. |
+
+Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
 
 **Tabla de datos:** Ensayo · Empieza a fundirse (°C) · Termina de fundirse (°C) · Intervalo (°C)
 

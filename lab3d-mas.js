@@ -16,7 +16,7 @@ function valores(P,L,EN){var i=P.rep.i,v=EN.prev.filter(function(p){return p.val
 function media(V){return V.reduce(function(a,x){return a+x.v;},0)/V.length;}
 function disp(V){var a=V.map(function(x){return x.v;});return (Math.max.apply(0,a)-Math.min.apply(0,a))/2;}
 LAB3D.masInforme=function(P,L,EN){
-  var G=L.G,h='',K=Object.keys(G.ins||{}).slice(0,4),listo=G.fin||L.paso()==='STATE_CALCULO'||!L.paso();EN.incs=EN.incs||{};
+  var G=L.G,h='',K=Object.keys(G.ins||{}).slice(0,4),listo=G.fin||/^STATE_(CALCULO|RESULTADOS)$/.test(L.paso())||!L.paso();EN.incs=EN.incs||{};
   if(K.length&&listo)h+='<div class="l3-in"><b>Incertidumbre de los instrumentos</b><small>Instrumento digital: la última cifra que muestra. Instrumento con escala: la mitad de la división más pequeña.</small>'+K.map(function(k){var x=G.ins[k],s=EN.incs[k],ok=s!=null&&Math.abs(s-x.i)<1e-9;return '<div class="l3-calc'+(ok?' ok':'')+'"><span>'+esc(x.n)+(x.esc?' (con escala)':'')+' <select data-inc="'+esc(k)+'" aria-label="Incertidumbre de '+esc(x.n)+'"><option value="">± ¿?</option>'+opInc(x.i).map(function(v){return '<option value="'+v+'"'+(s!=null&&Math.abs(s-v)<1e-12?' selected':'')+'>± '+fmt(v)+' '+x.u+'</option>';}).join('')+'</select></span><p class="l3-res">'+(s==null?'':ok?'✅ Correcto.':'🔎 '+(x.esc?'Mira la escala: ¿cuánto vale la división más pequeña? Toma la mitad.':'Mira cuál es la última cifra que muestra el aparato.'))+'</p></div>';}).join('')+'</div>';
   if(P.rep&&L.G.calc[P.rep.i]!=null){var V=valores(P,L,EN),R=EN.rep=EN.rep||{},n=P.rep.cs||3;
     h+='<div class="l3-in"><b>Ensayos repetidos</b><small>'+P.rep.q+'. Una sola medida no dice qué tan confiable es el resultado: '+(P.rep.min||3)+' ensayos o más permiten promediar y ver la dispersión.</small><table class="l3-t l3-ens"><tr><th>Ensayo</th><th>Resultado'+(P.rep.u?' ('+P.rep.u+')':'')+'</th></tr>'+V.map(function(x){return '<tr><td>'+x.n+'</td><td>'+sig(x.v,P.rep.cs)+'</td></tr>';}).join('')+'</table><button class="l3-b" data-rep="1">↻ Hacer el ensayo '+(EN.n+1)+' con la misma muestra</button>';
@@ -76,7 +76,7 @@ function carga(f){var m=/([⁰¹²³⁴-⁹]*)([⁺⁻])$/.exec(f);if(!m)return 
 LAB3D.cargaDe=carga;
 /* IonNom: los cuatro tonos del método MDEC, solo para catión, anión, OH⁻ y oxoanión. Lo demás va en gris. */
 function tono(f,k){var q=carga(f);if(f==='e⁻')return ['#ffffff','#111827','#111827'];
-  if(LAB3D.sitio==='ionom'&&!/^CH/.test(f)&&q){if(q>0)return ['#fcf2db','#E69F00','#8a5f00'];if(f==='OH⁻')return ['#f8ecf3','#CC79A7','#8d5373'];if(/O/.test(f)&&f!=='O²⁻')return ['#dbf1eb','#009E73','#007253'];return ['#dbebf4','#0072B2','#00659e'];}
+  if(LAB3D.sitio==='ionom'&&!/^CH|\(OH\)₄/.test(f)&&q){if(q>0)return ['#fcf2db','#E69F00','#8a5f00'];if(f==='OH⁻')return ['#f8ecf3','#CC79A7','#8d5373'];if(/O/.test(f)&&f!=='O²⁻')return ['#dbf1eb','#009E73','#007253'];return ['#dbebf4','#0072B2','#00659e'];}
   return k?['#ece9fb','#5b4bc4','#3b2f8f']:['#eef2f6','#64748b','#1f2937'];}
 var W=460,H=270;
 function Motor(cv){var x=cv.getContext('2d'),Q=[],vivo=false,id=0,ult=0,agua=false,an=1,div=false;

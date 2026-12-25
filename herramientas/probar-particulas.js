@@ -2,7 +2,7 @@
 // átomos y carga respecto de la anterior, contando lo que entra (mas) y lo que sale (sale).
 // Uso: node herramientas/probar-particulas.js [archivo de partículas]
 const fs = require('fs'), path = require('path');
-const F = process.argv[2] || [path.join(__dirname, '../assets/lab3d-particulas.js'), path.join(__dirname, '../lab3d-particulas.js')].find(f => fs.existsSync(f));
+const F = process.argv[2] || [path.join(__dirname, '../assets/lab3d-particulas.js'), path.join(__dirname, '../lab3d-particulas.js'), path.join(__dirname, '../laboratorio/lab3d-particulas.js')].find(f => fs.existsSync(f));
 global.LAB3D = { part: {} }; eval(fs.readFileSync(F, 'utf8'));
 const SUB = '₀₁₂₃₄₅₆₇₈₉', SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 function leer(f) {

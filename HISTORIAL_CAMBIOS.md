@@ -7,6 +7,27 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-25 (251) — Los resultados los decide el estudiante, celular en horizontal y nombres que se quitan
+
+**Contexto.** El docente pidió, para ChromaNom e IonNom, tres cosas: que el laboratorio se pueda usar con el celular **en horizontal**, que las **etiquetas** (los nombres de los objetos) se puedan poner y quitar, porque a veces tapan el montaje, y que la **tabla de datos no entregue sola los resultados** (por ejemplo si una muestra es saturada o insaturada): que el estudiante los decida después de medir.
+
+**Cambios (motor `lab3d.js`, `lab3d-mas.js` y `lab3d-sonido.js`: los mismos archivos de IonNom).**
+- **Paso «Resultados».** Toda práctica con `res:1` —las 15 de ChromaNom— gana el paso `STATE_RESULTADOS`. Mientras el estudiante mide, la casilla de conclusión dice «lo decides al final»; al terminar aparece la columna para elegir o calcular cada resultado y el botón «Revisar mis resultados» (−2 puntos por revisión fallida, con pista, y la opción de «Dejarlos así», que manda esos datos a «Datos por revisar» del informe). Se convirtieron, entre otras, Tollens, Lucas, insaturaciones, plásticos (que antes identificaba el plástico sola), biomoléculas (con una columna nueva «¿Qué biomoléculas tiene?»), ácidos, cromatografía y punto de fusión.
+- **Celular en horizontal.** El laboratorio ocupa toda la pantalla, con la escena a la izquierda y la guía a la derecha; el formulario de medir se superpone a la escena y la tabla se desliza. La causa de que la app instalada no girara era `"orientation": "portrait-primary"` en `manifest.json`: ahora es `"any"`.
+- **Nombres que se quitan.** Botón «🏷 Quitar nombres» sobre la escena, que se recuerda entre prácticas.
+- **Sonido.** Se añadió `lab3d-sonido.js` (sonidos fabricados en el navegador: vertido, gotas, burbujas, mechero, explosión…), compartido con IonNom.
+- Los aprendizajes priorizados de la SED se citan ahora como «relacionados» y no «resumidos» (licencia CC BY-NC-ND), por recomendación del agente de currículo.
+
+**Auditoría con agentes expertos** (regla del 22-11-2026). Tres agentes independientes auditaron el lote de este día (química inorgánica, biología y currículo MEN/Icfes). Sus hallazgos se aplicaron sobre todo en las prácticas nuevas de IonNom y BioNom; para ChromaNom, la recomendación aplicada fue la de la cita de los priorizados.
+
+**Pruebas.** Las 15 prácticas de principio a fin (`node herramientas/probar-laboratorio.js`, 100 puntos cada una) y `herramientas/probar-particulas.js` (15 prácticas, 35 etapas, 0 errores); a mano, el celular en vertical (390 px) y en horizontal (844 × 390).
+
+**Service worker.** `CACHE` sube a `chromanom-v159` y se agrega `lab3d-sonido.js`; los archivos del laboratorio se piden con `?v=100`.
+
+**Pasos manuales.** Ninguno. Quien tenga la app instalada puede necesitar cerrarla y volver a abrirla para que acepte la pantalla horizontal.
+
+---
+
 ## 2026-12-24 (250) — Explicaciones que faltaban y más preguntas de nivel 4
 
 **Contexto.** El docente pidió completar el banco de preguntas y subir el número de preguntas de nivel 4 (el más exigente del Icfes) en cada sitio.

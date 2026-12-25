@@ -10,7 +10,7 @@ Object.assign(U.REF,{cromatografia:['Repaso de 6.° y profundización','6.2 (té
 
 /* ───────────── 12. Cromatografía en capa delgada ───────────── */
 var PI=[['caroteno','β-caroteno','anaranjado','#f08a1c',.93],['clorofila_a','Clorofila a','verde azulado','#1f7f74',.60],['clorofila_b','Clorofila b','verde amarillento','#8fae2b',.46],['xantofila','Xantofila (luteína)','amarillo','#e3c21f',.30]];
-P({id:'cromatografia',titulo:'Cromatografía: ¿cuántos pigmentos hay en una hoja?',tema:'Polaridad y separación',min:15,
+P({id:'cromatografia',res:1,titulo:'Cromatografía: ¿cuántos pigmentos hay en una hoja?',tema:'Polaridad y separación',min:15,
  meta:'la distancia del solvente y la de cada mancha, incluida la de X',
  resumen:'Separa los pigmentos de la espinaca en una placa, calcula sus Rf e identifica una muestra.',
  pregunta:'¿Por qué los pigmentos de una hoja verde se separan al subir por una placa?',
@@ -37,7 +37,7 @@ P({id:'cromatografia',titulo:'Cromatografía: ¿cuántos pigmentos hay en una ho
   'Placa':{p:'STATE_04_MEDIR',cuando:function(s,L){return L.paso()==='STATE_04_MEDIR';},si:function(s){return s.k>=1?null:{t:'Todavía no hay manchas para medir.',p:0};},f:async function(s,L){if(s.sa)return;s.sa=1;await L.lleva('Placa',[-.7,0,.9]);
     var fr=await L.medir({t:'Distancia entre la línea de origen y el frente del solvente',foco:'Placa',dist:4,dy:1,dx:.75,fila:false,lupa:{tipo:'regla',v:s.fr,paso:.1,may:10,t:'Regla',u:'cm',col:'#94a3b8'},campos:[{c:'d',rot:'Frente del solvente',u:'cm',real:s.fr,tol:.051,dec:1}]});s.f=fr.d;
     var ms=s.pin.map(function(q){return {k:q[0],t:q[1],q:q};}).concat([{k:'x',t:'Pigmento X',q:s.x}]);
-    for(var i=0;i<ms.length;i++){var m=ms[i],d=red(m.q[4]*s.fr+(m.k==='x'?s.dx:s.dd[i]),1);var r=await L.medir({t:m.k==='x'?'Mancha del pigmento X, de color '+m.q[2]+' (carril derecho)':'Mancha de color '+m.q[2]+' (carril izquierdo)',foco:'Placa',dist:4,dy:1,dx:.75,fila:false,lupa:{tipo:'regla',v:d,paso:.1,may:10,t:'Regla',u:'cm',col:m.q[3]},campos:[{c:'d',rot:'Distancia desde la línea de origen',u:'cm',real:d,tol:.051,dec:1}].concat(m.k==='x'?[{c:'i',rot:'Por su altura y su color, X es…',op:PI.map(function(q){return q[1];}),real:s.x[1],mal:'Compara la altura de X con las manchas del extracto en la misma placa.'}]:[])});L.fila({p:m.k==='x'?'Pigmento X: '+r.i:m.t+' ('+m.q[2]+')',d:r.d,f:s.f});s.h[m.k]=r.d;}}}},
+    for(var i=0;i<ms.length;i++){var m=ms[i],d=red(m.q[4]*s.fr+(m.k==='x'?s.dx:s.dd[i]),1);var r=await L.medir({t:m.k==='x'?'Mancha del pigmento X, de color '+m.q[2]+' (carril derecho)':'Mancha de color '+m.q[2]+' (carril izquierdo)',foco:'Placa',dist:4,dy:1,dx:.75,fila:false,lupa:{tipo:'regla',v:d,paso:.1,may:10,t:'Regla',u:'cm',col:m.q[3]},campos:[{c:'d',rot:'Distancia desde la línea de origen',u:'cm',real:d,tol:.051,dec:1}].concat(m.k==='x'?[{c:'x',res:1,rot:'Por su altura y su color, el pigmento X es…',op:PI.map(function(q){return q[1];}),real:s.x[1],mal:'Compara la altura de X con las manchas del extracto en la misma placa.'}]:[])});L.fila({_r:r._r,p:m.k==='x'?'Pigmento X':m.t+' ('+m.q[2]+')',d:r.d,f:s.f});s.h[m.k]=r.d;}}}},
  ensayo:function(s){s.fr=red(az(5.8,6.9),1);s.dd=PI.map(function(){return az(-.06,.06);});s.dx=az(-.06,.06);},
  clave:function(s){return [['El pigmento X es',s.x[1]],['Frente del solvente, ensayo 1',c(s.fr,1)+' cm'],['Rf de referencia',PI.map(function(q){return q[1]+' '+c(q[4],2);}).join('; ')]];},
  rep:{i:0,q:'Rf de la clorofila a',u:'',cs:2,real:function(){return .6;}},
@@ -89,7 +89,7 @@ P({id:'extraccion',titulo:'Extracción: separar un ácido orgánico de una mezcl
 var SU={ace:['acetanilida',114],ben:['ácido benzoico',122],ure:['urea',133],sal:['ácido salicílico',159]};
 /* inicio estimado de la fusión de cada pareja, en °C */
 var EU={aceben:78,aceure:78,acesal:93,benure:77,bensal:95,salure:97};
-P({id:'fusion',titulo:'Punto de fusión: identificar un sólido y saber si es puro',tema:'Propiedades físicas',min:20,
+P({id:'fusion',res:1,titulo:'Punto de fusión: identificar un sólido y saber si es puro',tema:'Propiedades físicas',min:20,
  meta:'el intervalo de fusión de X, rápido y lento, y el de X mezclada con otra sustancia',
  resumen:'Mide el punto de fusión de un sólido desconocido y confirma quién es con una mezcla.',
  pregunta:'¿Cómo se sabe qué sustancia es un polvo blanco y si está pura?',
@@ -116,7 +116,7 @@ P({id:'fusion',titulo:'Punto de fusión: identificar un sólido y saber si es pu
     await sube(ini-6,1.8);await sube(ini,1.6);L.tinta('C_'+i,'#d9e4ea',.4);var n=['','Capilar 1: X, 10 °C/min','Capilar 2: X, '+s.r+' °C/min','Capilar 3: X + '+(s.mz?SU[s.mz][0]:'')][i];
     var r1=await L.medir({t:n+' · aparece la primera gota',foco:'Aparato',dist:4.4,dy:.7,fila:false,campos:[{c:'T',rot:'Empieza a fundirse',u:'°C',real:ini,tol:.05,dec:1}]});await sube(fin,1.4);L.tinta('C_'+i,'#aebfca',.4);
     var r2=await L.medir({t:n+' · ya no queda sólido',foco:'Aparato',dist:4.4,dy:.7,fila:false,campos:[{c:'T',rot:'Termina de fundirse',u:'°C',real:fin,tol:.05,dec:1}].concat(i===3?[{c:'q',rot:'Comparado con el capilar 2, el punto de fusión…',op:['casi no cambió: es la misma sustancia','casi no cambió: es otra sustancia','bajó: es la misma sustancia','bajó: es otra sustancia'],real:ig?'casi no cambió: es la misma sustancia':'bajó: es otra sustancia'}]:[])});
-    L.fila({e:n,i:r1.T,f:r2.T,a:red(r2.T-r1.T,1)});s.en=0;await L.casa('C_'+i);if(i===1)s.h1=1;if(i===2){s.h2=1;s.rx=[r1.T,r2.T];}if(i===3){if(ig){s.id=1;L.aviso('X es '+SU[s.x][0]+'.','bien');}else{L.aviso('No es '+SU[s.mz][0]+'. Prueba con otra referencia.','info');s.mz=null;L.O.C_3.nom='Capilar 3: X + referencia';}}}};
+    L.fila({e:n,i:r1.T,f:r2.T,_r:{a:{rot:'Intervalo',real:red(r2.T-r1.T,1),dec:1,tol:.051,u:'°C',mal:'Intervalo = temperatura en que termina − temperatura en que empieza.'}}});s.en=0;await L.casa('C_'+i);if(i===1)s.h1=1;if(i===2){s.h2=1;s.rx=[r1.T,r2.T];}if(i===3){if(ig){s.id=1;L.aviso('X es '+SU[s.x][0]+'.','bien');}else{L.aviso('No es '+SU[s.mz][0]+'. Prueba con otra referencia.','info');s.mz=null;L.O.C_3.nom='Capilar 3: X + referencia';}}}};
   return a;})(),
  ensayo:function(s){s.d=red(az(-.3,.3),1);},
  clave:function(s){return [['La muestra X es',SU[s.x][0]],['Fusión con el capilar 2',c(SU[s.x][1]+s.d-.4,1)+' °C a '+c(SU[s.x][1]+s.d+.3,1)+' °C']];},
