@@ -7,6 +7,21 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-28 (258) — Video de cómo armar un nombre con el MDEC
+
+**Contexto.** Segunda tanda de los doce videos que aprobó el docente (uno por sitio).
+
+**Cambios.**
+- `teoria.html`, antes de los ejemplos paso a paso: video «¿Cómo se arma el nombre de una molécula?» (81 s, voz sintética y subtítulos). Nombra el 3-metilbut-2-en-1-ol con los cuatro colores del método, empezando por el grupo funcional. Trae pregunta previa, saltos, tres chequeos y transcripción.
+- `videos-datos.js`, `video/` y `sw.js` (`chromanom-v164`).
+
+**Auditoría.** Cinco agentes expertos. Del guion: biología, química, Icfes y currículo del MEN con didáctica; todas las claves coincidieron resolviendo a ciegas. Del video animado (un agente): el doble enlace encerrado en un recuadro parecía un enlace múltiple y ahora lleva un fondo claro; la numeración correcta se muestra antes que la equivocada, al tiempo que la voz da la regla; y los subtítulos escriben los localizadores con números.
+
+Sin DBA ni estándar, por la regla del método MDEC.
+
+**Pasos manuales.** Ninguno.
+
+
 ## 2026-12-28 (257) — Video de las moléculas en espejo (quiralidad)
 
 **Contexto.** El docente aprobó hacer doce videos nuevos, en tandas de tres (uno por sitio). Este es el primero de ChromaNom.

@@ -76,5 +76,33 @@ window.VIDEOS_DATOS={
   ["Cuando no hay quiralidad", "CH₂BrCl y su imagen: sí se superponen. En pantalla: CH₂BrCl: dos H iguales · Sí se superponen: no es quiral.", "¿Y si dos grupos son iguales? Entonces la imagen, al girarla, sí coincide. Ese carbono no es quiral."],
   ["Por qué importa", "Los dos enantiómeros de la carvona. En pantalla: (R)-carvona: hierbabuena · (S)-carvona: alcaravea.", "Los receptores de tu nariz también son quirales. Un enantiómero de la carvona huele a hierbabuena, y el otro, a alcaravea, una especia."],
   ["R o S", "CHBrClF con números 1 a 4, el H hacia atrás y una flecha curva. En pantalla: Profundización · 1 Br · 2 Cl · 3 F · 4 H · Como el reloj: R · Al contrario: S.", "Para nombrarlos, ordena los grupos de mayor a menor número atómico. Pon el cuarto hacia atrás y recorre uno, dos, tres. Como el reloj, es R; al contrario, S."],
-  ["Ahora tú", "Dos fórmulas con todos sus enlaces. En pantalla: Propan-2-ol · Butan-2-ol · ¿Cuál tiene un carbono quiral?", "Ahora tú: ¿cuál de estos dos alcoholes tiene un carbono quiral? Revisa los cuatro grupos del carbono dos."]]}
+  ["Ahora tú", "Dos fórmulas con todos sus enlaces. En pantalla: Propan-2-ol · Butan-2-ol · ¿Cuál tiene un carbono quiral?", "Ahora tú: ¿cuál de estos dos alcoholes tiene un carbono quiral? Revisa los cuatro grupos del carbono dos."]]},
+'armar-un-nombre-mdec':{tit:"¿Cómo se arma el nombre de una molécula?",src:'video/armar-un-nombre-mdec.mp4',sub:'video/armar-un-nombre-mdec.vtt',img:'video/armar-un-nombre-mdec.webp',seg:81.3,
+ saltos:[["Las cuatro partes", 7.9], ["Grupo funcional", 20.1], ["Cadena principal", 30.6], ["Numeración", 41.2], ["Nombre completo", 61.3]],
+ antes:{q:"¿por qué parte empiezas a leer la molécula?",o:["Por el carbono de la izquierda.", "Por el grupo funcional.", "Por la rama.", "No lo sé todavía."]},
+ chk:[
+  {q:"¿Cómo se llama la molécula del final del video?",o:[
+   ["Pent-3-en-2-ol.", "Correcto: el OH queda en el C2 y el doble enlace empieza en el C3."],
+   ["Pent-2-en-4-ol.", "No: se numeró desde el lado lejano: el OH debe llevar el menor número."],
+   ["But-3-en-2-ol.", "No: la cadena tiene cinco carbonos: es pent."],
+   ["Pentan-2-ol.", "No: falta el doble enlace: es -en-, no -an-."]]},
+  {q:"Una estudiante llamó but-2-en-4-ol a CH₃−CH=CH−CH₂−OH. ¿Cómo se evalúa ese nombre?",o:[
+   ["Incorrecto: numeró desde el extremo lejano al OH.", "Correcto: es but-2-en-1-ol."],
+   ["Incorrecto: el doble enlace debe ir en el carbono 3.", "No: desde el lado del OH, empieza en el carbono 2."],
+   ["Correcto: se numera de izquierda a derecha.", "No: la molécula puede dibujarse al revés y el nombre no cambia."],
+   ["Correcto: el doble enlace tiene prioridad sobre el OH.", "No: primero va el grupo funcional principal."]]},
+  {q:"En 3-metilbut-2-en-1-ol, ¿qué indica «2-en»?",o:[
+   ["Que hay un doble enlace que empieza en el carbono 2.", "Correcto: es la insaturación, en dorado."],
+   ["Que hay dos dobles enlaces.", "No: eso se escribiría «dien»."],
+   ["Que hay dos carbonos en la rama.", "No: la rama es metil, de un carbono."],
+   ["Que el alcohol está en el carbono 2.", "No: el alcohol está en el carbono 1: «1-ol»."]]}],
+ trans:[
+  ["La pregunta", "La estructura 3D/2D de 3-metilbut-2-en-1-ol, sin colores. En pantalla: ¿Cómo se llama?", "Esta molécula da parte del aroma de algunas frutas. ¿Cómo se llama? Vamos a leerla por colores."],
+  ["Las cuatro partes", "Cuatro fichas vacías de color. En pantalla: ① Sustituyentes · ② Cadena principal · ③ Insaturaciones · ④ Grupo funcional.", "El nombre tiene cuatro partes: sustituyentes, cadena principal, insaturaciones, que son enlaces dobles o triples, y grupo funcional. Cada una lleva su color."],
+  ["El grupo funcional", "El OH se pinta de rosa. En pantalla: ④ −OH: alcohol → ol.", "Los números dan el orden del nombre, pero empiezas por el grupo funcional, en rosa. Hay un OH: es un alcohol. El nombre termina en -ol."],
+  ["La cadena principal", "Cadena de 4 C en verde. En pantalla: ② Cadena más larga con el OH: 4 C → but.", "Busca la cadena principal, en verde: la más larga que contiene el grupo funcional. Tiene cuatro carbonos, y aquí incluye el doble enlace: but."],
+  ["La numeración", "Numeración desde los dos lados; gana la que da 1 al OH. En pantalla: Desde el extremo más cercano al OH: C1 · C2 · C3 · C4.", "Ahora numera. Empieza por el extremo más cercano al grupo funcional, no siempre por la izquierda. El OH queda en el carbono uno."],
+  ["Insaturación y sustituyente", "El doble enlace en dorado; el metilo en turquesa. En pantalla: ③ Doble enlace en C2 → 2-en · ① Metilo en C3 → 3-metil · Cualquiera de los dos CH₃ puede ser la rama.", "El doble enlace, en dorado, empieza en el carbono 2: 2-en. Y en el carbono tres hay un sustituyente, en turquesa: 3-metil."],
+  ["El nombre completo", "Las fichas se ordenan y forman el nombre. En pantalla: 3-metil · but · -2-en · -1-ol.", "Une las fichas en orden: sustituyente, cadena, insaturación y grupo funcional. 3-metilbut-2-en-1-ol."],
+  ["Ahora tú", "Estructura de pent-3-en-2-ol, sin color. En pantalla: ¿Cómo se llama?", "Ahora tú: busca el grupo funcional, la cadena y el doble enlace. ¿Cómo se llama esta molécula?"]]}
 };
