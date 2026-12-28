@@ -12,11 +12,12 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 **Contexto.** El docente pidió un video nuevo de isomería con el IDH, con animación propia, a partir de la explicación de un video suyo (9 min 46 s), y pasado por los filtros de auditoría.
 
 **Cambios.**
-- `isomeria.html`, sección del IDH: video «¿Qué moléculas pueden ser C₆H₈?» (92 s, voz sintética y subtítulos) con una pregunta previa, tres chequeos y transcripción. Sigue su método de 4 pasos: alcano, corregir, restar y dividir entre 2.
+- `isomeria.html`, sección del IDH: video «¿Qué moléculas pueden ser C₆H₈?» (2 min, voz sintética y subtítulos) con una pregunta previa, tres chequeos y transcripción. Sigue su método de 4 pasos: alcano, corregir, restar y dividir entre 2. Tras ver la primera versión, el docente pidió la fórmula completa y las correcciones antes de los ejercicios: el video explica primero N y P, halógenos, O y S, y luego la fórmula parte por parte.
+- Fórmula de la página escrita igual que en el video: IDH = (2C + 2 + N − X − H) / 2.
 - Correcciones a la página: falta de metilpropeno en el ejemplo de C₄H₈ (son cinco isómeros estructurales); IDH 4 ya no se presenta solo como anillo aromático; fila nueva para IDH 3; el azufre se trata como el oxígeno; «todos son alcanos» vale solo para hidrocarburos.
 - `videos-datos.js`, `video/` y `sw.js` (`chromanom-v162`).
 
-**Auditoría.** Cuatro agentes expertos. Del guion: química orgánica (sin errores químicos; pidió corregir la página), evaluación Icfes y currículo del MEN (el chequeo 2 tenía dos respuestas defendibles y en el 3 la correcta se delataba por larga) y didáctica (la comparación parecía una reacción; los cuatro pasos aparecían tarde). Del video terminado: había hidrógenos tapados; se calculó el giro de cada molécula para que se vean todos. Ningún DBA nombra el IDH: queda como profundización de 11.°, con el estándar «Relaciono la estructura del carbono con la formación de moléculas orgánicas».
+**Auditoría.** Cinco agentes expertos. Del guion: química orgánica (sin errores químicos; pidió corregir la página), evaluación Icfes y currículo del MEN (el chequeo 2 tenía dos respuestas defendibles y en el 3 la correcta se delataba por larga) y didáctica (la comparación parecía una reacción; los cuatro pasos aparecían tarde). Del video terminado: había hidrógenos tapados; se calculó el giro de cada molécula para que se vean todos. De la versión con la fórmula: sin errores; pidió dar más tiempo a las tres moléculas. Ningún DBA nombra el IDH: queda como profundización de 11.°, con el estándar «Relaciono la estructura del carbono con la formación de moléculas orgánicas».
 
 **Pasos manuales.** Ninguno.
 
