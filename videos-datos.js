@@ -48,5 +48,33 @@ window.VIDEOS_DATOS={
   ['sp³','El 2s y los tres 2p se mezclan en cuatro orbitales grises iguales, a 109,5°. Se acercan cuatro hidrógenos y se forma el metano, CH₄.','Si se mezclan el 2s y los tres 2p, salen cuatro orbitales sp³ iguales, lo más separados posible. Así explica el modelo la forma del metano.'],
   ['sp²','Quedan tres orbitales sp² en un plano, a unos 120°, y un 2p perpendicular. Dos carbonos se unen: un enlace σ dorado de frente y un enlace π morado, por encima y por debajo. Es el eteno, CH₂=CH₂.','Si se mezclan el 2s y dos 2p, salen tres sp², en un plano. De frente forman enlaces sigma. Los p que sobran, uno por carbono, forman de lado el enlace pi del eteno.'],
   ['sp','Quedan dos orbitales sp opuestos, a 180°, y dos 2p perpendiculares. Dos carbonos se unen con un σ y dos π. Es el etino, HC≡CH.','Si solo se mezclan el 2s y un 2p, salen dos sp, opuestos. Sobran dos p en cada carbono. Por eso el triple enlace del etino tiene un enlace sigma y dos enlaces pi.'],
-  ['La pista y el reto','Metano, eteno y etino juntos: 4 átomos unidos, sp³; 3 átomos, sp²; 2 átomos, sp. Luego aparece el CO₂. Los orbitales no se ven: son un modelo.','La pista: cuenta los átomos unidos al carbono. Cuatro, tres o dos. ¿Qué hibridación tendrá el carbono del dióxido de carbono?']]}
+  ['La pista y el reto','Metano, eteno y etino juntos: 4 átomos unidos, sp³; 3 átomos, sp²; 2 átomos, sp. Luego aparece el CO₂. Los orbitales no se ven: son un modelo.','La pista: cuenta los átomos unidos al carbono. Cuatro, tres o dos. ¿Qué hibridación tendrá el carbono del dióxido de carbono?']]},
+'moleculas-en-espejo':{tit:"¿Cuándo una molécula no es igual a su imagen en el espejo?",src:'video/moleculas-en-espejo.mp4',sub:'video/moleculas-en-espejo.vtt',img:'video/moleculas-en-espejo.webp',seg:78.2,
+ saltos:[["El espejo", 6.1], ["Carbono quiral", 15.2], ["Enantiómeros", 24.6], ["Por qué importa", 44.6], ["R o S", 54.5]],
+ antes:{q:"sin voltearlo al revés, ¿puedes girar un guante derecho hasta que quede igual al izquierdo?",o:["Sí, con el giro correcto.", "No, de ninguna manera.", "Solo si los dedos son iguales.", "No lo sé todavía."]},
+ chk:[
+  {q:"¿Cuál de estos alcoholes tiene un carbono quiral?",o:[
+   ["Butan-2-ol.", "Correcto: su C2 tiene cuatro grupos distintos: H, OH, metilo y etilo."],
+   ["Propan-2-ol.", "No: su C2 tiene dos metilos iguales."],
+   ["Butan-1-ol.", "No: ninguno de sus carbonos tiene cuatro grupos distintos."],
+   ["2-metilpropan-2-ol.", "No: su C2 tiene tres metilos iguales."]]},
+  {q:"¿Qué tienen igual dos enantiómeros?",o:[
+   ["El punto de ebullición.", "Correcto: también la densidad y la solubilidad en agua."],
+   ["El olor.", "No: los receptores del olfato son quirales y pueden distinguirlos."],
+   ["El sentido en que desvían la luz polarizada.", "No: la desvían en sentidos opuestos."],
+   ["El efecto en el cuerpo.", "No: las enzimas y los receptores son quirales; el efecto puede cambiar."]]},
+  {q:"Tres muestras de butan-2-ol, sin otras sustancias, se miden en iguales condiciones en un polarímetro, el aparato que mide cuánto gira una sustancia la luz polarizada (datos de ejemplo): la muestra 1 desvía la luz +12°, la 2 la desvía −12° y la 3 no la desvía (0°). ¿Qué puede ser la muestra 3?",o:[
+   ["Una mezcla de los dos enantiómeros en partes iguales.", "Correcto: las desviaciones se cancelan: es una mezcla racémica."],
+   ["El enantiómero R puro.", "No: un enantiómero puro desvía la luz: aquí, +12° o −12°."],
+   ["El enantiómero S puro.", "No: también desviaría la luz en un sentido."],
+   ["Una mezcla con más de un enantiómero que del otro.", "No: desviaría la luz hacia el lado del que abunda."]]}],
+ trans:[
+  ["La pregunta", "Una mano izquierda y un guante derecho en 3D; al voltear el guante, la palma queda al revés. En pantalla: ¿Le sirve el guante derecho a tu mano izquierda?", "Intenta ponerte el guante derecho en la mano izquierda. ¿Por qué no encaja?"],
+  ["El espejo", "Mano y su imagen en un espejo; se intenta superponerlas. En pantalla: Imagen en el espejo · No se superponen: quiral.", "Cada mano es la imagen en el espejo de la otra. Por más que las gires, no puedes superponerlas. A eso se le llama ser quiral."],
+  ["El carbono quiral", "CHBrClF: un carbono con cuatro esferas distintas. En pantalla: Carbono quiral (C*) · 4 grupos diferentes: H, F, Cl, Br.", "Hay moléculas así. Este carbono está unido a cuatro grupos diferentes. Es un carbono quiral, y se marca con un asterisco."],
+  ["Enantiómeros", "La molécula y su imagen; una gira y se intenta encajar: coinciden dos grupos y los otros dos quedan cruzados. En pantalla: Enantiómeros · Coinciden 2, no los 4 · Mismo punto de ebullición.", "Esta es su imagen en el espejo. Gírala como quieras: si haces coincidir dos grupos, los otros dos quedan cruzados. Son dos moléculas distintas: enantiómeros."],
+  ["Cuando no hay quiralidad", "CH₂BrCl y su imagen: sí se superponen. En pantalla: CH₂BrCl: dos H iguales · Sí se superponen: no es quiral.", "¿Y si dos grupos son iguales? Entonces la imagen, al girarla, sí coincide. Ese carbono no es quiral."],
+  ["Por qué importa", "Los dos enantiómeros de la carvona. En pantalla: (R)-carvona: hierbabuena · (S)-carvona: alcaravea.", "Los receptores de tu nariz también son quirales. Un enantiómero de la carvona huele a hierbabuena, y el otro, a alcaravea, una especia."],
+  ["R o S", "CHBrClF con números 1 a 4, el H hacia atrás y una flecha curva. En pantalla: Profundización · 1 Br · 2 Cl · 3 F · 4 H · Como el reloj: R · Al contrario: S.", "Para nombrarlos, ordena los grupos de mayor a menor número atómico. Pon el cuarto hacia atrás y recorre uno, dos, tres. Como el reloj, es R; al contrario, S."],
+  ["Ahora tú", "Dos fórmulas con todos sus enlaces. En pantalla: Propan-2-ol · Butan-2-ol · ¿Cuál tiene un carbono quiral?", "Ahora tú: ¿cuál de estos dos alcoholes tiene un carbono quiral? Revisa los cuatro grupos del carbono dos."]]}
 };

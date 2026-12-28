@@ -7,6 +7,21 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-28 (257) — Video de las moléculas en espejo (quiralidad)
+
+**Contexto.** El docente aprobó hacer doce videos nuevos, en tandas de tres (uno por sitio). Este es el primero de ChromaNom.
+
+**Cambios.**
+- `isomeria.html`, «Carbono quiral y enantiómeros»: video «¿Cuándo una molécula no es igual a su imagen en el espejo?» (78 s, voz sintética y subtítulos): las manos, el carbono con cuatro grupos diferentes, los enantiómeros, un caso que no es quiral, la carvona y, como profundización, R y S. Trae pregunta previa, saltos, tres chequeos y transcripción.
+- `videos-datos.js`, `video/`, `?v=105` y `sw.js` (`chromanom-v163`).
+
+**Auditoría.** Cinco agentes expertos. Del guion: biología, química, Icfes y currículo del MEN con didáctica; todas las claves coincidieron resolviendo a ciegas. Se fortalecieron distractores débiles y se emparejó el largo de las opciones. Del video terminado: la configuración R o S de cada molécula se comprobó con coordenadas; la flecha de R y S ahora sale del grupo 1, pasa por el 2 y termina en el 3; las moléculas que «coinciden» se ven con la misma orientación.
+
+Sin DBA propio: va con el estándar de 11.° «Relaciono la estructura del carbono con la formación de moléculas orgánicas».
+
+**Pasos manuales.** Ninguno.
+
+
 ## 2026-12-28 (256) — Video del índice de deficiencia de hidrógeno en Isomería
 
 **Contexto.** El docente pidió un video nuevo de isomería con el IDH, con animación propia, a partir de la explicación de un video suyo (9 min 46 s), y pasado por los filtros de auditoría.
