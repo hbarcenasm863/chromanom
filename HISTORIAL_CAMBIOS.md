@@ -7,17 +7,34 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-28 (260) — Auditoría final y publicación de los videos
+
+**Contexto.** El docente pidió que agentes expertos revisaran la información de los doce videos ya terminados y que, si estaba bien, se publicaran.
+
+**Auditoría final.** Cinco agentes independientes sobre los videos terminados y los textos de sus páginas: datos y gráficas contra las fuentes, química general e inorgánica, química orgánica, biología, e Icfes con currículo del MEN. Ninguno encontró un error que impidiera publicar, y las 36 claves de los chequeos son correctas. Además, un programa de reconocimiento de voz transcribió el audio de los doce videos; el docente es quien da el visto bueno a la pronunciación.
+
+**Datos comprobados.** Longitudes de enlace y energías del benceno, y el olor de cada forma de la carvona (R, hierbabuena; S, alcaravea), contra fuentes.
+
+**Cambios.**
+- Video del benceno, ahora de 126 s (antes, 86 s): el docente pidió **retomar la historia de su estructura**. Empieza con Faraday (1825), el anillo de Kekulé (1865) y las estructuras de Claus, Dewar y Ladenburg; más adelante, los rayos X de Kathleen Lonsdale (1929) y el círculo que se usa desde 1925. Un sexto agente experto revisó esta parte: se cambió «propusieron» por «plantearon», porque Dewar dibujó su estructura sin proponerla para el benceno, y se aclaró que Lonsdale midió un derivado.
+- Además, la voz dice «Cada orbital se traslapa con sus dos vecinos» y el letrero de la sustitución dice «conserva la nube π» (conservar el anillo no la distinguía de la adición).
+- `videos-datos.js`: respuestas correctas más cortas donde el largo las delataba, y transcripciones iguales a los subtítulos.
+- `orbitales.html`: el video va antes del párrafo que daba la respuesta de la pregunta previa.
+
+**Pasos manuales.** Ninguno.
+
+
 ## 2026-12-28 (259) — Video de los electrones del benceno
 
 **Contexto.** Tercera y cuarta tandas de los doce videos que aprobó el docente.
 
 **Cambios.**
-- `orbitales.html`, sección del benceno: video «¿Tiene el benceno tres dobles enlaces?» (86 s, voz sintética y subtítulos): longitud de los enlaces, orbitales p, nube π, resonancia, energía y por qué sustituye en vez de sumar. Cada video trae pregunta previa, saltos por parte, tres chequeos y transcripción.
+- `orbitales.html`, sección del benceno: video «¿Tiene el benceno tres dobles enlaces?» (85 s, voz sintética y subtítulos): longitud de los enlaces, orbitales p, nube π, resonancia, energía y por qué sustituye en vez de sumar. Cada video trae pregunta previa, saltos por parte, tres chequeos y transcripción.
 - `videos-datos.js`, `video/` y `sw.js` (`chromanom-v165`).
 
 **Auditoría.** Seis agentes expertos. De los guiones, cuatro: biología, química, Icfes y currículo del MEN con didáctica; todas las claves coincidieron resolviendo a ciegas. De las animaciones, dos (uno revisó este video): sin errores de datos ni de fórmulas; se ajustaron los momentos en que aparecen los valores de energía y se aclaró que es energía liberada.
 
-Sin DBA propio: estándar de 11.° «Relaciono la estructura del carbono con la formación de moléculas orgánicas».
+Sin DBA propio: estándar de 10.° a 11.° «Relaciono la estructura del carbono con la formación de moléculas orgánicas».
 
 **Pasos manuales.** Ninguno.
 
@@ -47,7 +64,7 @@ Sin DBA ni estándar, por la regla del método MDEC.
 
 **Auditoría.** Cinco agentes expertos. Del guion: biología, química, Icfes y currículo del MEN con didáctica; todas las claves coincidieron resolviendo a ciegas. Se fortalecieron distractores débiles y se emparejó el largo de las opciones. Del video terminado: la configuración R o S de cada molécula se comprobó con coordenadas; la flecha de R y S ahora sale del grupo 1, pasa por el 2 y termina en el 3; las moléculas que «coinciden» se ven con la misma orientación.
 
-Sin DBA propio: va con el estándar de 11.° «Relaciono la estructura del carbono con la formación de moléculas orgánicas».
+Sin DBA propio: va con el estándar de 10.° a 11.° «Relaciono la estructura del carbono con la formación de moléculas orgánicas».
 
 **Pasos manuales.** Ninguno.
 

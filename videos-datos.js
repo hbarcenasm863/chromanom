@@ -92,7 +92,7 @@ window.VIDEOS_DATOS={
    ["Correcto: se numera de izquierda a derecha.", "No: la molécula puede dibujarse al revés y el nombre no cambia."],
    ["Correcto: el doble enlace tiene prioridad sobre el OH.", "No: primero va el grupo funcional principal."]]},
   {q:"En 3-metilbut-2-en-1-ol, ¿qué indica «2-en»?",o:[
-   ["Que hay un doble enlace que empieza en el carbono 2.", "Correcto: es la insaturación, en dorado."],
+   ["Que un doble enlace empieza en el carbono 2.", "Correcto: es la insaturación, en dorado."],
    ["Que hay dos dobles enlaces.", "No: eso se escribiría «dien»."],
    ["Que hay dos carbonos en la rama.", "No: la rama es metil, de un carbono."],
    ["Que el alcohol está en el carbono 2.", "No: el alcohol está en el carbono 1: «1-ol»."]]}],
@@ -101,12 +101,12 @@ window.VIDEOS_DATOS={
   ["Las cuatro partes", "Cuatro fichas vacías de color. En pantalla: ① Sustituyentes · ② Cadena principal · ③ Insaturaciones · ④ Grupo funcional.", "El nombre tiene cuatro partes: sustituyentes, cadena principal, insaturaciones, que son enlaces dobles o triples, y grupo funcional. Cada una lleva su color."],
   ["El grupo funcional", "El OH se pinta de rosa. En pantalla: ④ −OH: alcohol → ol.", "Los números dan el orden del nombre, pero empiezas por el grupo funcional, en rosa. Hay un OH: es un alcohol. El nombre termina en -ol."],
   ["La cadena principal", "Cadena de 4 C en verde. En pantalla: ② Cadena más larga con el OH: 4 C → but.", "Busca la cadena principal, en verde: la más larga que contiene el grupo funcional. Tiene cuatro carbonos, y aquí incluye el doble enlace: but."],
-  ["La numeración", "Numeración desde los dos lados; gana la que da 1 al OH. En pantalla: Desde el extremo más cercano al OH: C1 · C2 · C3 · C4.", "Ahora numera. Empieza por el extremo más cercano al grupo funcional, no siempre por la izquierda. El OH queda en el carbono uno."],
-  ["Insaturación y sustituyente", "El doble enlace en dorado; el metilo en turquesa. En pantalla: ③ Doble enlace en C2 → 2-en · ① Metilo en C3 → 3-metil · Cualquiera de los dos CH₃ puede ser la rama.", "El doble enlace, en dorado, empieza en el carbono 2: 2-en. Y en el carbono tres hay un sustituyente, en turquesa: 3-metil."],
+  ["La numeración", "Numeración desde los dos lados; gana la que da 1 al OH. En pantalla: Desde el extremo más cercano al OH: C1 · C2 · C3 · C4.", "Ahora numera. Empieza por el extremo más cercano al grupo funcional, no siempre por la izquierda. El OH queda en el carbono 1."],
+  ["Insaturación y sustituyente", "El doble enlace en dorado; el metilo en turquesa. En pantalla: ③ Doble enlace en C2 → 2-en · ① Metilo en C3 → 3-metil · Cualquiera de los dos CH₃ puede ser la rama.", "El doble enlace, en dorado, empieza en el carbono 2: 2-en. Y en el carbono 3 hay un sustituyente, en turquesa: 3-metil."],
   ["El nombre completo", "Las fichas se ordenan y forman el nombre. En pantalla: 3-metil · but · -2-en · -1-ol.", "Une las fichas en orden: sustituyente, cadena, insaturación y grupo funcional. 3-metilbut-2-en-1-ol."],
   ["Ahora tú", "Estructura de pent-3-en-2-ol, sin color. En pantalla: ¿Cómo se llama?", "Ahora tú: busca el grupo funcional, la cadena y el doble enlace. ¿Cómo se llama esta molécula?"]]},
-'electrones-del-benceno':{tit:"¿Tiene el benceno tres dobles enlaces?",src:'video/electrones-del-benceno.mp4',sub:'video/electrones-del-benceno.vtt',img:'video/electrones-del-benceno.webp',seg:85.8,
- saltos:[["Seis enlaces iguales", 8.2], ["Orbitales p", 18.6], ["Deslocalización", 28.6], ["Resonancia", 38.9], ["Estabilidad", 49.0], ["Reacciones", 62.7]],
+'electrones-del-benceno':{tit:"¿Tiene el benceno tres dobles enlaces?",src:'video/electrones-del-benceno.mp4',sub:'video/electrones-del-benceno.vtt',img:'video/electrones-del-benceno.webp',seg:126.2,
+ saltos:[["Historia del anillo", 11.1], ["Seis enlaces iguales", 32.0], ["Orbitales p", 51.6], ["Deslocalización", 61.7], ["Resonancia", 71.5], ["Estabilidad", 89.5], ["Reacciones", 103.1]],
  antes:{q:"¿cómo son los seis enlaces C−C del benceno?",o:["Tres cortos y tres largos.", "Todos iguales.", "Cambian todo el tiempo.", "No lo sé todavía."]},
  chk:[
   {q:"¿Cuántos electrones π deslocalizados tiene el naftaleno, C₁₀H₈?",o:[
@@ -120,17 +120,17 @@ window.VIDEOS_DATOS={
    ["Que sus ángulos C−C−C son de 120°.", "No: con dobles enlaces fijos también serían cercanos a 120°."],
    ["Que cada carbono se une a un hidrógeno.", "No: con dobles enlaces fijos también ocurriría."]]},
   {q:"¿Qué significa que el benceno tenga dos estructuras de resonancia?",o:[
-   ["Que su estructura real es un promedio de las dos y no cambia.", "Correcto: los dibujos solo la representan."],
+   ["Que su estructura real es intermedia y no cambia.", "Correcto: los dibujos solo la representan."],
    ["Que salta rápido de una a otra.", "No: no salta: sus enlaces son siempre iguales."],
    ["Que la mitad de sus moléculas es de cada tipo.", "No: todas sus moléculas son iguales."],
    ["Que son dos isómeros.", "No: los isómeros difieren en cómo están unidos o dispuestos sus átomos; aquí solo cambia el dibujo de los electrones."]]}],
  trans:[
-  ["La pregunta", "Benceno con tres dobles enlaces alternos. En pantalla: C₆H₆ · ¿Tres dobles enlaces fijos?", "Así se dibuja muchas veces el benceno: tres enlaces dobles y tres sencillos. ¿Pero es así de verdad?"],
-  ["Seis enlaces iguales", "Se miden los seis enlaces; compara con sencillo y doble. En pantalla: Sencillo: 154 pm · Doble: 134 pm · Benceno: los seis, 139 pm.", "Si fuera así, tendría tres enlaces cortos y tres largos. Pero al medirlos, los seis son iguales: ciento treinta y nueve picómetros."],
+  ["Historia de una estructura", "Una botella con un líquido; los átomos sueltos; el anillo de Kekulé; tres estructuras rivales, y el hexágono con tres dobles enlaces. En pantalla: 1825 · Michael Faraday · Un líquido nuevo, obtenido de residuos del gas de alumbrado · C₆H₆ · ¿Cómo se unían? · 1865 · August Kekulé · Un anillo · Otras estructuras que se plantearon: Adolf Claus, James Dewar, Albert Ladenburg (prisma) · En cada vértice hay un C con su H · Estructura de Kekulé · Benceno, C₆H₆ · ¿Tres dobles enlaces fijos?", "En 1825, Michael Faraday descubrió el benceno. Después se supo su fórmula: seis carbonos y seis hidrógenos. ¿Cómo se unían? En 1865, August Kekulé propuso un anillo de seis carbonos. Otros químicos plantearon estructuras distintas, hasta un prisma. Se impuso el anillo de Kekulé. Así se dibuja muchas veces el benceno: tres enlaces dobles y tres sencillos. ¿Pero es así de verdad?"],
+  ["Seis enlaces iguales", "Se miden los seis enlaces; compara con sencillo y doble. En pantalla: Sencillo: 154 pm · Doble: 134 pm · Benceno: los seis, 139 pm · Rayos X, 1929 · Kathleen Lonsdale: plano y regular (en un derivado).", "Si fuera así, tendría tres enlaces cortos y tres largos. Pero al medirlos, los seis son iguales: ciento treinta y nueve picómetros. En 1929, Kathleen Lonsdale mostró con rayos X que el anillo, en un derivado del benceno, es plano y regular."],
   ["El orbital p de cada carbono", "Un orbital p por carbono, perpendicular al anillo. En pantalla: Cada C es sp² · Le queda un orbital p con 1 electrón.", "Miremos sus electrones. Cada carbono forma tres enlaces sigma y le queda un orbital p, con un electrón, perpendicular al anillo."],
-  ["Electrones deslocalizados", "Los seis p se traslapan; nube arriba y abajo. En pantalla: 6 electrones π compartidos entre 6 carbonos: deslocalizados.", "Los seis orbitales se traslapan con sus dos vecinos. Los seis electrones pi quedan repartidos en todo el anillo: están deslocalizados."],
-  ["La resonancia", "Dos estructuras de Kekulé y el círculo. En pantalla: Estructuras de resonancia · No salta de una a otra.", "Estos dos dibujos son estructuras de resonancia. El benceno no salta de una a otra: es una sola molécula, intermedia entre las dos."],
+  ["Electrones deslocalizados", "Los seis p se traslapan; nube arriba y abajo. En pantalla: 6 electrones π compartidos entre 6 carbonos: deslocalizados.", "Cada orbital se traslapa con sus dos vecinos. Los seis electrones pi quedan repartidos en todo el anillo: están deslocalizados."],
+  ["La resonancia", "Dos estructuras de Kekulé y el círculo. En pantalla: Estructuras de resonancia · No salta de una a otra · Desde 1925 · El círculo: 6 electrones π compartidos · Una sola molécula, intermedia entre las dos.", "Estos dos dibujos son estructuras de resonancia. El benceno no salta de una a otra: es una sola molécula, intermedia entre las dos. Desde 1925 también se dibuja con un círculo, que representa los seis electrones compartidos."],
   ["Más estable de lo esperado", "Diagrama de energía 360 y 208. En pantalla: Esperado: 3 × 120 = 360 kJ/mol · Medido: 208 kJ/mol · Diferencia ≈ 150 kJ/mol.", "Eso lo hace más estable. Con tres dobles enlaces fijos, un mol liberaría trescientos sesenta kilojulios al sumarle hidrógeno. Libera solo doscientos ocho: tenía menos energía."],
-  ["Cómo reacciona", "Br₂ con ciclohexeno (adición) y con benceno (sustitución). En pantalla: Alqueno: adición · Benceno: sustitución, conserva el anillo.", "Por eso no reacciona como un alqueno. En vez de sumar bromo al anillo, con un catalizador cambia un hidrógeno por un bromo y conserva su nube."],
+  ["Cómo reacciona", "Br₂ con ciclohexeno (adición) y con benceno (sustitución). En pantalla: Alqueno: adición · Benceno: sustitución, conserva la nube π.", "Por eso no reacciona como un alqueno. En vez de sumar bromo al anillo, con un catalizador cambia un hidrógeno por un bromo y conserva su nube."],
   ["Ahora tú", "Naftaleno. En pantalla: Naftaleno, C₁₀H₈ · ¿Cuántos electrones π?", "Ahora tú: en el naftaleno, cada carbono también tiene un orbital p. ¿Cuántos electrones pi están deslocalizados?"]]}
 };
