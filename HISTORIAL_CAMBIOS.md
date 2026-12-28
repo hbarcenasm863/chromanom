@@ -7,6 +7,20 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-28 (256) — Video del índice de deficiencia de hidrógeno en Isomería
+
+**Contexto.** El docente pidió un video nuevo de isomería con el IDH, con animación propia, a partir de la explicación de un video suyo (9 min 46 s), y pasado por los filtros de auditoría.
+
+**Cambios.**
+- `isomeria.html`, sección del IDH: video «¿Qué moléculas pueden ser C₆H₈?» (92 s, voz sintética y subtítulos) con una pregunta previa, tres chequeos y transcripción. Sigue su método de 4 pasos: alcano, corregir, restar y dividir entre 2.
+- Correcciones a la página: falta de metilpropeno en el ejemplo de C₄H₈ (son cinco isómeros estructurales); IDH 4 ya no se presenta solo como anillo aromático; fila nueva para IDH 3; el azufre se trata como el oxígeno; «todos son alcanos» vale solo para hidrocarburos.
+- `videos-datos.js`, `video/` y `sw.js` (`chromanom-v162`).
+
+**Auditoría.** Cuatro agentes expertos. Del guion: química orgánica (sin errores químicos; pidió corregir la página), evaluación Icfes y currículo del MEN (el chequeo 2 tenía dos respuestas defendibles y en el 3 la correcta se delataba por larga) y didáctica (la comparación parecía una reacción; los cuatro pasos aparecían tarde). Del video terminado: había hidrógenos tapados; se calculó el giro de cada molécula para que se vean todos. Ningún DBA nombra el IDH: queda como profundización de 11.°, con el estándar «Relaciono la estructura del carbono con la formación de moléculas orgánicas».
+
+**Pasos manuales.** Ninguno.
+
+
 ## 2026-12-28 (255) — Voz nueva en el video de la hibridación
 
 **Contexto.** El docente comparó cinco muestras y escogió la voz masculina de Supertonic 3 (`M1`), que le sonó mejor.
