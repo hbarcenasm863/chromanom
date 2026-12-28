@@ -7,6 +7,21 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-28 (255) — Voz nueva en el video de la hibridación
+
+**Contexto.** El docente comparó cinco muestras y escogió la voz masculina de Supertonic 3 (`M1`), que le sonó mejor.
+
+**Cambios.**
+- El video de la hibridación tiene la voz nueva. La imagen y la duración no cambian: cada frase empieza en el mismo momento; los subtítulos se ajustaron a la voz.
+- Una frase ahora dice «un enlace sigma y dos enlaces pi» (antes «un sigma y dos pi»), para que «pi» no se confunda con el orbital p.
+- `videos.js`: aviso «La voz de este video fue generada con inteligencia artificial» debajo de cada video. Lo exige la licencia de la voz (OpenRAIL-M), así que no debe quitarse.
+- `sw.js`: `chromanom-v161`.
+
+**Pruebas.** Un programa de reconocimiento de voz transcribió la narración para revisar la pronunciación. Reproducción, subtítulos y chequeos en computador y celular simulado, sin errores.
+
+**Pasos manuales.** Ninguno.
+
+
 ## 2026-12-28 (254) — Video de repaso de la hibridación del carbono
 
 **Contexto.** Al docente le gustó el video piloto de la sal de IonNom y pidió uno así para la hibridación del carbono.
