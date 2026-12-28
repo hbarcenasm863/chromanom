@@ -7,6 +7,28 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-28 (261) — Videos de los tipos de isómeros y de las cadenas carbonadas
+
+**Contexto.** El docente propuso dos videos más: uno de los tipos de isómeros y otro de los tipos de cadena carbonada.
+
+**Cambios.**
+- `isomeria.html`: video «¿Cuáles son los tipos de isómeros?» (94 s) en «¿Qué es un isómero?». Recorre los cinco tipos básicos con un ejemplo de cada uno y cierra con el mapa completo.
+- `cadenas.html`: video «¿Cómo se clasifica una cadena de carbono?» (92 s) junto al mapa de clasificación. Hace las mismas preguntas del mapa, en el mismo orden: aromática o alifática, abierta o cerrada, lineal o ramificada, homogénea o heterogénea, saturada o insaturada, mononuclear o polinuclear.
+- Cada video lleva pregunta previa, saltos por parte, tres chequeos (uso, explicación e indagación), subtítulos y transcripción. Las estructuras se dibujan con todos sus enlaces, sin paréntesis.
+- `videos-datos.js` (`?v=106`) y `sw.js` (`chromanom-v166`).
+
+**Auditoría.** Dos agentes expertos revisaron los guiones antes de grabar (química orgánica; Icfes, currículo del MEN y didáctica) otros dos revisaron los videos terminados; un quinto verificó las correcciones. Las seis claves son correctas. Lo corregido:
+- Guiones: se aclaró que «lineal o ramificada» es de las cadenas abiertas y que un −OH por fuera no cambia los átomos del anillo; el ejemplo inicial es el etanol del gel antibacterial, para no confundirlo con el propan-2-ol; se cambiaron distractores poco creíbles.
+- Video de isómeros: en «el sencillo sí gira» les faltaba un hidrógeno a dos carbonos; ahora es un butano en 3D completo. Se dice «ubicación en el espacio» y no «posición», para no confundirla con la isomería de posición (también en la tabla de `isomeria.html`). El mapa final dura más.
+- Video de cadenas: un letrero tapaba el limoneno; el isopreno se rotula «monómero del caucho natural».
+
+**Pendiente.** El docente da el visto bueno a la pronunciación antes de publicar en `main`
+
+**Currículo.** Ninguno de los dos temas tiene DBA propio (11.°). Se relacionan con el Estándar Básico «Relaciono la estructura del carbono con la formación de moléculas orgánicas».
+
+**Pasos manuales.** Ninguno.
+
+
 ## 2026-12-28 (260) — Auditoría final y publicación de los videos
 
 **Contexto.** El docente pidió que agentes expertos revisaran la información de los doce videos ya terminados y que, si estaba bien, se publicaran.
