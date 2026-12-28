@@ -104,5 +104,33 @@ window.VIDEOS_DATOS={
   ["La numeración", "Numeración desde los dos lados; gana la que da 1 al OH. En pantalla: Desde el extremo más cercano al OH: C1 · C2 · C3 · C4.", "Ahora numera. Empieza por el extremo más cercano al grupo funcional, no siempre por la izquierda. El OH queda en el carbono uno."],
   ["Insaturación y sustituyente", "El doble enlace en dorado; el metilo en turquesa. En pantalla: ③ Doble enlace en C2 → 2-en · ① Metilo en C3 → 3-metil · Cualquiera de los dos CH₃ puede ser la rama.", "El doble enlace, en dorado, empieza en el carbono 2: 2-en. Y en el carbono tres hay un sustituyente, en turquesa: 3-metil."],
   ["El nombre completo", "Las fichas se ordenan y forman el nombre. En pantalla: 3-metil · but · -2-en · -1-ol.", "Une las fichas en orden: sustituyente, cadena, insaturación y grupo funcional. 3-metilbut-2-en-1-ol."],
-  ["Ahora tú", "Estructura de pent-3-en-2-ol, sin color. En pantalla: ¿Cómo se llama?", "Ahora tú: busca el grupo funcional, la cadena y el doble enlace. ¿Cómo se llama esta molécula?"]]}
+  ["Ahora tú", "Estructura de pent-3-en-2-ol, sin color. En pantalla: ¿Cómo se llama?", "Ahora tú: busca el grupo funcional, la cadena y el doble enlace. ¿Cómo se llama esta molécula?"]]},
+'electrones-del-benceno':{tit:"¿Tiene el benceno tres dobles enlaces?",src:'video/electrones-del-benceno.mp4',sub:'video/electrones-del-benceno.vtt',img:'video/electrones-del-benceno.webp',seg:85.8,
+ saltos:[["Seis enlaces iguales", 8.2], ["Orbitales p", 18.6], ["Deslocalización", 28.6], ["Resonancia", 38.9], ["Estabilidad", 49.0], ["Reacciones", 62.7]],
+ antes:{q:"¿cómo son los seis enlaces C−C del benceno?",o:["Tres cortos y tres largos.", "Todos iguales.", "Cambian todo el tiempo.", "No lo sé todavía."]},
+ chk:[
+  {q:"¿Cuántos electrones π deslocalizados tiene el naftaleno, C₁₀H₈?",o:[
+   ["10.", "Correcto: cada uno de los diez carbonos sp² aporta uno."],
+   ["6.", "No: esos son los del benceno; el naftaleno tiene diez carbonos."],
+   ["5.", "No: son cinco pares, es decir, diez electrones."],
+   ["20.", "No: cada carbono aporta un electrón π, no dos."]]},
+  {q:"Un enlace C−C sencillo mide 154 pm y uno doble, 134 pm. ¿Qué dato muestra que el benceno no tiene tres dobles enlaces fijos?",o:[
+   ["Que sus seis enlaces C−C miden 139 pm.", "Correcto: con dobles fijos habría tres de 134 pm y tres más largos."],
+   ["Que su fórmula es C₆H₆.", "No: la fórmula no dice cómo son los enlaces: hay otros isómeros."],
+   ["Que sus ángulos C−C−C son de 120°.", "No: con dobles enlaces fijos también serían cercanos a 120°."],
+   ["Que cada carbono se une a un hidrógeno.", "No: con dobles enlaces fijos también ocurriría."]]},
+  {q:"¿Qué significa que el benceno tenga dos estructuras de resonancia?",o:[
+   ["Que su estructura real es un promedio de las dos y no cambia.", "Correcto: los dibujos solo la representan."],
+   ["Que salta rápido de una a otra.", "No: no salta: sus enlaces son siempre iguales."],
+   ["Que la mitad de sus moléculas es de cada tipo.", "No: todas sus moléculas son iguales."],
+   ["Que son dos isómeros.", "No: los isómeros difieren en cómo están unidos o dispuestos sus átomos; aquí solo cambia el dibujo de los electrones."]]}],
+ trans:[
+  ["La pregunta", "Benceno con tres dobles enlaces alternos. En pantalla: C₆H₆ · ¿Tres dobles enlaces fijos?", "Así se dibuja muchas veces el benceno: tres enlaces dobles y tres sencillos. ¿Pero es así de verdad?"],
+  ["Seis enlaces iguales", "Se miden los seis enlaces; compara con sencillo y doble. En pantalla: Sencillo: 154 pm · Doble: 134 pm · Benceno: los seis, 139 pm.", "Si fuera así, tendría tres enlaces cortos y tres largos. Pero al medirlos, los seis son iguales: ciento treinta y nueve picómetros."],
+  ["El orbital p de cada carbono", "Un orbital p por carbono, perpendicular al anillo. En pantalla: Cada C es sp² · Le queda un orbital p con 1 electrón.", "Miremos sus electrones. Cada carbono forma tres enlaces sigma y le queda un orbital p, con un electrón, perpendicular al anillo."],
+  ["Electrones deslocalizados", "Los seis p se traslapan; nube arriba y abajo. En pantalla: 6 electrones π compartidos entre 6 carbonos: deslocalizados.", "Los seis orbitales se traslapan con sus dos vecinos. Los seis electrones pi quedan repartidos en todo el anillo: están deslocalizados."],
+  ["La resonancia", "Dos estructuras de Kekulé y el círculo. En pantalla: Estructuras de resonancia · No salta de una a otra.", "Estos dos dibujos son estructuras de resonancia. El benceno no salta de una a otra: es una sola molécula, intermedia entre las dos."],
+  ["Más estable de lo esperado", "Diagrama de energía 360 y 208. En pantalla: Esperado: 3 × 120 = 360 kJ/mol · Medido: 208 kJ/mol · Diferencia ≈ 150 kJ/mol.", "Eso lo hace más estable. Con tres dobles enlaces fijos, un mol liberaría trescientos sesenta kilojulios al sumarle hidrógeno. Libera solo doscientos ocho: tenía menos energía."],
+  ["Cómo reacciona", "Br₂ con ciclohexeno (adición) y con benceno (sustitución). En pantalla: Alqueno: adición · Benceno: sustitución, conserva el anillo.", "Por eso no reacciona como un alqueno. En vez de sumar bromo al anillo, con un catalizador cambia un hidrógeno por un bromo y conserva su nube."],
+  ["Ahora tú", "Naftaleno. En pantalla: Naftaleno, C₁₀H₈ · ¿Cuántos electrones π?", "Ahora tú: en el naftaleno, cada carbono también tiene un orbital p. ¿Cuántos electrones pi están deslocalizados?"]]}
 };

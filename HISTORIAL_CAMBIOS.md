@@ -7,6 +7,21 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-28 (259) — Video de los electrones del benceno
+
+**Contexto.** Tercera y cuarta tandas de los doce videos que aprobó el docente.
+
+**Cambios.**
+- `orbitales.html`, sección del benceno: video «¿Tiene el benceno tres dobles enlaces?» (86 s, voz sintética y subtítulos): longitud de los enlaces, orbitales p, nube π, resonancia, energía y por qué sustituye en vez de sumar. Cada video trae pregunta previa, saltos por parte, tres chequeos y transcripción.
+- `videos-datos.js`, `video/` y `sw.js` (`chromanom-v165`).
+
+**Auditoría.** Seis agentes expertos. De los guiones, cuatro: biología, química, Icfes y currículo del MEN con didáctica; todas las claves coincidieron resolviendo a ciegas. De las animaciones, dos (uno revisó este video): sin errores de datos ni de fórmulas; se ajustaron los momentos en que aparecen los valores de energía y se aclaró que es energía liberada.
+
+Sin DBA propio: estándar de 11.° «Relaciono la estructura del carbono con la formación de moléculas orgánicas».
+
+**Pasos manuales.** Ninguno.
+
+
 ## 2026-12-28 (258) — Video de cómo armar un nombre con el MDEC
 
 **Contexto.** Segunda tanda de los doce videos que aprobó el docente (uno por sitio).
