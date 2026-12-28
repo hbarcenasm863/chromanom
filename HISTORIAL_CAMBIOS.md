@@ -7,6 +7,23 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-28 (254) — Video de repaso de la hibridación del carbono
+
+**Contexto.** Al docente le gustó el video piloto de la sal de IonNom y pidió uno así para la hibridación del carbono.
+
+**Cambios.**
+- `carbono.html`: sección nueva «🎬 Video: repasa todo en minuto y medio», entre «Enlaces σ y π» y el reto. Va ahí, como síntesis, por recomendación del experto en didáctica: usa los enlaces σ y π, que la página explica antes. Dura 81 s y tiene botones para ir a sp³, sp² o sp.
+- El video trae pregunta para predecir, subtítulos que se pueden quitar, dos chequeos que explican cada error y transcripción. No arranca solo y solo se descarga al tocarlo (5,8 MB). Usa los colores de orbitales que ya tenía la página y avisa «Modelo: los orbitales no se ven».
+- `videos.js` (igual en IonNom) y `videos-datos.js`: un video nuevo se agrega en los datos y se pone con `<div data-video="clave">`.
+- `sw.js`: `chromanom-v160`. El video necesita internet; no se guarda en el celular.
+
+**Auditoría.** Cuatro agentes expertos en dos rondas: química, didáctica y currículo revisaron el guion, y otro de química revisó el video terminado. Correcciones principales: nombrar el enlace σ y el p que sobra en cada carbono; rotular «C=C: 1 σ + 1 π» en vez de los totales de la molécula; y avisar que es un modelo. El video terminado no tenía errores; se movieron dos rótulos que tapaban átomos y la pista final dura más.
+
+**Pruebas.** Computador y celular simulado: reproducción, subtítulos, saltos y respuestas de los chequeos, sin errores ni desbordes. La voz se comprobó por duración y volumen, no de oído: conviene escucharla una vez completa.
+
+**Pasos manuales.** Ninguno.
+
+
 ## 2026-12-25 (253) — El laboratorio reconoce al estudiante del Modo Estudiante
 
 **Contexto.** El docente pidió revisar que el Modo Estudiante funcione con los laboratorios. **No funcionaba**: el juego y el laboratorio no se conocían entre sí. Un estudiante que entraba con su código en `juego.html` tenía que volver a escribir su nombre en el informe del laboratorio, y en el informe no quedaba ningún dato que permitiera saber de quién era.

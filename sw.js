@@ -3,7 +3,7 @@
 // JS y CSS: red primero. Íconos y fuentes: stale-while-revalidate (rápido y se
 // autoactualiza en segundo plano). Todo funciona offline como respaldo.
 
-const CACHE = 'chromanom-v159';
+const CACHE = 'chromanom-v160';
 const FONT_CACHE = 'chromanom-fonts-v1';
 
 const ASSETS = [
@@ -38,6 +38,9 @@ const ASSETS = [
   './identificar.html',
   './temas-lab.js',
   './three.min.js',
+  './videos.js',
+  './videos-datos.js',
+  './video/hibridacion-carbono.webp',
   './lab3d.js',
   './lab3d-mas.js',
   './lab3d-sonido.js',
@@ -194,6 +197,10 @@ self.addEventListener('fetch', e => {
 
   // No interceptar requests a Google Apps Script (analytics)
   if (url.includes('script.google.com')) return;
+
+  // Los videos van directo a internet: pesan mucho para guardarlos y el
+  // celular los pide por partes (respuestas 206), que la caché no maneja.
+  if (/\.mp4(\?|$)/.test(url)) return;
 
   // Google Fonts: stale-while-revalidate
   if (url.includes('fonts.googleapis.com') || url.includes('fonts.gstatic.com')) {
