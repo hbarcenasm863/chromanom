@@ -1,5 +1,5 @@
 /* Videos cortos con pregunta previa, subtítulos, chequeos y transcripción.
-   El mismo archivo en IonNom y ChromaNom; cada sitio pone sus datos en videos-datos.js (window.VIDEOS_DATOS).
+   El mismo archivo en IonNom, ChromaNom y BioNom; cada sitio pone sus datos en videos-datos.js (window.VIDEOS_DATOS).
    Uso: <div data-video="clave"></div>
    Cada video: {tit, src, sub, img, seg, antes:{q,o}, saltos:[[texto,segundo]], chk:[{q,o:[[opción,explicación]…]}], trans:[[escena,qué se ve,voz]…]}
    En chk la PRIMERA opción es la correcta: el sitio las baraja. El video no arranca solo y se descarga al tocarlo. */
