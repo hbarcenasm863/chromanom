@@ -7,6 +7,22 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-29 (262) — Video de las fuerzas intermoleculares y el punto de ebullición
+
+**Contexto.** El docente aprobó hacer los 18 videos que faltaban en los tres sitios. Este es el primero de ChromaNom.
+
+**Cambios.**
+- `propiedades.html`: «¿Por qué unos hierven antes?» (89 s). Compara propano, etanal y etanol, de masa parecida, y explica las fuerzas de London, el dipolo-dipolo y el puente de hidrógeno.
+- Lleva pregunta previa, saltos por parte, tres chequeos, subtítulos y transcripción. Las moléculas se dibujan con todos sus enlaces.
+- `videos-datos.js` (`?v=107`) y `sw.js` (`chromanom-v167`).
+
+**Auditoría.** Dos agentes expertos revisaron los guiones antes de grabar (ciencias naturales; Icfes, currículo del MEN y didáctica) y otros tres revisaron los videos terminados cuadro por cuadro. Las claves de los chequeos son correctas y ningún error impedía publicar. Lo corregido: el puente de hidrógeno se dibuja recto (O−H···O); las nubes de London quedan en sentido contrario en moléculas vecinas.
+
+**Currículo.** DBA 9.3 (repaso en 11.°).
+
+**Pasos manuales.** Ninguno. No se puede comprobar el audio de oído desde aquí: un programa lo transcribió y coincide con el guion; el docente da el visto bueno a la pronunciación.
+
+
 ## 2026-12-28 (261) — Videos de los tipos de isómeros y de las cadenas carbonadas
 
 **Contexto.** El docente propuso dos videos más: uno de los tipos de isómeros y otro de los tipos de cadena carbonada.
