@@ -189,8 +189,8 @@ window.VIDEOS_DATOS={
   ["Saturada o insaturada", "Butano, con enlaces sencillos; but-1-eno, con un doble enlace; but-1-ino, con uno triple. En pantalla: ¿Hay C=C o C≡C? · No: saturada · Sí: insaturada.", "¿Hay enlaces dobles o triples entre carbonos? Si todos son sencillos, es saturada. Si hay alguno doble o triple, es insaturada."],
   ["Las aromáticas", "Benceno, con un anillo; naftaleno, con dos que comparten un lado; bifenilo, con dos unidos por un enlace. En pantalla: ¿Cuántos anillos aromáticos? · Uno: mononuclear · Varios: polinuclear.", "Y en las aromáticas se cuentan los anillos aromáticos: con uno es mononuclear; con varios, polinuclear, como el naftaleno de la naftalina."],
   ["Ahora tú", "Isopreno: CH₂=C−CH=CH₂, con un CH₃ que cuelga del segundo carbono. En pantalla: monómero del caucho natural · ¿Aromática o alifática? · ¿Abierta o cerrada? · ¿Lineal o ramificada? · ¿Saturada o insaturada? · ¿Cómo se clasifica su cadena?", "Ahora tú: este es el isopreno, la unidad que se repite en el caucho natural. Hazle las preguntas en orden. ¿Cómo se clasifica su cadena?"]]},
-'por-que-hierven-antes':{tit:"¿Por qué unas sustancias hierven antes?",src:'video/por-que-hierven-antes.mp4',sub:'video/por-que-hierven-antes.vtt',img:'video/por-que-hierven-antes.webp',seg:88.7,
- saltos:[["Qué pasa al hervir", 10.8], ["Atracciones", 19.3], ["London", 29.8], ["Dipolo-dipolo", 43.5], ["Puente de hidrógeno", 53.0], ["Comparación", 66.3]],
+'por-que-hierven-antes':{tit:"¿Por qué unas sustancias hierven antes?",src:'video/por-que-hierven-antes.mp4',sub:'video/por-que-hierven-antes.vtt',img:'video/por-que-hierven-antes.webp',seg:89.5,
+ saltos:[["Qué pasa al hervir", 11.1], ["Atracciones", 19.6], ["London", 30.0], ["Dipolo-dipolo", 43.6], ["Puente de hidrógeno", 53.3], ["Comparación", 67.0]],
  antes:{q:"cuando el etanol hierve, ¿qué crees que se rompe o se separa?",o:["Se rompen los enlaces de cada molécula.", "Se separan unas moléculas de otras.", "Se separa el aire que estaba disuelto.", "No lo sé todavía."]},
  chk:[
   {q:"El metoximetano (dimetiléter), CH₃−O−CH₃, y el etanol, CH₃−CH₂−OH, son C₂H₆O. ¿Cuál hierve a menor temperatura?",o:[
@@ -216,5 +216,89 @@ window.VIDEOS_DATOS={
   ["Dipolo-dipolo", "Dos moléculas de etanal; el oxígeno de una queda frente al carbono del C=O de la otra. En pantalla: 2 Entre moléculas polares · Etanal: hierve a 20 °C · El extremo δ+ de una atrae el δ− de otra.", "Las dipolo dipolo están entre moléculas polares, como el etanal: el extremo positivo de una atrae el negativo de otra."],
   ["Puente de hidrógeno", "Dos moléculas de etanol; una línea roja punteada va del hidrógeno del OH de una a un par de electrones del oxígeno de la otra. En pantalla: 3 H unido a O, N o F · Par libre del O vecino · La más fuerte entre moléculas de tamaño parecido.", "El puente de hidrógeno aparece cuando un hidrógeno unido a oxígeno o nitrógeno atrae un par libre del oxígeno o nitrógeno de otra. En moléculas de tamaño parecido, es la más fuerte."],
   ["Comparación", "Tres moléculas con su termómetro. En pantalla: Propano, 44 g/mol: −42 °C, solo London · Etanal, 44 g/mol: 20 °C, + dipolo-dipolo · Etanol, 46 g/mol: 78 °C, + puente de hidrógeno.", "Compara: masas casi iguales, atracciones distintas. Por eso el orden es propano, etanal y etanol."],
-  ["Ahora tú", "Metoximetano, CH₃−O−CH₃, y etanol, CH₃−CH₂−OH, dibujados con todos sus átomos. En pantalla: Metoximetano (dimetiléter) · Etanol · Los dos: C₂H₆O · ¿Cuál hierve a menor temperatura? · Pista: busca el H unido al O.", "Ahora tú: el metoximetano y el etanol tienen la misma fórmula. ¿Cuál hierve a menor temperatura? Busca el hidrógeno unido al oxígeno."]]}
+  ["Ahora tú", "Metoximetano, CH₃−O−CH₃, y etanol, CH₃−CH₂−OH, dibujados con todos sus átomos. En pantalla: Metoximetano (dimetiléter) · Etanol · Los dos: C₂H₆O · ¿Cuál hierve a menor temperatura? · Pista: busca el H unido al O.", "Ahora tú: el metoximetano y el etanol tienen la misma fórmula. ¿Cuál hierve a menor temperatura? Busca el hidrógeno unido al oxígeno."]]},
+'como-reconocer-un-grupo-funcional':{tit:"¿Cómo reconocer un grupo funcional?",src:'video/como-reconocer-un-grupo-funcional.mp4',sub:'video/como-reconocer-un-grupo-funcional.vtt',img:'video/como-reconocer-un-grupo-funcional.webp',seg:81.8,
+ saltos:[["Qué es", 8.6], ["Alcohol y éter", 18.9], ["Aldehído y cetona", 30.1], ["Ácido y éster", 40.2], ["Amina y amida", 52.0], ["El camino", 62.0]],
+ antes:{q:"dos moléculas tienen dos carbonos cada una. ¿Por qué crees que una es el alcohol del gel y la otra el ácido del vinagre?",o:["Porque tienen distintos átomos unidos a la cadena.", "Porque una tiene más hidrógenos que la otra.", "Porque una es natural y la otra no.", "No lo sé todavía."]},
+ chk:[
+  {q:"Una molécula del yogur tiene tres carbonos: el 1 lleva un =O y un −OH; el 2, un −OH; el 3, solo hidrógenos. ¿Qué grupos funcionales tiene?",o:[
+   ["Ácido carboxílico y alcohol.", "Correcto: es el ácido láctico. El −OH del −COOH hace parte del ácido; el otro es de un alcohol."],
+   ["Dos grupos alcohol y una cetona.", "No: en el −COOH, el C=O y el −OH están en el mismo carbono y forman un solo grupo."],
+   ["Aldehído y alcohol.", "No: en el aldehído, el carbono del C=O tiene un H y no un −OH."],
+   ["Solo ácido carboxílico.", "No: falta el −OH del carbono de al lado."]]},
+  {q:"El propanal y la propanona son C₃H₆O y los dos tienen C=O. ¿Qué los hace distintos?",o:[
+   ["El C=O está en el extremo del propanal y en el medio de la propanona.", "Correcto: uno es aldehído y la otra, cetona."],
+   ["En el propanal hay un átomo de oxígeno más que en la propanona.", "No: los dos tienen un oxígeno."],
+   ["El propanal tiene la cadena ramificada y la propanona, no.", "No: las dos cadenas son lineales."],
+   ["La propanona tiene un −OH y el propanal, no.", "No: ninguno tiene −OH."]]},
+  {q:"Un líquido desconocido es ácido acético o etanol, disueltos en agua. El grupo −COOH reacciona con el bicarbonato y libera un gas; el −OH de un alcohol, no. ¿Qué prueba los distingue?",o:[
+   ["Poner bicarbonato de sodio y mirar si burbujea.", "Correcto: el grupo −COOH reacciona y libera CO₂; el alcohol no."],
+   ["Mirar si el líquido es incoloro y transparente.", "No: los dos lo son."],
+   ["Comprobar si el líquido se mezcla con más agua.", "No: los dos se mezclan con agua."],
+   ["Medir el volumen del líquido en una probeta.", "No: el volumen no dice qué grupo tiene."]]}],
+ trans:[
+  ["La pregunta", "Un frasco de gel antibacterial y uno de vinagre, con las fórmulas de sus moléculas. En pantalla: Etanol · Ácido acético · Los dos tienen 2 carbonos · ¿Por qué son tan distintos?", "El etanol del gel y el ácido del vinagre tienen dos carbonos cada uno. Huelen y reaccionan distinto. ¿Por qué?"],
+  ["Qué es un grupo funcional", "Una cadena gris y un extremo rosado que cambia. En pantalla: Los átomos que más deciden cómo reacciona.", "Por su grupo funcional: un conjunto de átomos que da a la molécula sus reacciones características. La cadena cambia menos el resultado."],
+  ["Alcohol y éter", "En pantalla: Alcohol: −OH, etanol · Éter: C−O−C, sin C=O al lado, metoximetano.", "Busca el oxígeno. Si está en un grupo OH unido a un carbono de enlaces sencillos, es un alcohol. Si está entre dos carbonos, es un éter."],
+  ["Aldehído y cetona", "En pantalla: Aldehído: −CHO, en el extremo, etanal · Cetona: C=O entre dos carbonos, propanona (quitaesmalte).", "Si hay un doble enlace con el oxígeno, mira el lugar. En el extremo, con un hidrógeno, es un aldehído. Entre dos carbonos, una cetona."],
+  ["Ácido y éster", "En pantalla: Ácido carboxílico: −COOH, ácido etanoico (acético) · Éster: −COO−, etanoato de etilo.", "Si el mismo carbono tiene además un grupo OH, es un ácido carboxílico. Si en vez del hidrógeno sigue otra cadena, es un éster; muchos huelen a fruta."],
+  ["Amina y amida", "En pantalla: Amida: −CO−NH₂, etanamida · Amina: −NH₂, metilamina.", "Ahora busca el nitrógeno. Si el carbono al que está unido tiene doble enlace con oxígeno, es una amida. Si no, es una amina."],
+  ["El camino", "Un camino de preguntas que lleva a cada grupo. En pantalla: ¿Tiene nitrógeno? · ¿Hay C=O? · Luego revisa qué más tiene ese carbono.", "El camino es corto: busca oxígeno o nitrógeno, mira si hay un doble enlace con oxígeno y revisa qué más tiene ese carbono."],
+  ["Ahora tú", "Un yogur y la molécula de ácido láctico: tres carbonos, un OH en el del medio y un COOH en el extremo. En pantalla: ¿Qué grupos funcionales tiene?", "Ahora tú: esta molécula está en el yogur. ¿Qué grupos funcionales tiene?"]]},
+'adicion-sustitucion-eliminacion':{tit:"¿Adición, sustitución o eliminación?",src:'video/adicion-sustitucion-eliminacion.mp4',sub:'video/adicion-sustitucion-eliminacion.vtt',img:'video/adicion-sustitucion-eliminacion.webp',seg:80.0,
+ saltos:[["Los tres grupos", 9.5], ["Adición", 17.4], ["Sustitución", 27.3], ["Eliminación", 36.6], ["Son opuestas", 47.1], ["Los dos tubos", 57.8]],
+ antes:{q:"si una molécula recibe átomos y no suelta ninguno, ¿qué crees que le pasa a su doble enlace?",o:["Sigue igual.", "Se vuelve triple.", "Se vuelve sencillo.", "No lo sé todavía."]},
+ chk:[
+  {q:"CH₃−CH=CH₂ + H₂ → CH₃−CH₂−CH₃. ¿Qué tipo de reacción es?",o:[
+   ["Adición: entran dos H y el doble enlace pasa a sencillo.", "Correcto: hay un solo producto y no sale nada."],
+   ["Eliminación: desaparece el doble enlace de la molécula.", "No: en la eliminación se forma el doble enlace y salen átomos."],
+   ["Sustitución: el H₂ ocupa el puesto de otro grupo.", "No: ningún átomo salió para dejarle el puesto."],
+   ["Eliminación: el H₂ sale y queda un enlace sencillo.", "No: el H₂ entra; está entre los reactivos."]]},
+  {q:"¿Por qué el hexano, en la oscuridad, no decolora el bromo y el hex-1-eno sí?",o:[
+   ["Porque solo el hex-1-eno tiene un doble enlace.", "Correcto: allí se adiciona el bromo; el hexano solo tiene enlaces sencillos y necesita luz para la sustitución."],
+   ["Porque el hexano tiene menos carbonos que el hex-1-eno.", "No: los dos tienen seis."],
+   ["Porque el hexano tiene menos hidrógenos que el hex-1-eno.", "No: tiene dos más."],
+   ["Porque el hexano ya tiene bromo en su molécula.", "No: solo tiene carbono e hidrógeno."]]},
+  {q:"De un alcohol, un grupo obtiene un gas y agua. Cree que hubo eliminación. ¿Qué prueba lo apoya?",o:[
+   ["Ver si el gas decolora el bromo disuelto.", "Correcto: si se decolora, el gas puede tener el doble enlace que forma la eliminación."],
+   ["Medir el volumen del gas en una probeta.", "No: el volumen no dice qué enlaces tiene."],
+   ["Comprobar si el gas es incoloro como el aire.", "No: muchos gases son incoloros."],
+   ["Pesar el alcohol que quedó sin reaccionar.", "No: eso dice cuánto reaccionó, no cómo."]]}],
+ trans:[
+  ["La pregunta", "Dos tubos con bromo disuelto, de color naranja: con ciclohexeno pierde el color; con ciclohexano, en la oscuridad, sigue naranja.", "Se agrega bromo disuelto a dos líquidos. En uno, el color naranja desaparece; en el otro, sigue. ¿Qué tiene uno que el otro no?"],
+  ["Los tres grupos", "Tres fichas con bolas de colores. En pantalla: Adición: algo entra · Sustitución: algo se cambia · Eliminación: algo sale.", "Muchas reacciones orgánicas caben en tres grupos. Mira si algo entra a la molécula, se cambia o sale."],
+  ["Adición", "El eteno y el bromo: el doble enlace pasa a sencillo y cada carbono recibe un bromo. En pantalla: CH₂=CH₂ + Br₂ → CH₂Br−CH₂Br · C=C → C−C.", "Adición: el eteno tiene un doble enlace. Entra bromo, el doble pasa a sencillo y cada carbono recibe un átomo. No sale nada."],
+  ["Sustitución", "El metano y el cloro: sale un hidrógeno y entra un cloro. En pantalla: Clorometano + HCl · Con luz.", "Sustitución: en el metano no hay doble enlace. Con luz, un cloro ocupa el puesto de un hidrógeno. Entra uno y sale otro."],
+  ["Eliminación", "Del etanol salen el OH de un carbono y un hidrógeno del vecino. En pantalla: CH₃−CH₂−OH → CH₂=CH₂ + H₂O · Con ácido y calor · C−C → C=C.", "Eliminación: del etanol salen un hidrógeno y el grupo OH, de carbonos vecinos. Forman agua, y entre los carbonos queda un doble enlace."],
+  ["Son opuestas", "El eteno y el etanol, con una flecha de ida y otra de vuelta. En pantalla: Adición: + H₂O · Eliminación: − H₂O.", "La adición y la eliminación son opuestas: si al eteno le agregas agua, vuelves al etanol. Una quita el doble enlace y la otra lo forma."],
+  ["Los dos tubos", "El ciclohexeno suma bromo en su doble enlace; el ciclohexano no tiene doble enlace. En pantalla: Tiene C=C: adición · Solo C−C (con luz habría sustitución).", "Vuelve a los tubos. El líquido que decoloró el bromo tiene un doble enlace, y allí se adiciona. El otro solo tiene enlaces sencillos."],
+  ["Ahora tú", "El propeno más hidrógeno da propano. En pantalla: CH₃−CH=CH₂ + H₂ → CH₃−CH₂−CH₃ · ¿Adición, sustitución o eliminación?", "Ahora tú: el propeno reacciona con hidrógeno y queda propano. ¿Es adición, sustitución o eliminación?"]]},
+'condensacion-e-hidrolisis':{tit:"¿Cómo se arma y se desarma una biomolécula?",src:'video/condensacion-e-hidrolisis.mp4',sub:'video/condensacion-e-hidrolisis.vtt',img:'video/condensacion-e-hidrolisis.webp',seg:78.9,
+ saltos:[["Monómero y polímero", 7.7], ["Dos glucosas", 15.8], ["Dos aminoácidos", 27.1], ["Una grasa", 36.6], ["Hidrólisis", 47.1], ["Almidón y celulosa", 55.7]],
+ antes:{q:"¿para qué crees que se usa el agua al digerir el arroz?",o:["Solo para ablandarlo.", "Para romper los enlaces de sus cadenas.", "Para llevar el almidón entero a la sangre.", "No lo sé todavía."]},
+ chk:[
+  {q:"Si se unen cinco glucosas en una sola cadena, ¿cuántas moléculas de agua salen?",o:[
+   ["4, una por cada unión.", "Correcto: entre cinco piezas en fila hay cuatro uniones."],
+   ["5, una por cada glucosa.", "No: el agua sale de cada unión, y con cinco piezas hay cuatro."],
+   ["1, porque se forma una sola cadena.", "No: cada enlace nuevo suelta su propia agua."],
+   ["10, dos por cada glucosa.", "No: cada unión suelta una sola agua entre las dos glucosas."]]},
+  {q:"¿Por qué digerimos el almidón y no la celulosa, si las dos son cadenas de glucosa?",o:[
+   ["Porque nuestras enzimas solo rompen el enlace entre glucosas del almidón.", "Correcto: el almidón tiene enlaces α y la celulosa, β."],
+   ["Porque la celulosa se rompe soltando agua y el almidón, usando agua.", "No: los dos enlaces se rompen usando agua."],
+   ["Porque el almidón tiene agua por dentro y la celulosa es una molécula seca.", "No: la diferencia está en el enlace, no en el agua que contengan."],
+   ["Porque la cadena de celulosa es más larga y no cabe en las enzimas.", "No: el almidón también es muy largo; importa el tipo de enlace."]]},
+  {q:"Un grupo quiere saber si una enzima de la saliva acelera la hidrólisis del almidón. ¿Qué debe comparar?",o:[
+   ["Almidón con agua y saliva, y almidón solo con agua, a igual temperatura.", "Correcto: solo cambia la enzima; luego se revisa con yodo cuánto almidón queda."],
+   ["Almidón con saliva a 37 °C y almidón solo con agua a 5 °C.", "No: también cambia la temperatura."],
+   ["Almidón con saliva y azúcar de mesa con agua.", "No: cambia la sustancia que se rompe."],
+   ["Dos vasos iguales de almidón con saliva a la misma temperatura.", "No: falta uno sin enzima para comparar."]]}],
+ trans:[
+  ["La pregunta", "Un plato con arroz, fríjoles y aguacate. En pantalla: Arroz: almidón · Fríjoles: proteínas · Aguacate: lípidos · ¿Cuál es el truco para desarmarlos?", "Arroz, fríjoles y aguacate. Tu cuerpo los desarma casi siempre con el mismo truco. ¿Cuál?"],
+  ["Monómero y polímero", "Piezas que se enganchan en cadena. En pantalla: Monómero: la pieza · Polímero: la cadena.", "Muchas biomoléculas son cadenas de piezas parecidas. Cada pieza es un monómero y la cadena es un polímero."],
+  ["Dos glucosas", "De una glucosa sale un OH y de la otra un H; forman agua y las glucosas quedan unidas por un oxígeno. En pantalla: Condensación · 2 C₆H₁₂O₆ → C₁₂H₂₂O₁₁ + H₂O.", "Para unir dos glucosas, una suelta un grupo OH y la otra un hidrógeno. Sale agua y las dos quedan unidas por un oxígeno. Eso es condensación."],
+  ["Dos aminoácidos", "El OH del grupo ácido y un H del grupo amino forman agua. En pantalla: Enlace peptídico: −CO−NH−.", "Con dos aminoácidos pasa igual: el ácido de uno se une con la amina del otro y sale agua. Así empieza una proteína."],
+  ["Una grasa", "El glicerol se une a tres ácidos grasos. En pantalla: Salen 3 H₂O · No es un polímero, pero el truco es el mismo.", "Una grasa se forma con un glicerol y tres ácidos grasos: salen tres aguas. No es una cadena de piezas iguales, pero el truco es el mismo."],
+  ["Hidrólisis", "Una molécula de agua entra en la cadena, ayudada por una enzima, y la cadena se separa. En pantalla: Entra agua y el enlace se rompe.", "Al digerir ocurre lo contrario: entra agua y el enlace se rompe. Es la hidrólisis, y las enzimas la aceleran."],
+  ["Almidón y celulosa", "Dos cadenas de glucosa con el enlace distinto. En pantalla: Almidón: enlaces α, lo rompemos · Celulosa: enlaces β, no: es fibra.", "El almidón y la celulosa son cadenas de glucosa, pero sus enlaces son distintos. Nuestras enzimas rompen los del almidón; los de la celulosa, no: es fibra."],
+  ["Ahora tú", "Cinco glucosas en fila que se van a unir. En pantalla: Una sola cadena · ¿Cuántas H₂O salen?", "Ahora tú: si unes cinco glucosas en una sola cadena, ¿cuántas moléculas de agua salen?"]]}
 };

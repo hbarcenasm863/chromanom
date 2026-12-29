@@ -7,6 +7,31 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-29 (263) — Tres videos nuevos y corrección de la voz de «ebullición»
+
+**Contexto.** Se terminaron los otros tres videos de ChromaNom de la lista que aprobó el docente. Cuando él avisó que un video de IonNom decía mal «pH», se revisaron las voces de todos y apareció otra palabra que fallaba.
+
+**Cambios.**
+- `propiedades.html`: se grabó de nuevo la voz de «¿Por qué unos hierven antes?», porque «ebullición» sonaba como «evolución».
+- `reacciones.html`: adición, sustitución y eliminación, con el bromo que pierde el color.
+- `grupos.html`: cómo reconocer un grupo funcional, con un camino de preguntas.
+- `biomoleculas.html`: condensación e hidrólisis en azúcares, proteínas y grasas.
+- Cada uno lleva pregunta previa, saltos por parte, tres chequeos, subtítulos y transcripción. Ninguna fórmula lleva ramas entre paréntesis. `videos-datos.js` (`?v=108`) y `sw.js` (`chromanom-v168`).
+
+**Auditoría.** Dos agentes expertos revisaron los guiones antes de grabar (ciencias naturales; Icfes, currículo del MEN y didáctica) y otros cuatro, en dos grupos, revisaron los videos cuadro por cuadro. Todas las claves de las preguntas son correctas. Se corrigió lo que señalaron:
+- Colores: el dorado quedó solo para los dobles enlaces y el rosa para el grupo funcional.
+- Reacciones: en la eliminación, el doble enlace aparece mientras sale el agua, y ningún carbono queda con tres enlaces.
+- Grupos: el camino empieza por «¿Tiene nitrógeno?», porque una amida tiene los dos átomos.
+- Biomoléculas: al romper el almidón se ven los −OH que deja el agua.
+
+**Currículo.** DBA 11.4.
+
+**Voz.** Desde aquí no se puede oír el audio: un programa lo transcribe y se compara con el guion. El docente da el visto bueno a la pronunciación.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** El docente revisa las vistas previas antes de publicar en `main`.
+
 ## 2026-12-29 (262) — Video de las fuerzas intermoleculares y el punto de ebullición
 
 **Contexto.** El docente aprobó hacer los 18 videos que faltaban en los tres sitios. Este es el primero de ChromaNom.
@@ -20,7 +45,7 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 **Currículo.** DBA 9.3 (repaso en 11.°).
 
-**Pasos manuales.** Ninguno. No se puede comprobar el audio de oído desde aquí: un programa lo transcribió y coincide con el guion; el docente da el visto bueno a la pronunciación.
+**Pasos manuales.** Ninguno. El programa que transcribe el audio había mostrado «evolución» en lugar de «ebullición» y se pasó por alto. Corregido en la entrada siguiente.
 
 
 ## 2026-12-28 (261) — Videos de los tipos de isómeros y de las cadenas carbonadas
