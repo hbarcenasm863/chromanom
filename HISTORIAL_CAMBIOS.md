@@ -30,7 +30,7 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 **Pasos manuales.** Ninguno.
 
-**Pendiente.** El docente revisa las vistas previas antes de publicar en `main`.
+**Publicación.** El docente recibió las vistas previas y pidió subir todo a `main`, también los dos videos de la entrada anterior.
 
 ## 2026-12-29 (262) — Video de las fuerzas intermoleculares y el punto de ebullición
 
