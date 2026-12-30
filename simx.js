@@ -182,9 +182,9 @@ SIMX.sn2=function(box){
     txt(ctx,'estado de transición',gx+gw*.5,gy-gh*1.0-6,'#475569','700 10px sans-serif','center');
     msg.innerHTML=xi<.2?'<b>Reactivos.</b> El HO⁻ se acerca al carbono por el lado <b>opuesto</b> al bromo: ahí el Br no le estorba y no lo repele.':
       xi<.45?'El HO⁻ empieza a formar un enlace con el carbono mientras el enlace C−Br se debilita. Los tres H se van aplanando.':
-      xi<.58?'<b>Estado de transición.</b> El carbono tiene cinco enlaces parciales: los tres H quedan en un plano. Es el punto más alto de energía; solo dura un instante, y todo ocurre en <b>un solo paso</b>.':
+      xi<.58?'<b>Estado de transición.</b> El carbono queda rodeado de cinco grupos: los tres H, en un plano y con su enlace completo; el O y el Br, a lado y lado, con enlaces a medias. Es el punto más alto de energía; solo dura un instante, y todo ocurre en <b>un solo paso</b>.':
       xi<.95?'El Br se aleja con el par de electrones del enlace y los H siguen abriéndose hacia el otro lado.':
-      '<b>Productos.</b> La molécula quedó <b>invertida</b>, como un paraguas que el viento voltea. Por eso, si el carbono era quiral, la SN2 produce el enantiómero contrario (inversión de Walden).';
+      '<b>Productos.</b> La molécula quedó <b>invertida</b>, como un paraguas que el viento voltea. Por eso, si el carbono era quiral, la SN2 da un producto con la configuración invertida (inversión de Walden).';
   }
   var A=animar(L,paso);
 };
@@ -567,22 +567,22 @@ SIMX.diels=function(box){
       atoms:[{l:'CH₂',s:[-1.5,.15],e:[-1.25,0]},{l:'CH',s:[-.75,-.9],e:[-.75,-.9]},{l:'CH',s:[.75,-.9],e:[.75,-.9]},{l:'CH₂',s:[1.5,.15],e:[1.25,0]},{l:'CH₂',s:[-.75,3.1],e:[-.75,1.0]},{l:'CH₂',s:[.75,3.1],e:[.75,1.0]}],
       bonds:[[0,1,2,1],[1,2,1,2],[2,3,2,1],[4,5,2,1],[0,4,0,1],[3,5,0,1]],
       arrows:[[[0,1],[1,2],-.2,-.5],[[2,3],[3,5],.55,.1],[[4,5],[0,4],-.45,.1]],
-      a:['1,3-butadieno (diene)','eteno (dienófilo)'],f:'ciclohexeno',
-      t:['<b>Reactivos.</b> El 1,3-butadieno (diene: cuatro carbonos con dos dobles enlaces) y el eteno (dienófilo: un doble enlace) se acercan.','<b>Estado de transición cíclico.</b> Los enlaces π se rompen y los σ nuevos se forman <b>al mismo tiempo</b>: seis electrones giran en un anillo. No hay radicales ni iones.','<b>Producto.</b> Ciclohexeno: dos enlaces σ C−C nuevos cierran el anillo y el doble enlace queda en el centro del antiguo diene.'],
-      nota:'Cicloadición [4+2]: cuatro electrones del diene y dos del dienófilo. Es exotérmica (ΔH ≈ −170 kJ/mol) y su barrera es de unos 115 kJ/mol (valores aproximados).'},
+      a:['buta-1,3-dieno (dieno)','eteno (dienófilo)'],f:'ciclohexeno',
+      t:['<b>Reactivos.</b> El buta-1,3-dieno (dieno: cuatro carbonos con dos dobles enlaces) y el eteno (dienófilo: un doble enlace) se acercan.','<b>Estado de transición cíclico.</b> Los enlaces π se rompen y los σ nuevos se forman <b>al mismo tiempo</b>: seis electrones giran en un anillo. No hay radicales ni iones.','<b>Producto.</b> Ciclohexeno: dos enlaces σ C−C nuevos cierran el anillo y el doble enlace queda en el centro del antiguo dieno.'],
+      nota:'Cicloadición [4+2]: cuatro electrones del dieno y dos del dienófilo. Es exotérmica (ΔH ≈ −170 kJ/mol) y su barrera es de unos 115 kJ/mol (valores aproximados).'},
     ec:{n:'Electrocíclica',
       atoms:[0,1,2,3,4,5].map(function(k){var p=hex(k),q=hex(k),sh=k===0?[-.5,.1]:k===5?[.5,.1]:[0,0];return {l:(k===0||k===5)?'CH₂':'CH',s:[p[0]+(k===0?.9:k===5?-.9:0),p[1]+(k===0||k===5?-.45:0)],e:q};}),
       bonds:[[0,1,2,1],[1,2,1,2],[2,3,2,1],[3,4,1,2],[4,5,2,1],[0,5,0,1]],
       arrows:[[[4,5],[3,4],.45,.05],[[2,3],[1,2],-.05,-.4],[[0,1],[0,5],-.5,.2]],
-      a:['1,3,5-hexatrieno','(una sola molécula)'],f:'1,3-ciclohexadieno',
-      t:['<b>Reactivo.</b> Un 1,3,5-hexatrieno: tres dobles enlaces alternados en una cadena. Los dos extremos están lejos.','<b>Estado de transición cíclico.</b> Los extremos de la cadena se acercan y los seis electrones π se reacomodan <b>a la vez</b>. Una sola molécula, sin intermediarios.','<b>Producto.</b> 1,3-Ciclohexadieno: se forma un enlace σ entre los extremos y quedan dos dobles enlaces en el anillo.'],
+      a:['hexa-1,3,5-trieno','(una sola molécula)'],f:'ciclohexa-1,3-dieno',
+      t:['<b>Reactivo.</b> El hexa-1,3,5-trieno: tres dobles enlaces alternados en una cadena. Los dos extremos están lejos.','<b>Estado de transición cíclico.</b> Los extremos de la cadena se acercan y los seis electrones π se reacomodan <b>a la vez</b>. Una sola molécula, sin intermediarios.','<b>Producto.</b> 1,3-Ciclohexadieno: se forma un enlace σ entre los extremos y quedan dos dobles enlaces en el anillo.'],
       nota:'Cierre electrocíclico [6π]: ocurre al calentar y no necesita otro reactivo. Es una reacción reversible; este es solo el sentido del cierre.'},
     oz:{n:'Ozono + eteno',
       atoms:[{l:'O',s:[-.8,.1],e:[-.95,-.2]},{l:'O',s:[0,-.9],e:[0,-.9]},{l:'O',s:[.8,.1],e:[.95,-.2]},{l:'CH₂',s:[-.7,3.1],e:[-.6,1.0]},{l:'CH₂',s:[.7,3.1],e:[.6,1.0]}],
       bonds:[[0,1,2,1],[1,2,1,1],[3,4,2,1],[3,0,0,1],[4,2,0,1]],
-      arrows:[[[3,4],[4,2],.45,.1],[[0,1],[3,0],-.5,.1],[[1,2],[1,2],0,-.4]],
+      arrows:[[[3,4],[3,0],-.45,.1],[[0,1],[1,1],-.1,-.35],[[2,2],[4,2],.5,0]],
       a:['ozono, O₃','eteno'],f:'molozónido',
-      t:['<b>Reactivos.</b> El ozono (O₃) y el eteno se acercan. El ozono se comporta como un «tres átomos» con electrones deslocalizados.','<b>Estado de transición cíclico.</b> El doble enlace C=C y los electrones del ozono se reacomodan <b>a la vez</b> y se cierra un anillo de cinco átomos.','<b>Producto.</b> Molozónido: un anillo de cinco átomos (dos carbonos y tres oxígenos). Es el primer paso de la <b>ozonólisis</b> de los alquenos.'],
+      t:['<b>Reactivos.</b> El ozono (O₃) y el eteno se acercan. El ozono tiene sus electrones repartidos entre los tres oxígenos; aquí se dibuja una sola de sus formas, sin cargas.','<b>Estado de transición cíclico.</b> El doble enlace C=C y los electrones del ozono se reacomodan <b>a la vez</b> y se cierra un anillo de cinco átomos.','<b>Producto.</b> Molozónido: un anillo de cinco átomos (dos carbonos y tres oxígenos). Es el primer paso de la <b>ozonólisis</b> de los alquenos.'],
       nota:'Cicloadición 1,3-dipolar: seis electrones en total. El molozónido se reordena enseguida y, con un reductor, da aldehídos o cetonas (ver Ozonólisis en Alquenos).'}};
   var k='da',p=0,auto=false,flujo=true;
   var c0=fila(box);
@@ -613,7 +613,7 @@ SIMX.diels=function(box){
         ctx.strokeStyle='rgba(220,38,38,'+kk+')';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2.5;
         var cxp=(u[0]+v[0])/2+r[2]*s,cyp=(u[1]+v[1])/2+r[3]*s;ctx.beginPath();ctx.moveTo(u[0],u[1]);ctx.quadraticCurveTo(cxp,cyp,v[0],v[1]);ctx.stroke();
         var ang=Math.atan2(v[1]-cyp,v[0]-cxp);ctx.beginPath();ctx.moveTo(v[0],v[1]);ctx.lineTo(v[0]-9*Math.cos(ang-.45),v[1]-9*Math.sin(ang-.45));ctx.lineTo(v[0]-9*Math.cos(ang+.45),v[1]-9*Math.sin(ang+.45));ctx.closePath();ctx.fill();});
-      txt(ctx,'seis electrones se mueven a la vez',mx,ymax+s*.75,'rgba(220,38,38,'+kk+')','800 '+fs+'px "Outfit",sans-serif','center');}
+      txt(ctx,'seis electrones se mueven a la vez',mx,ymax+s*1.15,'rgba(220,38,38,'+kk+')','800 '+fs+'px "Outfit",sans-serif','center');}
     var gx=W*.66,gw=W*.31,gy=H*.8,gh=H*.52;
     ctx.strokeStyle='#94a3b8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(gx,gy-gh-8);ctx.lineTo(gx,gy);ctx.lineTo(gx+gw,gy);ctx.stroke();
     txt(ctx,'Energía',gx,gy-gh-12,'#475569','700 '+(fs-1)+'px sans-serif');txt(ctx,'avance →',gx+gw,gy+fs*1.6,'#475569','700 '+(fs-1)+'px sans-serif','right');

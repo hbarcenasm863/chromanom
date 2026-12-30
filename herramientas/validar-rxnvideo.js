@@ -18,7 +18,7 @@ for(const rid of Object.keys(D)){
     if(!sc){E(id,'falta la escena');continue;}
     if(!sc.nom)E(id,'falta nom');
     if(!sc.f||sc.f.length<4||sc.f.length>12)E(id,'debe tener entre 4 y 12 etapas');
-    const ids={};(sc.at||[]).forEach(a=>{if(ids[a.id])E(id,'átomo repetido '+a.id);ids[a.id]=1;if(/[()]/.test(a.t))E(id,'paréntesis en la fórmula «'+a.t+'»');});
+    const ids={};(sc.at||[]).forEach(a=>{if(ids[a.id])E(id,'átomo repetido '+a.id);ids[a.id]=1;if(/[()]/.test(a.t.replace(/^\([0-9n+]+\) /,'')))E(id,'paréntesis en la fórmula «'+a.t+'»');});
     let pos={},enl={},etq={};(sc.at||[]).forEach(a=>etq[a.id]=a.t);
     (sc.f||[]).forEach((c,i)=>{
       const w=id+' etapa '+(i+1);
@@ -30,7 +30,7 @@ for(const rid of Object.keys(D)){
       pos=p;
       const e=Object.assign({},enl,c.enl||{});enl=e;
       etq=Object.assign({},etq,c.etq||{});
-      for(const k in etq)if(/[()]/.test(etq[k]))E(w,'paréntesis en «'+etq[k]+'»');
+      for(const k in etq)if(/[()]/.test(etq[k].replace(/^\([0-9n+]+\) /,'')))E(w,'paréntesis en «'+etq[k]+'»');
       const vis=Object.keys(ids).filter(k=>{if(!pos[k]){E(w,'átomo sin posición '+k);return false;}return pos[k][2]>.5;});
       vis.forEach(k=>{const [x,y]=pos[k];if(x<5||x>95||y<10||y>52)E(w,k+' fuera del lienzo ('+x+','+y+')');});
       vis.forEach(k=>{const [x,y]=pos[k];if(c.roles&&c.roles[k]&&(x<6.8||x>93.2||y>49.4||y<10))E(w,k+' con aro de rol fuera del lienzo ('+x+','+y+')');

@@ -156,8 +156,8 @@ Object.assign(window.RXNVIDEO_DATOS,{
    {tit:'Sale el Mn',rot:'El Mn sale del diol como ion Mn(V), [MnO₂(OH)₂]⁻, soluble. Ese Mn(V) no es estable y termina como MnO₂, un sólido pardo que cae al fondo (en total el Mn pasa de +7 a +4: gana 3 electrones, y cada alqueno cede 2). Ecuación total: 3 alquenos + 2 MnO₄⁻ + 4 H₂O → 3 dioles + 2 MnO₂ + 2 OH⁻.',
     pos:{M:[88,22],O3:[94,13],O4:[82,12],W1:[83,33],W2:[94,33]},q:{O4:'−'},roles:{M:'sale'},
     call:[{en:'M',t:'Mn(V) → MnO₂ pardo',dx:-28,dy:-10}]},
-   {tit:'Producto',rot:'Producto: un diol vecinal, con un OH en cada carbono del doble enlace; los dos OH entraron por la misma cara (adición sin). No se rompe ningún enlace C–C: en frío y diluido solo se agregan OH. El violeta desaparece y aparece MnO₂ pardo: prueba positiva (sugiere insaturación; otros grupos oxidables también decoloran el KMnO₄).',
-    call:[{en:'O1',t:'OH',dx:-10,dy:-8},{en:'O2',t:'OH',dx:10,dy:-8}]}
+   {tit:'Producto',rot:'Producto: un diol vicinal, con un OH en cada carbono del doble enlace; los dos OH entraron por la misma cara (adición sin). No se rompe ningún enlace C–C: en frío y diluido solo se agregan OH. El violeta desaparece y aparece MnO₂ pardo: prueba positiva (sugiere insaturación; otros grupos oxidables también decoloran el KMnO₄).',
+    q:{O4:'−'},call:[{en:'O1',t:'OH',dx:-10,dy:-8},{en:'O2',t:'OH',dx:10,dy:-8}]}
   ]},
  ejemplo:{nom:'Ejemplo: eteno + KMnO₄',
   ext:'entran 2 H₂O (el Mn sale como ion Mn(V) y después se vuelve MnO₂ fuera del dibujo)',
@@ -183,7 +183,7 @@ Object.assign(window.RXNVIDEO_DATOS,{
     pos:{M:[88,22],O3:[94,13],O4:[82,12],W1:[83,33],W2:[94,33]},q:{O4:'−'},roles:{M:'sale'},
     call:[{en:'M',t:'Mn(V) → MnO₂ pardo',dx:-28,dy:-10}]},
    {tit:'Producto',rot:'Producto: etano-1,2-diol (etilenglicol), HO–CH₂–CH₂–OH. Prueba de Baeyer positiva: el violeta se decolora y aparece un sólido pardo (sugiere un doble enlace; otros grupos oxidables también la dan).',
-    call:[{en:'O1',t:'OH',dx:-10,dy:-8},{en:'O2',t:'OH',dx:10,dy:-8},{en:'a',t:'etilenglicol',dx:-22,dy:8}]}
+    q:{O4:'−'},call:[{en:'O1',t:'OH',dx:-10,dy:-8},{en:'O2',t:'OH',dx:10,dy:-8},{en:'a',t:'etilenglicol',dx:-22,dy:8}]}
   ]}
 },
 
@@ -196,14 +196,14 @@ Object.assign(window.RXNVIDEO_DATOS,{
    {tit:'Reactivos',rot:'Monómeros CH₂=CHY (con Y = H o Cl: eteno o cloruro de vinilo) y un iniciador, un peróxido R–O–O–R. Se dibujan dos monómeros.',
     pos:{R1:[22,14],O1:[36,14],O2:[50,14],R2:[64,14],a1:[28,44],b1:[44,44],a2:[66,44],b2:[82,44]},
     enl:{'R1-O1':1,'O1-O2':1,'O2-R2':1,'a1-b1':2,'a2-b2':2},
-    call:[{en:'O1',t:'iniciador R–O–O–R',dx:14,dy:10},{en:'a1',t:'monómero',dx:8,dy:8}]},
+    call:[{en:'O1',t:'iniciador R–O–O–R',dx:14,dy:10},{en:'a1',t:'monómero',dx:8,dy:-10}]},
    {tit:'Iniciación',rot:'El calor o la luz (Δ o hν) rompen el enlace O–O: cada oxígeno se queda con UN electrón. Se forman dos radicales RO• (radical: fragmento con un electrón sin pareja), muy reactivos. Cada punto • es un electrón; se mueven de a uno, por eso aquí no hay flechas de dos electrones.',
     pos:{R1:[18,14],O1:[32,14],O2:[56,14],R2:[70,14]},enl:{'O1-O2':0},q:{O1:'•',O2:'•'},
     call:[{en:'O1',t:'Δ o hν rompe O–O',dx:22,dy:11}]},
    {tit:'Inicio de la cadena',rot:'Un radical RO• ataca el enlace π del primer monómero: se forma el enlace O–C y el otro carbono queda con un electrón suelto (radical nuevo). Después viene la propagación: esa punta ataca otros monómeros, miles de veces.',
     pos:{R1:[10,38],O1:[21,28],a1:[32,38],b1:[43,28]},enl:{'O1-a1':1,'a1-b1':1},q:{b1:'•',O2:'•'},roles:{a1:'entra'},
     call:[{en:'b1',t:'radical en\nla punta',dx:-6,dy:-16},{en:'a1',t:'entra el monómero',dx:4,dy:11}]},
-   {tit:'La otra cadena crece',rot:'El otro radical RO• hace lo mismo con otro monómero: ahora hay dos cadenas con un radical en la punta. No sale ningún átomo: solo se rompe el enlace π de cada monómero.',
+   {tit:'Nace otra cadena',rot:'El otro radical RO• hace lo mismo con otro monómero: ahora hay dos cadenas con un radical en la punta. No sale ningún átomo: solo se rompe el enlace π de cada monómero.',
     pos:{R2:[95,28],O2:[84,38],a2:[73,28],b2:[62,38]},enl:{'O2-a2':1,'a2-b2':1},q:{b1:'•',b2:'•'},roles:{a2:'entra'},
     call:[{en:'b2',t:'radical en\nla punta',dx:-2,dy:11}]},
    {tit:'Terminación',rot:'Los dos radicales de la punta se encuentran y comparten sus electrones sueltos: se forma un enlace C–C (terminación por combinación). En una cadena real esto ocurre después de miles de propagaciones.',
@@ -218,14 +218,14 @@ Object.assign(window.RXNVIDEO_DATOS,{
    {tit:'Reactivos',rot:'Moléculas de eteno (CH₂=CH₂) y un iniciador, un peróxido R–O–O–R. Se dibujan dos monómeros.',
     pos:{R1:[22,14],O1:[36,14],O2:[50,14],R2:[64,14],a1:[28,44],b1:[44,44],a2:[66,44],b2:[82,44]},
     enl:{'R1-O1':1,'O1-O2':1,'O2-R2':1,'a1-b1':2,'a2-b2':2},
-    call:[{en:'O1',t:'iniciador R–O–O–R',dx:14,dy:10},{en:'a1',t:'eteno',dx:8,dy:8}]},
+    call:[{en:'O1',t:'iniciador R–O–O–R',dx:14,dy:10},{en:'a1',t:'eteno',dx:8,dy:-10}]},
    {tit:'Iniciación',rot:'El calor rompe el enlace O–O: cada oxígeno se queda con un electrón y nacen dos radicales RO• (radical: fragmento con un electrón sin pareja). Cada punto • es un electrón y se mueve de a uno.',
     pos:{R1:[18,14],O1:[32,14],O2:[56,14],R2:[70,14]},enl:{'O1-O2':0},q:{O1:'•',O2:'•'},
     call:[{en:'O1',t:'Δ rompe O–O',dx:22,dy:11}]},
    {tit:'Inicio de la cadena',rot:'Un radical RO• ataca el enlace π de un eteno: se forma RO–CH₂–CH₂• y el radical queda en la punta. Después viene la propagación: esa punta ataca otro eteno, y así miles de veces.',
     pos:{R1:[10,38],O1:[21,28],a1:[32,38],b1:[43,28]},enl:{'O1-a1':1,'a1-b1':1},q:{b1:'•',O2:'•'},roles:{a1:'entra'},
     call:[{en:'b1',t:'radical en\nla punta',dx:-6,dy:-16},{en:'a1',t:'entra el eteno',dx:4,dy:11}]},
-   {tit:'La otra cadena crece',rot:'El otro RO• ataca otro eteno. Ahora hay dos cadenas con un radical en la punta. No sale ningún átomo: solo se rompe el enlace π de cada eteno.',
+   {tit:'Nace otra cadena',rot:'El otro RO• ataca otro eteno. Ahora hay dos cadenas con un radical en la punta. No sale ningún átomo: solo se rompe el enlace π de cada eteno.',
     pos:{R2:[95,28],O2:[84,38],a2:[73,28],b2:[62,38]},enl:{'O2-a2':1,'a2-b2':1},q:{b1:'•',b2:'•'},roles:{a2:'entra'},
     call:[{en:'b2',t:'radical en\nla punta',dx:-2,dy:11}]},
    {tit:'Terminación',rot:'Los dos radicales de la punta se encuentran y comparten sus electrones: se forma un enlace C–C (terminación por combinación). En una cadena real esto ocurre después de miles de propagaciones.',

@@ -120,7 +120,7 @@ Object.assign(window.RXNVIDEO_DATOS,{
    {tit:'2.º H: sale',rot:'Ronda 2 (parte 1): el nuevo Cl• le quita otro H al CH₃Cl. Se forma otro HCl y queda el radical CH₂Cl•.',
     pos:{P1b:[28,42]},enl:{'C-H2':0,'H2-P1b':1},q:{C:'●',Z2:'●'},roles:{H2:'sale'}},
    {tit:'2.º Cl: entra',rot:'Ronda 2 (parte 2): el radical CH₂Cl• toma un Cl de otra molécula de Cl₂ y forma CH₂Cl₂ (diclorometano). Otro Cl• queda libre.',
-    pos:{H2:[7,23],P1b:[19,23],P2a:[30,30],P2b:[66,27]},enl:{'P2a-P2b':0,'C-P2a':1},q:{P2b:'●',Z2:'●'},roles:{P2a:'entra'}},
+    pos:{H2:[7,23],P1b:[19,23],P2a:[30,30],P2b:[30,43]},enl:{'P2a-P2b':0,'C-P2a':1},q:{P2b:'●',Z2:'●'},roles:{P2a:'entra'}},
    {tit:'3.er H: sale',rot:'Ronda 3 (parte 1): el Cl• le quita un tercer H al CH₂Cl₂ y forma HCl. Queda el radical CHCl₂•.',
     pos:{P2b:[56,42]},enl:{'C-H3':0,'H3-P2b':1},q:{C:'●',Z2:'●'},roles:{H3:'sale'}},
    {tit:'3.er Cl: entra',rot:'Ronda 3 (parte 2): el radical CHCl₂• toma un Cl de otra molécula de Cl₂ y forma CHCl₃ (triclorometano, cloroformo).',
