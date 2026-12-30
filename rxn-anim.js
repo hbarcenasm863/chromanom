@@ -14,7 +14,7 @@
      p, b (0 = se rompe), v (0 = no se ve), t (cambia la letra), q (carga: '+' '−' ''),
      re:{id:'entra'|'sale'}, act:['c1',…] (resalta), et:[[x,y,'texto','n|t|k|g']] (normal, color del tipo, recuadro, pequeño gris),
      nom:[[x,y,'2-bromo:r|prop:c|an:i|o:g']] (partes del MDEC; un texto sin marcas va en color normal),
-     cond:['luz|calor|cat|agua|frio|nada','Con luz',x,y], fl:[x1,x2,y,'texto'] (flecha de reacción), ec:'CH₂=CH₂ + H₂ → CH₃−CH₃' }
+     cond:['luz|calor|cat|agua|frio|nada','Con luz',x,y], tubo:[[x,y,'#f59e0b','naranja']] (tubo de ensayo con el color que se observa y su letrero), fl:[x1,x2,y,'texto'] (flecha de reacción), ec:'CH₂=CH₂ + H₂ → CH₃−CH₃' }
    Revisar siempre con herramientas/validar-rxnanim.js (valencias, balance de átomos y carga, choques, MDEC). ═══ */
 (function(){
 'use strict';
@@ -41,7 +41,7 @@ function lerp(a,b,t){return a+(b-a)*t;}
 function sua(u){u=Math.max(0,Math.min(1,u));return u*u*(3-2*u);}
 function mez(a,b){var o={},k;for(k in a||{})o[k]=a[k];for(k in b||{})o[k]=b[k];return o;}
 function mezclar(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}
-function anchoLetra(ch){return /[₀-₉]/.test(ch)?.42:/[a-zé]/.test(ch)?.52:/[HNOGMK]/.test(ch)?.74:/[\[\]….]/.test(ch)?.36:.66;}
+function anchoLetra(ch){return /[₀-₉]/.test(ch)?.42:/[a-zé]/.test(ch)?.52:/[HNOGMK]/.test(ch)?.74:ch==='…'?.9:/[\[\].]/.test(ch)?.36:.66;}
 function ancho(t){var w=0;for(var i=0;i<t.length;i++)w+=anchoLetra(t[i]);return w*F;}
 /* caja de la letra: el enlace apunta siempre al átomo central (la C de CH₃ o de H₃C), no al centro del texto */
 function caja(t){if(!t)return [0,0];var w=ancho(t);if(/^(H₃C|H₂C|HC|HO|H₂N|O₂N|HO₃S|NC|HOOC|HN|BrMg|R′O|RO)$/.test(t)){var u=anchoLetra(t[t.length-1])*F/2;return [-w+u,u];}
@@ -65,33 +65,42 @@ function icono(k,x,y,g){
   if(k==='cat')return '<path d="M'+(x-6)+' '+(y-15)+'h12M'+(x-4)+' '+(y-15)+'v10l-10 18h28l-10-18v-10" fill="#fff" stroke="#475569" stroke-width="2" stroke-linejoin="round"/><path d="M'+(x-9.5)+' '+(y+5)+'h19l4.5 8h-28z" fill="#94a3b8"/>';
   if(k==='frio')return '<g stroke="#0369a1" stroke-width="2.4" stroke-linecap="round"><path d="M'+x+' '+(y-14)+'v28M'+(x-12)+' '+(y-7)+'l24 14M'+(x+12)+' '+(y-7)+'l-24 14"/></g>';
   return '';}
+/* la carga va arriba a la derecha; si por ahí sale un enlace, en la esquina más despejada */
+function carga(id,cj,P,b){
+  var p=P[id],C=[[p[0]+cj[1]+6,p[1]-12],[p[0]+cj[0]-6,p[1]-12],[p[0]+cj[1]+6,p[1]+13],[p[0]+cj[0]-6,p[1]+13]],h=C[0],mj=-1;
+  var ve=[];for(var e in b)if(b[e]){var x=e.split('-');if(x[0]===id)ve.push([P[x[1]],b[e]]);else if(x[1]===id)ve.push([P[x[0]],b[e]]);}
+  C.forEach(function(c,i){var m=99;ve.forEach(function(v){if(!v[0])return;var dx=v[0][0]-p[0],dy=v[0][1]-p[1],t=Math.max(0,Math.min(1,((c[0]-p[0])*dx+(c[1]-p[1])*dy)/(dx*dx+dy*dy)));m=Math.min(m,Math.hypot(c[0]-p[0]-t*dx,c[1]-p[1]-t*dy)-(v[1]>1?3.5*(v[1]-1):0));});m=Math.min(m,11)-i*.01;if(m>mj+.5){mj=m;h=c;}});
+  return h;}
+function tubo(x,y,c){return '<path d="M'+(x-10)+' '+(y-24)+'v36a10 10 0 0 0 20 0v-36" fill="#fff" fill-opacity=".75"/><path d="M'+(x-10)+' '+(y-8)+'v20a10 10 0 0 0 20 0v-20z" fill="'+c+'"/><path d="M'+(x-10)+' '+(y-24)+'v36a10 10 0 0 0 20 0v-36" fill="none" stroke="#475569" stroke-width="1.8"/>';}
 var n0=0;
 function dibujo(D,Q,k,u,gid){ /* u: 0→1 dentro del cuadro: primero se rompe, luego se mueve y al final se forma */
   var B=Q[k],A=k?Q[k-1]:B,rom=k?sua(u/.3):1,mov=k?sua((u-.28)/.5):1,form=k?sua((u-.74)/.26):1,ent=k?sua((u-.5)/.5):1,col=TIPO[D.tipo]||TX,s='',P={},O={},id;
   for(id in B.p){var a=A.p[id]||B.p[id],b=B.p[id],va=A.v[id]===0?0:1,vb=B.v[id]===0?0:1;P[id]=[lerp(a[0],b[0],mov),lerp(a[1],b[1],mov)];O[id]=lerp(va,vb,mov);}
   (B.act||[]).forEach(function(i){s+='<circle cx="'+P[i][0]+'" cy="'+P[i][1]+'" r="17" fill="#fde68a" opacity="'+(.75*ent).toFixed(2)+'"/>';});
   for(id in B.re||{}){s+='<circle cx="'+P[id][0]+'" cy="'+P[id][1]+'" r="17" fill="'+(B.re[id]==='entra'?'#bfdbfe':'#fecaca')+'" opacity="'+(.9*Math.max(rom,k?0:1)).toFixed(2)+'"/>';}
-  (D.ar||[]).forEach(function(r){var cx=0,cy=0;r.forEach(function(i){cx+=P[i][0]/r.length;cy+=P[i][1]/r.length;});var R=Math.hypot(P[r[0]][0]-cx,P[r[0]][1]-cy)*.58;s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R.toFixed(1)+'" fill="none" stroke="#b45309" stroke-width="2.2"/>';});
+  (D.ar||[]).forEach(function(r){var cx=0,cy=0;r.forEach(function(i){cx+=P[i][0]/r.length;cy+=P[i][1]/r.length;});var R=Math.hypot(P[r[0]][0]-cx,P[r[0]][1]-cy)*.58;s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R.toFixed(1)+'" fill="none" stroke="'+GR+'" stroke-width="2"/>';});
   var L=mez(A.b,B.b),r1='',r2='';
   for(var e in L){var x=e.split('-'),oa=k?(A.b[e]||0):(B.b[e]||0),ob=B.b[e]||0,op=Math.min(O[x[0]],O[x[1]]);if(!P[x[0]]||!P[x[1]]||op<.02)continue;
     var c0=corte(P[x[0]],P[x[1]],caja(B.t[x[0]])),c1=corte(P[x[1]],P[x[0]],caja(B.t[x[1]])),na=Math.floor(oa),nb=Math.floor(ob),m=Math.min(na,nb);
-    var cc=(oa>=2&&ob>=2)?'#b45309':GR;
+    /* dorado del MDEC (③) solo en C=C y C≡C; los demás enlaces múltiples (C=O, O=O) van en gris */
+    var ins=/^(C|CH|CH₂|HC|H₂C|)$/.test(B.t[x[0]])&&/^(C|CH|CH₂|HC|H₂C|)$/.test(B.t[x[1]])?'#b45309':GR,cc=(oa>=2&&ob>=2)?ins:GR;
     if(na===nb)r1+=enlace(c0,c1,nb,cc,2.3,op);
-    else if(na>nb){if(m)r1+=enlace(c0,c1,m,m>1?'#b45309':GR,2.3,op);r1+=enlace(c0,c1,na,mov>0||rom>.15?RJ:cc,2.8,op*(1-mov),rom>.15,m);}
-    else{if(m)r1+=enlace(c0,c1,m,m>1?'#b45309':GR,2.3,op*(1-form));r2+=enlace(c0,c1,nb,AZ,3.2,op*form);}}
+    else if(na>nb){if(m)r1+=enlace(c0,c1,m,m>1?ins:GR,2.3,op);r1+=enlace(c0,c1,na,mov>0||rom>.15?RJ:cc,2.8,op*(1-mov),rom>.15,m);}
+    else{if(m)r1+=enlace(c0,c1,m,m>1?ins:GR,2.3,op*(1-form));r2+=enlace(c0,c1,nb,AZ,3.2,op*form);}}
   s+=r1+r2;
   for(id in B.p){if(O[id]<.02)continue;var tt=(mov>.6?B:A).t[id],cj=caja(tt),el0=(tt.match(/^\[?(Cl|Br|Na|Mg|[A-Z])/)||[])[1]||'C';
     if(/^(HO|H₂O|O₂N)$/.test(tt))el0='O';if(/^(H₂N|HN)$/.test(tt))el0='N';if(/^(H₃C|H₂C|HC)$/.test(tt))el0='C';if(tt==='R'||tt==='…')el0='C';
     if(tt)s+=texto((P[id][0]+cj[0]).toFixed(1),(P[id][1]+1).toFixed(1),esc(tt),F,CO[el0]||TX,700,O[id],'start');
-    var qq=(mov>.6?B:A).q[id];if(qq)s+=texto((P[id][0]+cj[1]+6).toFixed(1),(P[id][1]-10).toFixed(1),qq,17,TX,800,O[id]);}
+    var qq=(mov>.6?B:A).q[id];if(qq){var pq=carga(id,cj,P,(mov>.6?B:A).b);s+=texto(pq[0].toFixed(1),pq[1].toFixed(1),qq,17,TX,800,O[id]);}}
   s+=texto(W/2,17,D.tipo,17,col,700);
   if(B.fl){var f=B.fl;s+=linea([f[0],f[2]],[f[1]-7,f[2]],col,3,ent)+'<path d="M'+f[1]+' '+f[2]+'l-11-6v12z" fill="'+col+'" opacity="'+ent+'"/>'+(f[3]?texto((f[0]+f[1])/2,f[2]-14,esc(f[3]),14,TX,600,ent):'');}
   if(B.cond){var z=B.cond,igual=k&&A.cond&&A.cond[1]===z[1],o2=igual?1:sua(u/.25);s+='<g opacity="'+o2.toFixed(2)+'">'+icono(z[0],z[2],z[3],gid);z[1].split('\n').forEach(function(l,i){s+=texto(z[2],z[3]+(z[0]==='nada'?0:29)+i*16,esc(l),14,TX,600);});s+='</g>';}
   (B.nom||[]).forEach(function(n){s+=texto(n[0],n[1],partes(n[2]),15.5,TX,700,ent);});
+  (B.tubo||[]).forEach(function(n){s+='<g opacity="'+ent.toFixed(2)+'">'+tubo(n[0],n[1],n[2])+texto(n[0],n[1]+34,esc(n[3]),13.5,TX,600)+'</g>';});
   (B.et||[]).forEach(function(n){n[2].split('\n').forEach(function(l,i,ls){var y=n[1]+i*17;
     if(n[3]==='k'){var w=l.length*7.6+18;s+='<rect x="'+(n[0]-w/2)+'" y="'+(y-12)+'" width="'+w+'" height="24" rx="6" fill="#fff" stroke="'+col+'" stroke-width="1.5" opacity="'+ent.toFixed(2)+'"/>';s+='<text x="'+n[0]+'" y="'+y+'" font-size="14.5" font-weight="700" fill="'+col+'" text-anchor="middle" dominant-baseline="central" opacity="'+ent.toFixed(2)+'">'+esc(l)+'</text>';}
     else s+=texto(n[0],y,esc(l),n[3]==='g'?13:15,n[3]==='t'?col:n[3]==='g'?GR:TX,n[3]==='g'?600:700,ent);});});
-  if(B.ec){var ll=B.ec.length,fs=Math.min(16,(W-44)/(ll*.545)),w2=Math.min(W-12,ll*fs*.56+24);s+='<g opacity="'+ent.toFixed(2)+'"><rect x="'+((W-w2)/2)+'" y="237" width="'+w2+'" height="27" rx="7" fill="#fff" stroke="'+col+'" stroke-width="1.5"/><text x="'+W/2+'" y="251" font-size="'+fs.toFixed(1)+'" font-weight="700" fill="'+TX+'" text-anchor="middle" dominant-baseline="central">'+esc(B.ec)+'</text></g>';}
+  if(B.ec){var ll=B.ec.length,fs=Math.min(16,(W-36)/(ll*.6)),w2=Math.min(W-12,ll*fs*.6+24);s+='<g opacity="'+ent.toFixed(2)+'"><rect x="'+((W-w2)/2)+'" y="237" width="'+w2+'" height="27" rx="7" fill="#fff" stroke="'+col+'" stroke-width="1.5"/><text x="'+W/2+'" y="251" font-size="'+fs.toFixed(1)+'" font-weight="700" fill="'+TX+'" text-anchor="middle" dominant-baseline="central">'+esc(B.ec)+'</text></g>';}
   return s;}
 
 function montar(box){

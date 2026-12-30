@@ -113,7 +113,7 @@ function montar(box){
   function rotulo(txt,x,y,col,s,al,an){
     var ls=txt.split('\n'),fs=3.3*s;ctx.font='700 '+fs+'px "Outfit",sans-serif';var w=0;ls.forEach(function(l){w=Math.max(w,ctx.measureText(l).width);});
     var bw=w+4*s,bh=ls.length*fs*1.25+2.4*s;x=Math.max(bw/2+1,Math.min(100*s-bw/2-1,x));y=Math.max(bh/2+7*s,Math.min(56*s-bh/2-1,y));
-    if(an&&Math.abs(an[0]-x)<bw/2+5&&Math.abs(an[1]-y)<bh/2+5){y=an[1]+(y<=an[1]?-1:1)*(bh/2+6);if(y<bh/2+7*s)y=an[1]+bh/2+6;}
+    if(an&&Math.abs(an[0]-x)<bw/2+5&&Math.abs(an[1]-y)<bh/2+5){y=an[1]+(y<=an[1]?-1:1)*(bh/2+6);if(y<bh/2+7*s)y=an[1]+bh/2+6;if(y>56*s-bh/2-1)y=an[1]-bh/2-6;}
     ctx.globalAlpha=al;ctx.fillStyle='#fff';ctx.strokeStyle=col;ctx.lineWidth=1.1*s;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-bw/2,y-bh/2,bw,bh,2*s);else ctx.rect(x-bw/2,y-bh/2,bw,bh);ctx.fill();ctx.stroke();
     ctx.fillStyle=col===GR?TX:col;ctx.textAlign='center';ctx.textBaseline='middle';ls.forEach(function(l,i){ctx.fillText(l,x,y-bh/2+1.2*s+fs*1.25*(i+.5));});ctx.globalAlpha=1;return [x,y,bw,bh];}
   function flecha(p,q,k,s,al){

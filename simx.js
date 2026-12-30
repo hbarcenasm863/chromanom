@@ -128,7 +128,7 @@ SIMX.destilacion=function(box){
     var ha=H*.045*Math.min(1,.25+asf/60);ctx.fillStyle='#111827';ctx.beginPath();ctx.ellipse(g.x0+(g.x1-g.x0)/2,g.y1,(g.x1-g.x0)/2-3,H*.024,0,0,Math.PI);ctx.lineTo(g.x0+3,g.y1-ha);ctx.ellipse(g.x0+(g.x1-g.x0)/2,g.y1-ha,(g.x1-g.x0)/2-3,H*.012,0,Math.PI,PI2);ctx.fill();txt(ctx,'Residuo (asfalto): '+asf,g.x0,g.y1+H*.075,'#111827',FUENTE);
     txt(ctx,'más frío ↑',g.x0-6,g.y0+H*.055,'#0369a1',FUENTE,'right');txt(ctx,'más caliente ↓',g.x0-6,g.y1-H*.01,'#b91c1c',FUENTE,'right');
     var vap=F.filter(function(f){return Th>=f.bp+10;}).length;
-    msg.innerHTML=Th<340?'Con el horno a <b>'+Th+' °C</b> las fracciones más pesadas no alcanzan a evaporarse y se van con el residuo. Sube la temperatura y mira cuántas más salen.':
+    msg.innerHTML=Th<410?'Con el horno a <b>'+Th+' °C</b> las fracciones más pesadas no alcanzan a evaporarse y se van con el residuo. Sube la temperatura y mira cuántas más salen.':
       '<b>Cada fracción se condensa donde la torre está más fría que su punto de ebullición.</b> Los círculos más grandes son moléculas más largas: tienen más fuerzas de London, hierven más alto y se quedan abajo; las pequeñas suben hasta arriba.';
   }
   var A=animar(L,paso);botonPausa(A,c1);
@@ -305,7 +305,7 @@ SIMX.molecula3d=function(box){
   ['pointerup','pointercancel'].forEach(function(n){L.cv.addEventListener(n,function(){drag=null;});});
   function paso(dt){
     if(auto&&!drag)ry+=dt*.7;
-    var W=L.W,H=L.H,m=MOL[k],G=m.g,s=Math.min(W,H*1.55)/(k==='benceno'?7.3:k==='ciclohexano'?7:6.6);
+    var W=L.W,H=L.H,m=MOL[k],G=m.g,s=Math.min(W,H*1.55)/(k==='benceno'||k==='ciclohexano'?10.5:6.6);
     ctx.clearRect(0,0,W,H);ctx.fillStyle='#f8fbff';ctx.fillRect(0,0,W,H);
     var cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);
     var P=G.a.map(function(a){var x=a.p[0],y=a.p[1],z=a.p[2],x1=x*cy+z*sy,z1=-x*sy+z*cy,y1=y*cx-z1*sx,z2=y*sx+z1*cx;var f=1/(1-z2*.06);return {x:W/2+x1*s*f,y:H/2+y1*s*f,z:z2,f:f,e:a.e};});
@@ -430,7 +430,7 @@ SIMX.pruebas=function(box){
   var KS=Object.keys(MU),ORG=['al1','al2','al3','fen','ald','bza','cet','aci'];
   var RE={
     tollens:{n:'Tollens',f:'Ag(NH₃)₂⁺ en medio básico',nota:'baño de agua tibia',base:'#e5e7eb',ef:'espejo',pos:['ald','bza','glu'],
-      tp:'Espejo de plata en la pared del tubo: el aldehído se oxida a ácido carboxílico y el Ag⁺ se reduce a plata metálica (RCHO + 2 Ag⁺ → RCOOH + 2 Ag).',
+      tp:'Espejo de plata en la pared del tubo: el aldehído se oxida a carboxilato (la sal del ácido) y el Ag⁺ se reduce a plata metálica (RCHO + 2 Ag⁺ + 3 OH⁻ → RCOO⁻ + 2 Ag + 2 H₂O).',
       tn:'Sin espejo: la muestra no tiene un grupo aldehído libre que reduzca el Ag⁺.',
       ov:{cet:'Sin espejo: las cetonas no se oxidan con un oxidante tan suave. Por eso Tollens distingue aldehídos de cetonas.',sac:'Sin espejo: en la sacarosa los dos azúcares están unidos por sus extremos reductores, así que no hay aldehído libre.'},
       op:{glu:'Espejo de plata: la glucosa, en su forma abierta, tiene un grupo aldehído. Es un azúcar reductor.'}},
@@ -527,7 +527,7 @@ SIMX.pruebas=function(box){
     /* flecha con gotero */
     ctx.strokeStyle='#94a3b8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W*.4,H*.5);ctx.lineTo(W*.58,H*.5);ctx.stroke();ctx.beginPath();ctx.moveTo(W*.6,H*.5);ctx.lineTo(W*.56,H*.46);ctx.lineTo(W*.56,H*.54);ctx.closePath();ctx.fillStyle='#94a3b8';ctx.fill();
     txt(ctx,cur?'+ '+R.n:'+ reactivo',W*.5,H*.43,'#64748b','700 '+fs+'px sans-serif','center');
-    if(cur&&R.nota)txt(ctx,'🔥 '+R.nota,W*.5,H*.6,'#c2410c','700 '+(fs-1)+'px sans-serif','center');
+    if(cur&&R.nota)txt(ctx,(cur==='lucas'?'':'🔥 ')+R.nota,W*.5,H*.6,'#c2410c','700 '+(fs-1)+'px sans-serif','center');
     if(!cur){tubo(x2,top,w,h,'rgba(226,232,240,.6)',{});txt(ctx,'elige un reactivo',x2,top+h+Math.round(fs*1.8),'#64748b','700 '+fs+'px sans-serif','center');}
     else if(o.e==='nc'){tubo(x2,top,w,h,R.nc.c,{});txt(ctx,'⚠ no concluyente',x2,top+h+Math.round(fs*1.6),'#b45309','800 '+(fs+1)+'px "Outfit",sans-serif','center');}
     else{var pos=o.e==='pos',op={},liq=R.base;

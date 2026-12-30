@@ -543,6 +543,7 @@ function temaEfectivo(t){
   return e;
 }
 function filtroPreg(t){return function(q){
+  if(q.prof)return false; // Profundización: exige mecanismos; solo sale si se escoge en el Banco de preguntas
   if(t._g&&q.g&&q.g!=='ambos'&&t._g.indexOf(q.g)<0)return false;
   if(t._nom&&(q.a?q.a!=='nom':q.t==='rx'))return false;
   return true;

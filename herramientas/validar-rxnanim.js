@@ -11,7 +11,7 @@ function cuenta(t,m,k){const re=/([A-Z][a-z]?)([₀-₉]*)/g;let x;while((x=re.e
 const car=q=>!q?0:(parseInt(q)||1)*(q.includes('−')?-1:1);
 function libre(t,q){if(t in GRUPO)return GRUPO[t];const m={};cuenta(t,m);const ks=Object.keys(m).filter(k=>k!=='H');if(!ks.length)return m.H===1?(car(q)>0?0:1):null;if(ks.length>1||m[ks[0]]>1)return null;
   let v=VAL[ks[0]];if(v==null)return null;const c=car(q);if(/^(Na|K|Mg)$/.test(ks[0]))v-=c;else if(ks[0]==='N'||ks[0]==='O'||ks[0]==='S'||/^(Cl|Br|I)$/.test(ks[0]))v+=c;else if(ks[0]==='C')v-=Math.abs(c);else if(ks[0]==='B')v-=c;return v-(m.H||0);}
-const an=ch=>/[₀-₉]/.test(ch)?.42:/[a-zé]/.test(ch)?.52:/[HNOGMK]/.test(ch)?.74:/[\[\]….]/.test(ch)?.36:.66,ancho=t=>[...t].reduce((s,c)=>s+an(c),0)*20;
+const an=ch=>/[₀-₉]/.test(ch)?.42:/[a-zé]/.test(ch)?.52:/[HNOGMK]/.test(ch)?.74:ch==='…'?.9:/[\[\].]/.test(ch)?.36:.66,ancho=t=>[...t].reduce((s,c)=>s+an(c),0)*20;
 function caja(t){if(!t)return [0,0];const w=ancho(t);if(/^(H₃C|H₂C|HC|HO|H₂N|O₂N|HO₃S|NC|HOOC|HN|BrMg|R′O|RO)$/.test(t)){const u=an(t[t.length-1])*10;return [-w+u,u];}if(/^(CH|NH|OH|OC|CO|CN|CC|NO|SO|C[A-Z₀-₉])/.test(t)){const a=an(t[0])*10;return [-a,w-a];}return [-w/2,w/2];}
 const choca=(a,b,m)=>a[0]<b[2]-m&&b[0]<a[2]-m&&a[1]<b[3]-m&&b[1]<a[3]-m;
 const MEC=/mecanismo|carbocati|nucle[oó]f|electr[oó]f|radical|homol[ií]t|heterol[ií]t|intermediari|\bS[NE]?[12]\b|\bE[12]\b|electr[oó]n|enlaces? [πσ]|tetra[eé]dric|enolato|arenio|grupo saliente/i;
@@ -39,6 +39,7 @@ let n=0;for(const k in D){if(pide.length&&!pide.includes(k))continue;n++;const d
     const tx=[[200,8,280,26,'tipo']];(c.nom||[]).forEach(x=>{const t=x[2].replace(/:[rcig](?=\||$)/g,'').replace(/\|/g,'');const l=t.length*7.9;tx.push([x[0]-l/2,x[1]-8,x[0]+l/2,x[1]+8,t]);if(/:/.test(x[2])&&x[2].split('|').some(y=>!/:[rcig]$/.test(y)&&!/^[\s−-]*(ácido )?$/.test(y)))A(w,'parte del nombre sin color MDEC: '+x[2]);});
     (c.et||[]).forEach(x=>x[2].split('\n').forEach((l,i)=>{const L=l.length*(x[3]==='g'?6.6:7.6)+(x[3]==='k'?18:0);tx.push([x[0]-L/2,x[1]+i*17-8,x[0]+L/2,x[1]+i*17+8,l]);}));
     if(c.cond){const z=c.cond;if(z[0]!=='nada')tx.push([z[2]-15,z[3]-17,z[2]+15,z[3]+17,'icono']);z[1].split('\n').forEach((l,i)=>{const L=l.length*7,y=z[3]+(z[0]==='nada'?0:29)+i*16;tx.push([z[2]-L/2,y-8,z[2]+L/2,y+8,l]);});}
+    (c.tubo||[]).forEach(x=>{const L=x[3].length*6.9;tx.push([x[0]-12,x[1]-25,x[0]+12,x[1]+23,'tubo'],[x[0]-L/2,x[1]+26,x[0]+L/2,x[1]+42,x[3]]);});
     if(c.fl)tx.push([c.fl[0],c.fl[2]-6,c.fl[1],c.fl[2]+6,'flecha']);if(c.ec)tx.push([6,237,474,264,'ecuación']);
     const T=[...cj,...tx];T.forEach((a,i)=>{if(a[0]<4||a[2]>476||a[1]<3||a[3]>268)E(w,a[4]+' se sale del lienzo');for(let z=i+1;z<T.length;z++)if(choca(a,T[z],1.5))E(w,a[4]+' choca con '+T[z][4]);});
     for(const x in e.b){if(!e.b[x])continue;const [a,b]=x.split('-');if(sum[a]==null||sum[b]==null)continue;tx.forEach(r=>{for(let z=.1;z<.95;z+=.1){const X=e.p[a][0]+z*(e.p[b][0]-e.p[a][0]),Y=e.p[a][1]+z*(e.p[b][1]-e.p[a][1]);if(X>r[0]&&X<r[2]&&Y>r[1]&&Y<r[3]){E(w,'el enlace '+x+' cruza el texto «'+r[4]+'»');break;}}});}

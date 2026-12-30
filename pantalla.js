@@ -30,7 +30,7 @@ function marcar(){
   document.querySelectorAll(sel).forEach(function(c){
     if(c.closest('.con-pantalla')&&!c.hasAttribute('data-pantalla-listo')&&c.parentElement.closest('.con-pantalla,[data-pantalla-listo]'))return;
     if(!c.getAttribute('data-pantalla')){
-      var s=c.getAttribute('data-sim'),h=c.closest('section,.sec,.card');h=h&&h.querySelector('h2,h3');
+      var s=c.getAttribute('data-sim'),h=c.querySelector('h2,h3');if(!h){h=c.closest('section,.sec,.card');h=h&&h.querySelector('h2,h3');}
       c.setAttribute('data-pantalla',(h&&h.textContent.trim().replace(/^\W*\d+\s*/,'').slice(0,60))||'la simulación');
     }
   });

@@ -511,6 +511,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
 .rx-more[open]>summary::after{transform:rotate(180deg)}
 .rx-more>.rx-more-body{padding:0 14px 14px}
 .rx-more .mol-cmp{margin-top:4px}
+.rx-prof{border-style:dashed}.rx-prof>summary{color:var(--dimmer)}.rx-prof-nota{font-size:.84rem;color:var(--dimmer);margin:0 0 10px}
 .rx-next{display:flex;justify-content:flex-end;margin:16px 0 4px}
 .rx-next button{min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:var(--cn-brand-d,#0d4a73);color:#fff;font:700 .88rem 'Outfit',sans-serif;cursor:pointer;text-align:left}
 .rx-next button small{display:block;font-weight:500;opacity:.8;font-size:.75rem}
@@ -792,7 +793,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
         <div class="gloss-term" id="g-director">
           <div class="gloss-term-h"><span class="gloss-term-ico">🧭</span><span class="gloss-term-n">Grupos directores en SEA</span></div>
-          <div class="gloss-term-d">En la sustitución electrofílica aromática, el sustituyente que ya está en el anillo decide dónde entra el siguiente. Los <b>activantes</b> (−OH, −NH₂, −R) dirigen a <b>orto/para</b> y aceleran la reacción. Los <b>desactivantes</b> (−NO₂, −COOH, −SO₃H) dirigen a <b>meta</b> y la hacen más lenta.</div>
+          <div class="gloss-term-d">En la sustitución electrofílica aromática, el sustituyente que ya está en el anillo decide dónde entra el siguiente. Los <b>activantes</b> (−OH, −NH₂, −R) dirigen a <b>orto/para</b> y aceleran la reacción. Los <b>desactivantes</b> (−NO₂, −COOH, −SO₃H) dirigen a <b>meta</b> y la hacen más lenta. Excepción: los halógenos (−Cl, −Br) la hacen más lenta, pero dirigen a orto/para.</div>
         </div>
         <div class="gloss-term" id="g-tautomeria">
           <div class="gloss-term-h"><span class="gloss-term-ico">⚖️</span><span class="gloss-term-n">Tautomería ceto-enólica</span></div>
@@ -1120,7 +1121,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
       </div>
     </div>
     <section class="tp-guide" id="pericicl">
-      <h3 class="tp-sub">🔄 Tres formas de romper y formar enlaces: homolítica, heterolítica y pericíclica</h3>
+      <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: tres formas de romper un enlace (homolítica, heterolítica y pericíclica)</summary><div class="rx-more-body">
       <div class="mx">
         <p class="mx-key"><span class="mx-lbl">💡 Idea clave</span>Además de decir <em>qué</em> tipo de reacción es, se puede describir <em>cómo</em> se mueven los electrones del enlace.</p>
         <ul class="mx-pts">
@@ -1131,6 +1132,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </ul>
       </div>
       <div data-simx="diels" data-titulo="Reacciones pericíclicas: tres ejemplos"></div>
+    </div></details>
     </section>
     <div class="rxn-card tp-quiz">
       <div class="rxn-body open" style="display:block">
@@ -1288,39 +1290,13 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
         <!-- Comparación molecular -->
 
-        <div data-rxnvideo="al-0"></div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="al-0"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="al-0"></div>
+        </div></details>
         <!-- ── RXN-ANIM STEPPER: Halogenación SR (Alcanos) ── -->
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-al-0" onclick="rxnAnimStep('al-0',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-al-0" onclick="rxnAnimStep('al-0',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-al-0">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('al-0',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('al-0',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('al-0',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-al-0">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−H  +  X₂</div>
-              <div class="rxn-anim-label">Reactivos: Alcano (R−H) + halógeno (X₂)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">hν o Δ → 2 X•</div>
-              <div class="rxn-anim-label">Condición hν o Δ rompe X₂ → 2 radicales X•</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">R−X  +  HX</div>
-              <div class="rxn-anim-label">Producto: haloalcano R−X + subproducto HX</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
         <!-- ── STEPPER: Halogenación Radical SR — Mecanismo ── -->
         <div class="mech-stepper" id="mech-al-0">
           <div class="mech-top">
@@ -1457,38 +1433,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Combustión Completa — Mecanismo ── -->
-        <div data-rxnvideo="al-1"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-al-1" onclick="rxnAnimStep('al-1',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-al-1" onclick="rxnAnimStep('al-1',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-al-1">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('al-1',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('al-1',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('al-1',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-al-1">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">CₙH₂ₙ₊₂ + O₂ (exceso)</div>
-              <div class="rxn-anim-label">Reactivo: alcano + oxígeno en exceso</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">Δ o chispa</div>
-              <div class="rxn-anim-label">Condición: calor o chispa, con O₂ de sobra</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">n CO₂ + (n+1) H₂O</div>
-              <div class="rxn-anim-label">Producto: todo el C y el H quedan totalmente oxidados</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="al-1"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="al-1"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-al-1">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Combustión Completa — Balance y Energía</span>
@@ -1623,38 +1573,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Combustión Incompleta — Mecanismo ── -->
-        <div data-rxnvideo="al-2"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-al-2" onclick="rxnAnimStep('al-2',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-al-2" onclick="rxnAnimStep('al-2',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-al-2">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('al-2',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('al-2',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('al-2',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-al-2">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">CₙH₂ₙ₊₂ + O₂ (escaso)</div>
-              <div class="rxn-anim-label">Reactivo: alcano + oxígeno insuficiente</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">Δ, O₂ no alcanza</div>
-              <div class="rxn-anim-label">Condición: falta oxígeno para oxidar todo el carbono</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">CO / C + H₂O</div>
-              <div class="rxn-anim-label">Producto: monóxido de carbono y/o hollín, según qué tan escaso sea el O₂</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="al-2"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="al-2"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-al-2">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Combustión Incompleta — Mecanismo</span>
@@ -1772,38 +1696,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Apertura del Ciclopropano — Mecanismo ── -->
-        <div data-rxnvideo="al-3"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-al-3" onclick="rxnAnimStep('al-3',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-al-3" onclick="rxnAnimStep('al-3',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-al-3">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('al-3',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('al-3',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('al-3',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-al-3">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">△C₃H₆ + HX</div>
-              <div class="rxn-anim-label">Reactivo: ciclopropano (anillo tensionado a 60°) + haluro de hidrógeno</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">tensión del anillo</div>
-              <div class="rxn-anim-label">Condición: no necesita catalizador — la tensión del anillo basta para abrirlo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">CH₃−CH₂−CH₂X</div>
-              <div class="rxn-anim-label">Producto: halopropano de cadena abierta, ya no un anillo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="al-3"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="al-3"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-al-3">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Apertura del Ciclopropano — Mecanismo</span>
@@ -1921,38 +1819,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── RXN-ANIM STEPPER: Nitración radical (Alcanos) ── -->
-        <div data-rxnvideo="al-4"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-al-4" onclick="rxnAnimStep('al-4',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-al-4" onclick="rxnAnimStep('al-4',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-al-4">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('al-4',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('al-4',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('al-4',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-al-4">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−H  +  HNO₃</div>
-              <div class="rxn-anim-label">Reactivos: alcano (R−H) + ácido nítrico</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">Δ 400-450°C → •OH + •NO₂</div>
-              <div class="rxn-anim-label">Condición: calor muy alto rompe el HNO₃ en radicales</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">R−NO₂  +  H₂O</div>
-              <div class="rxn-anim-label">Producto: nitroalcano R−NO₂ + agua</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="al-4"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="al-4"></div>
+        </div></details>
         <!-- ── STEPPER: Nitración Radical — Mecanismo ── -->
         <div class="mech-stepper" id="mech-al-4">
           <div class="mech-top">
@@ -2161,39 +2033,13 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
           </div>
         </div>
 
-        <div data-rxnvideo="aq-0"></div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="aq-0"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="aq-0"></div>
+        </div></details>
         <!-- ── RXN-ANIM STEPPER: Hidrohalogenación (Alquenos) ── -->
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-aq-0" onclick="rxnAnimStep('aq-0',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-aq-0" onclick="rxnAnimStep('aq-0',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-aq-0">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('aq-0',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('aq-0',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('aq-0',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-aq-0">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">CH₃−CH=CH₂ + HBr</div>
-              <div class="rxn-anim-label">Reactivo: propeno + haluro de hidrógeno</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">T° ambiente, sin catalizador</div>
-              <div class="rxn-anim-label">Condición: reacciona solo, a temperatura ambiente</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">CH₃−CH(Br)−CH₃</div>
-              <div class="rxn-anim-label">Producto: Br en el carbono más sustituido (Markovnikov)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
         <!-- ── STEPPER: Hidrohalogenación — Mecanismo (Markovnikov) ── -->
         <div class="mech-stepper" id="mech-aq-0">
           <div class="mech-top">
@@ -2329,38 +2175,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Halogenación del Doble Enlace — Mecanismo ── -->
-        <div data-rxnvideo="aq-1"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-aq-1" onclick="rxnAnimStep('aq-1',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-aq-1" onclick="rxnAnimStep('aq-1',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-aq-1">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('aq-1',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('aq-1',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('aq-1',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-aq-1">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">CH₃−CH=CH₂ + Br₂</div>
-              <div class="rxn-anim-label">Reactivo: propeno + bromo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">T° ambiente, en CCl₄</div>
-              <div class="rxn-anim-label">Condición: sin luz ni calor, disolvente inerte</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">CH₃−CH(Br)−CH₂Br</div>
-              <div class="rxn-anim-label">Producto: 1,2-dibromopropano vicinal (anti)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="aq-1"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="aq-1"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-aq-1">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Halogenación del Doble Enlace — Mecanismo</span>
@@ -2479,38 +2299,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Hidrogenación Catalítica — Mecanismo ── -->
-        <div data-rxnvideo="aq-2"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-aq-2" onclick="rxnAnimStep('aq-2',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-aq-2" onclick="rxnAnimStep('aq-2',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-aq-2">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('aq-2',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('aq-2',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('aq-2',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-aq-2">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">CH₃−CH=CH₂ + H₂</div>
-              <div class="rxn-anim-label">Reactivo: propeno + hidrógeno</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">Ni, Pd o Pt</div>
-              <div class="rxn-anim-label">Condición: necesita un catalizador metálico</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">CH₃−CH₂−CH₃</div>
-              <div class="rxn-anim-label">Producto: propano — el doble enlace queda saturado</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="aq-2"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="aq-2"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-aq-2">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Hidrogenación Catalítica — Cómo actúa el catalizador</span>
@@ -2628,38 +2422,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Hidratación del Alqueno — Mecanismo (Markovnikov) ── -->
-        <div data-rxnvideo="aq-3"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-aq-3" onclick="rxnAnimStep('aq-3',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-aq-3" onclick="rxnAnimStep('aq-3',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-aq-3">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('aq-3',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('aq-3',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('aq-3',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-aq-3">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">CH₃−CH=CH₂ + H₂O</div>
-              <div class="rxn-anim-label">Reactivo: propeno + agua</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">H₂SO₄ (catalizador), calor</div>
-              <div class="rxn-anim-label">Condición: cataliza pero no se consume</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue" data-fxeq="CH_3—CH_2—OH"></div>
-              <div class="rxn-anim-label">Producto: alcohol (etanol)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="aq-3"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="aq-3"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-aq-3">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Hidratación del Alqueno — Mecanismo (Markovnikov)</span>
@@ -2785,38 +2553,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Ozonólisis — Mecanismo ── -->
-        <div data-rxnvideo="aq-4"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-aq-4" onclick="rxnAnimStep('aq-4',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-aq-4" onclick="rxnAnimStep('aq-4',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-aq-4">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('aq-4',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('aq-4',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('aq-4',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-aq-4">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−CH=CH−R' + O₃</div>
-              <div class="rxn-anim-label">Reactivo: alqueno + ozono</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">luego Zn/H₂O o H₂O₂</div>
-              <div class="rxn-anim-label">Condición: el doble enlace se corta por completo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">R−CHO + R'−CHO</div>
-              <div class="rxn-anim-label">Producto: dos fragmentos carbonílicos (o ácidos si es oxidante)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="aq-4"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="aq-4"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-aq-4">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Ozonólisis — Mecanismo</span>
@@ -2934,38 +2676,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Prueba de Baeyer — Mecanismo (KMnO₄ frío) ── -->
-        <div data-rxnvideo="aq-5"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-aq-5" onclick="rxnAnimStep('aq-5',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-aq-5" onclick="rxnAnimStep('aq-5',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-aq-5">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('aq-5',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('aq-5',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('aq-5',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-aq-5">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">C=C + KMnO₄ frío</div>
-              <div class="rxn-anim-label">Reactivo: alqueno + permanganato diluido y frío</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">H₂O, temperatura baja</div>
-              <div class="rxn-anim-label">Condición: en frío se detiene en el diol, no rompe el enlace</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">diol + MnO₂↓ pardo</div>
-              <div class="rxn-anim-label">Producto: la decoloración + precipitado pardo sugieren insaturación (otros grupos oxidables también la dan)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="aq-5"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="aq-5"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-aq-5">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Prueba de Baeyer — Mecanismo (KMnO₄ frío)</span>
@@ -3082,38 +2798,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Polimerización — Visión general ── -->
-        <div data-rxnvideo="aq-6"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-aq-6" onclick="rxnAnimStep('aq-6',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-aq-6" onclick="rxnAnimStep('aq-6',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-aq-6">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('aq-6',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('aq-6',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('aq-6',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-aq-6">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">n CH₂=CH₂ + R−O−O−R</div>
-              <div class="rxn-anim-label">Reactivo: miles de monómeros con C=C + un iniciador radical</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">Δ o alta presión</div>
-              <div class="rxn-anim-label">Condición: el iniciador se rompe y arranca una reacción en cadena</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">−(CH₂−CH₂)ₙ−</div>
-              <div class="rxn-anim-label">Producto: polietileno — una cadena gigante de n unidades repetidas</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="aq-6"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="aq-6"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-aq-6">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Polimerización por adición — Mecanismo radicalario</span>
@@ -3300,38 +2990,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── RXN-ANIM STEPPER: Adición HX×1 (Alquinos) ── -->
-                <div data-rxnvideo="ai-0"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-ai-0" onclick="rxnAnimStep('ai-0',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-ai-0" onclick="rxnAnimStep('ai-0',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-ai-0">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('ai-0',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ai-0',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ai-0',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-ai-0">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">HC≡CH + HBr</div>
-              <div class="rxn-anim-label">Reactivo: acetileno + haluro de hidrógeno</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">1 o 2 equivalentes</div>
-              <div class="rxn-anim-label">Condición: la cantidad de HX decide dónde para</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">CH₂=CHBr o CH₃CHBr₂</div>
-              <div class="rxn-anim-label">Producto: haloalqueno (×1) o dihaluro geminal (×2)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+                <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="ai-0"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="ai-0"></div>
+        </div></details>
         <!-- ── STEPPER: Hidrohalogenación de Alquinos — Mecanismo ×1 y ×2 ── -->
         <div class="mech-stepper" id="mech-ai-0">
           <div class="mech-top">
@@ -3481,38 +3145,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Halogenación de Alquinos — Mecanismo ×1 y ×2 ── -->
-        <div data-rxnvideo="ai-1"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-ai-1" onclick="rxnAnimStep('ai-1',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-ai-1" onclick="rxnAnimStep('ai-1',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-ai-1">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('ai-1',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ai-1',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ai-1',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-ai-1">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">HC≡CH + Br₂</div>
-              <div class="rxn-anim-label">Reactivo: acetileno + bromo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">1 o 2 equivalentes, anti</div>
-              <div class="rxn-anim-label">Condición: cada adición es anti (trans)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">CHBr=CHBr o CHBr₂−CHBr₂</div>
-              <div class="rxn-anim-label">Producto: dihaloalqueno trans (×1) o tetrahaloalcano (×2)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="ai-1"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="ai-1"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-ai-1">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Halogenación de Alquinos — Mecanismo ×1 y ×2</span>
@@ -3653,38 +3291,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Hidrogenación Selectiva de Alquinos ── -->
-        <div data-rxnvideo="ai-2"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-ai-2" onclick="rxnAnimStep('ai-2',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-ai-2" onclick="rxnAnimStep('ai-2',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-ai-2">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('ai-2',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ai-2',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ai-2',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-ai-2">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−C≡C−R' + H₂</div>
-              <div class="rxn-anim-label">Reactivo: alquino interno + hidrógeno</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">Lindlar (cis) o Na/NH₃ (trans)</div>
-              <div class="rxn-anim-label">Condición: el catalizador decide la geometría</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">cis- o trans-alqueno</div>
-              <div class="rxn-anim-label">Producto: mismo alquino, geometría opuesta según el reductor</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="ai-2"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="ai-2"></div>
+        </div></details>
         <button class="rxn-adv-toggle" onclick="toggleAdv(this)">▸ Ver mecanismo avanzado (opcional)</button>
         <div class="rxn-adv-body">
         <div class="mech-stepper" id="mech-ai-2">
@@ -3826,38 +3438,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Hidratación de Alquinos — Tautomería Ceto-Enólica ── -->
-        <div data-rxnvideo="ai-3"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-ai-3" onclick="rxnAnimStep('ai-3',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-ai-3" onclick="rxnAnimStep('ai-3',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-ai-3">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('ai-3',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ai-3',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ai-3',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-ai-3">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−C≡CH + H₂O</div>
-              <div class="rxn-anim-label">Reactivo: alquino + agua</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">H₂SO₄ / HgSO₄</div>
-              <div class="rxn-anim-label">Condición: cataliza la adición y la tautomería</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">cetona o aldehído</div>
-              <div class="rxn-anim-label">Producto: pasa por un enol inestable que tautomeriza a carbonilo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="ai-3"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="ai-3"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-ai-3">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Hidratación de Alquinos — Tautomería Ceto-Enólica</span>
@@ -3995,38 +3581,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Acidez del Alquino Terminal — Mecanismo ── -->
-        <div data-rxnvideo="ai-4"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-ai-4" onclick="rxnAnimStep('ai-4',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-ai-4" onclick="rxnAnimStep('ai-4',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-ai-4">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('ai-4',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ai-4',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ai-4',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-ai-4">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−C≡C−H + NaNH₂</div>
-              <div class="rxn-anim-label">Reactivo: alquino terminal + base fuerte</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">solo alquinos terminales</div>
-              <div class="rxn-anim-label">Condición: el H sobre C sp es el único suficientemente ácido</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">R−C≡C⁻ Na⁺ + NH₃</div>
-              <div class="rxn-anim-label">Producto: acetiluro, listo para alquilar y alargar la cadena</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="ai-4"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="ai-4"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-ai-4">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Acidez del Alquino Terminal — Mecanismo</span>
@@ -4236,38 +3796,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── RXN-ANIM STEPPER: Halogenación SEA (Aromáticos) ── -->
-                <div data-rxnvideo="ar-0"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-ar-0" onclick="rxnAnimStep('ar-0',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-ar-0" onclick="rxnAnimStep('ar-0',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-ar-0">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('ar-0',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ar-0',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ar-0',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-ar-0">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">C₆H₆ + Br₂</div>
-              <div class="rxn-anim-label">Reactivo: benceno + bromo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">FeBr₃ (ácido de Lewis)</div>
-              <div class="rxn-anim-label">Condición: el FeBr₃ forma el complejo Br−Br−FeBr₃, donde un Br queda δ+ (no hay Br⁺ libre)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">C₆H₅Br + HBr</div>
-              <div class="rxn-anim-label">Producto: bromobenceno, con la aromaticidad recuperada</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+                <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="ar-0"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="ar-0"></div>
+        </div></details>
         <!-- ── STEPPER: Halogenación Aromática SEA — Mecanismo ── -->
         <div class="mech-stepper" id="mech-ar-0">
           <div class="mech-top">
@@ -4421,38 +3955,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Nitración del Benceno SEA — Mecanismo ── -->
-        <div data-rxnvideo="ar-1"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-ar-1" onclick="rxnAnimStep('ar-1',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-ar-1" onclick="rxnAnimStep('ar-1',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-ar-1">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('ar-1',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ar-1',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ar-1',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-ar-1">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">C₆H₆ + HNO₃</div>
-              <div class="rxn-anim-label">Reactivo: benceno + ácido nítrico</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">H₂SO₄ conc., 50°C</div>
-              <div class="rxn-anim-label">Condición: la mezcla nitrante genera el NO₂⁺</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">nitrobenceno + H₂O</div>
-              <div class="rxn-anim-label">Producto: el H₂O sale, el NO₂ queda en el anillo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="ar-1"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="ar-1"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-ar-1">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Nitración del Benceno SEA — Mecanismo</span>
@@ -4612,38 +4120,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Sulfonación del Benceno SEA — Mecanismo (Reversible) ── -->
-        <div data-rxnvideo="ar-2"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-ar-2" onclick="rxnAnimStep('ar-2',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-ar-2" onclick="rxnAnimStep('ar-2',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-ar-2">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('ar-2',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ar-2',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ar-2',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-ar-2">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">C₆H₆ + SO₃</div>
-              <div class="rxn-anim-label">Reactivo: benceno + trióxido de azufre</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">H₂SO₄ (concentrado)</div>
-              <div class="rxn-anim-label">Condición: H₂SO₄ concentrado, genera el electrófilo SO₃</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">ácido bencenosulfónico</div>
-              <div class="rxn-anim-label">Producto: −SO₃H queda sobre el anillo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="ar-2"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="ar-2"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-ar-2">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Sulfonación del Benceno SEA — Mecanismo (Reversible)</span>
@@ -4794,38 +4276,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Alquilación Friedel-Crafts SEA — Mecanismo ── -->
-        <div data-rxnvideo="ar-3"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-ar-3" onclick="rxnAnimStep('ar-3',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-ar-3" onclick="rxnAnimStep('ar-3',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-ar-3">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('ar-3',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ar-3',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ar-3',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-ar-3">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">C₆H₆ + R−Cl</div>
-              <div class="rxn-anim-label">Reactivo: benceno + haluro de alquilo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">AlCl₃ (ácido de Lewis)</div>
-              <div class="rxn-anim-label">Condición: el AlCl₃ forma un complejo con R−Cl (R⁺ libre solo si R es secundario o terciario)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">alquilbenceno + HCl</div>
-              <div class="rxn-anim-label">Producto: cuidado — puede sobrealquilar o reordenarse</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="ar-3"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="ar-3"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-ar-3">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Alquilación Friedel-Crafts SEA — Mecanismo</span>
@@ -4976,38 +4432,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Acilación Friedel-Crafts SEA — Mecanismo ── -->
-        <div data-rxnvideo="ar-4"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-ar-4" onclick="rxnAnimStep('ar-4',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-ar-4" onclick="rxnAnimStep('ar-4',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-ar-4">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('ar-4',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ar-4',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ar-4',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-ar-4">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">C₆H₆ + R−COCl</div>
-              <div class="rxn-anim-label">Reactivo: benceno + cloruro de acilo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">AlCl₃ (ácido de Lewis)</div>
-              <div class="rxn-anim-label">Condición: genera el ion acilio R−CO⁺, estable</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">arilcetona + HCl</div>
-              <div class="rxn-anim-label">Producto: no sobrerreacciona — el producto ya no activa el anillo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="ar-4"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="ar-4"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-ar-4">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Acilación Friedel-Crafts SEA — Mecanismo</span>
@@ -5118,10 +4548,6 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
     </div>
 
 
-    <div class="sec-sim" style="margin:12px 0">
-      <h3 style="margin:0 0 6px">Mira la SN2 paso a paso</h3>
-      <div data-simx="sn2" data-titulo="Reacción SN2"></div>
-    </div>
     <div class="prereq-card">
       <span class="prereq-icon">🧩</span>
       <div class="prereq-body">
@@ -5143,7 +4569,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
       <div class="tipo-card-rules">
         <span class="tipo-card-badge" style="background:var(--c4b);color:var(--c4t)">SN2: 1° · inversión · Nu fuerte</span>
         <span class="tipo-card-badge" style="background:var(--c4b);color:var(--c4t)">SN1: 3° · carbocatión · racemización</span>
-        <span class="tipo-card-badge" style="background:var(--c2b);color:var(--c2t)">3 reacciones</span>
+        <span class="tipo-card-badge" style="background:var(--c2b);color:var(--c2t)">2 reacciones</span>
       </div>
       <div class="tipo-card-desc">El nucleófilo (Nu:) desplaza el grupo saliente (X) del carbono sp³. <strong>SN2:</strong> un paso concertado, inversión de Walden, favorece sustrato 1°. <strong>SN1:</strong> dos pasos vía carbocatión (sp², plano), racemización, favorece sustrato 3°.</div>
     </div>
@@ -5178,38 +4604,13 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── RXN-ANIM STEPPER: SN2 (Haluros) ── -->
-                <div data-rxnvideo="hg-0"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-hg-0" onclick="rxnAnimStep('hg-0',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-hg-0" onclick="rxnAnimStep('hg-0',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-hg-0">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('hg-0',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('hg-0',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('hg-0',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-hg-0">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">CH₃CH₂Br + OH⁻</div>
-              <div class="rxn-anim-label">Reactivo: bromoetano + nucleófilo fuerte</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">sustrato 1°, Nu fuerte</div>
-              <div class="rxn-anim-label">Condición: ataque por detrás, en un solo paso</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">CH₃CH₂OH + Br⁻</div>
-              <div class="rxn-anim-label">Producto: etanol (el C se "voltea"; la inversión solo se nota si ese C es quiral, y aquí no lo es)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+                <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="hg-0"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="hg-0"></div>
+          <div class="sec-sim" style="margin:12px 0"><div data-simx="sn2" data-titulo="Reacción SN2"></div></div>
+        </div></details>
         <!-- ── STEPPER: Sustitución Nucleofílica SN2 — Mecanismo ── -->
         <div class="mech-stepper" id="mech-hg-0">
           <div class="mech-top">
@@ -5359,38 +4760,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Sustitución Nucleofílica SN1 — Mecanismo ── -->
-        <div data-rxnvideo="hg-1"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-hg-1" onclick="rxnAnimStep('hg-1',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-hg-1" onclick="rxnAnimStep('hg-1',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-hg-1">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('hg-1',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('hg-1',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('hg-1',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-hg-1">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">(CH₃)₃C−Br</div>
-              <div class="rxn-anim-label">Reactivo: haluro terciario</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">solvente prótico, sin Nu fuerte</div>
-              <div class="rxn-anim-label">Condición: se ioniza solo, antes de que llegue el Nu</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">(CH₃)₃C−OH (racémico)</div>
-              <div class="rxn-anim-label">Producto: mezcla racémica, el Nu ataca las dos caras</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="hg-1"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="hg-1"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-hg-1">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Sustitución Nucleofílica SN1 — Mecanismo</span>
@@ -5523,38 +4898,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Eliminación E2 — Mecanismo ── -->
-        <div data-rxnvideo="hg-2"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-hg-2" onclick="rxnAnimStep('hg-2',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-hg-2" onclick="rxnAnimStep('hg-2',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-hg-2">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('hg-2',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('hg-2',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('hg-2',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-hg-2">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">Base + H−Cβ−Cα−X</div>
-              <div class="rxn-anim-label">Reactivo: base fuerte + haluro con Hβ disponible</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">KOH/EtOH, calor, anti-periplanar</div>
-              <div class="rxn-anim-label">Condición: H y X deben quedar a 180°</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">alqueno más sustituido + HBase + X⁻</div>
-              <div class="rxn-anim-label">Producto: gana el alqueno de Zaitsev</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="hg-2"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="hg-2"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-hg-2">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Eliminación E2 — Mecanismo</span>
@@ -5721,38 +5070,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Deshidratación de Alcoholes — Mecanismo (E1) ── -->
-        <div data-rxnvideo="ao-0"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-ao-0" onclick="rxnAnimStep('ao-0',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-ao-0" onclick="rxnAnimStep('ao-0',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-ao-0">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('ao-0',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ao-0',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ao-0',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-ao-0">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−CH₂−CHOH−R′</div>
-              <div class="rxn-anim-label">Reactivo: alcohol 2° o 3°</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">H₂SO₄ conc., Δ</div>
-              <div class="rxn-anim-label">Condición: protona el OH para que sea buen grupo saliente</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">alqueno (Zaitsev) + H₂O</div>
-              <div class="rxn-anim-label">Producto: el más sustituido, vía carbocatión (E1)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="ao-0"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="ao-0"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-ao-0">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Deshidratación de alcoholes 2° y 3° — Mecanismo (E1)</span>
@@ -5768,7 +5091,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
             <span class="mech-dot" onclick="mechDot('ao-0',2)" title="Paso 3"></span>
           </div>
           <div class="mech-step on" id="ms-ao-0-0">
-            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="190" height="96" viewBox="0 0 190 96" style="overflow:visible;display:block;margin:0 auto" ><line x1="15" y1="55" x2="45" y2="41" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><line x1="45" y1="41" x2="75" y2="55" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><line x1="45" y1="41" x2="45" y2="25" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><text x="45" y="21" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c1t);font-family:'JetBrains Mono',monospace">O</text><text x="35" y="9" text-anchor="middle" font-size="9" font-weight="700" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">H</text><text x="67" y="11" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">H</text><circle cx="77" cy="3" r="6" fill="none" stroke="var(--c3t)" stroke-width="1.6"/><text x="77" y="6.5" text-anchor="middle" font-size="8" font-weight="800" style="fill:var(--c3t)">+</text><path d="M42,17 Q49.6520373792641,5.524098120568255 63,9" fill="none" stroke="var(--arr)" stroke-width="1.7" marker-end="url(#arrFull)"/><text x="85" y="88" text-anchor="middle" font-size="8.3" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">H₂SO₄ protona el OH → −OH₂⁺ (sale fácil)</text></svg></div>
+            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="190" height="96" viewBox="0 0 190 96" style="overflow:visible;display:block;margin:0 auto" ><line x1="15" y1="55" x2="45" y2="41" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><line x1="45" y1="41" x2="75" y2="55" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><line x1="45" y1="41" x2="45" y2="25" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><text x="45" y="21" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c1t);font-family:'JetBrains Mono',monospace">O</text><text x="35" y="9" text-anchor="middle" font-size="9" font-weight="700" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">H</text><text x="67" y="11" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">H</text><circle cx="77" cy="3" r="6" fill="none" stroke="var(--c3t)" stroke-width="1.6"/><text x="77" y="6.5" text-anchor="middle" font-size="8" font-weight="800" style="fill:var(--c3t)">+</text><path d="M42,17 Q49.6520373792641,5.524098120568255 63,9" fill="none" stroke="var(--arr)" stroke-width="1.7" marker-end="url(#arrFull)"/><text x="85" y="88" text-anchor="middle" font-size="8.3" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">H₂SO₄ protona el OH → −OH₂⁺ (buen grupo saliente)</text></svg></div>
             <div class="mech-step-n">Paso 1 de 3 — El H₂SO₄ protona el OH</div>
             <div class="mech-step-h">H₂SO₄ protona el −OH del alcohol → −OH₂⁺ (buen grupo saliente: agua)</div>
             <button class="speak-btn" onclick="speakStep(this,this.closest('.mech-step').querySelector('.mech-step-h').innerText)">🔊 Escuchar</button>
@@ -5896,38 +5219,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
       <div class="rxn-body" id="body-ao-1">
 
         <!-- ── STEPPER: Oxidación de Alcoholes — Mecanismo ── -->
-        <div data-rxnvideo="ao-1"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-ao-1" onclick="rxnAnimStep('ao-1',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-ao-1" onclick="rxnAnimStep('ao-1',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-ao-1">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('ao-1',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ao-1',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ao-1',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-ao-1">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−CH₂OH o R₂CHOH</div>
-              <div class="rxn-anim-label">Reactivo: alcohol primario o secundario</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">CCP (suave) o CrO₃/H⁺ (fuerte)</div>
-              <div class="rxn-anim-label">Condición: el oxidante decide dónde para</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">aldehído/ácido o cetona</div>
-              <div class="rxn-anim-label">Producto: 3° no reacciona — no tiene H en el C−OH</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="ao-1"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="ao-1"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-ao-1">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Oxidación de Alcoholes — Mecanismo</span>
@@ -6094,38 +5391,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Alcohol → Haluro de Alquilo ROH + HX/SOCl₂ — Mecanismo ── -->
-        <div data-rxnvideo="ao-2"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-ao-2" onclick="rxnAnimStep('ao-2',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-ao-2" onclick="rxnAnimStep('ao-2',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-ao-2">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('ao-2',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ao-2',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ao-2',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-ao-2">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−OH + HX o SOCl₂</div>
-              <div class="rxn-anim-label">Reactivo: alcohol + agente halogenante</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">H⁺ activa el OH como grupo saliente</div>
-              <div class="rxn-anim-label">Condición: SN1 en 3°, SN2 en 1°</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">R−X + H₂O (o SO₂+HCl)</div>
-              <div class="rxn-anim-label">Producto: SOCl₂ da el haluro más puro</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="ao-2"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="ao-2"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-ao-2">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Alcohol → Haluro de Alquilo ROH + HX/SOCl₂ — Mecanismo</span>
@@ -6234,39 +5505,13 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
           </div>
         </div>
 
-        <div data-rxnvideo="ao-3"></div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="ao-3"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="ao-3"></div>
+        </div></details>
         <!-- ── STEPPER: Esterificación de Fischer — Mecanismo ── -->
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-ao-3" onclick="rxnAnimStep('ao-3',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-ao-3" onclick="rxnAnimStep('ao-3',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-ao-3">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('ao-3',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ao-3',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ao-3',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-ao-3">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−COOH + R'−OH</div>
-              <div class="rxn-anim-label">Reactivo: ácido carboxílico + alcohol</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">H⁺ (catalizador), calor, reversible</div>
-              <div class="rxn-anim-label">Condición: pasa por un intermediario tetraédrico</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">R−COO−R' + H₂O</div>
-              <div class="rxn-anim-label">Producto: éster — exceso de ROH desplaza el equilibrio</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
         <div class="mech-stepper" id="mech-ao-3">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Esterificación de Fischer — Mecanismo</span>
@@ -6433,38 +5678,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Aminas como Bases — Mecanismo ── -->
-        <div data-rxnvideo="am-0"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-am-0" onclick="rxnAnimStep('am-0',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-am-0" onclick="rxnAnimStep('am-0',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-am-0">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('am-0',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('am-0',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('am-0',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-am-0">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R₃N: + H−A</div>
-              <div class="rxn-anim-label">Reactivo: amina (par libre en el N) + ácido</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">ácido-base, sin catalizador</div>
-              <div class="rxn-anim-label">Condición: el N dona su par libre al H⁺</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">R₃NH⁺ A⁻</div>
-              <div class="rxn-anim-label">Producto: sal de amonio, soluble en agua</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="am-0"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="am-0"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-am-0">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Aminas como Bases — Mecanismo</span>
@@ -6587,38 +5806,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Reducción de Nitrocompuestos → Amina ── -->
-        <div data-rxnvideo="am-1"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-am-1" onclick="rxnAnimStep('am-1',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-am-1" onclick="rxnAnimStep('am-1',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-am-1">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('am-1',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('am-1',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('am-1',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-am-1">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">Ar−NO₂</div>
-              <div class="rxn-anim-label">Reactivo: nitrocompuesto aromático</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">H₂/Pt o Pd/C · o Sn/Fe + HCl</div>
-              <div class="rxn-anim-label">Condición: 3 etapas de reducción de 2e⁻ cada una</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">Ar−NH₂ + H₂O</div>
-              <div class="rxn-anim-label">Producto: arilamina — puerta a colorantes y fármacos</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="am-1"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="am-1"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-am-1">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Reducción de Nitrocompuestos → Amina</span>
@@ -6735,38 +5928,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Diazotación y Reacción de Sandmeyer ── -->
-        <div data-rxnvideo="am-2"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-am-2" onclick="rxnAnimStep('am-2',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-am-2" onclick="rxnAnimStep('am-2',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-am-2">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('am-2',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('am-2',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('am-2',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-am-2">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">ArNH₂ + NaNO₂/HCl</div>
-              <div class="rxn-anim-label">Reactivo: arilamina + ácido nitroso (in situ)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">0–5°C obligatorio</div>
-              <div class="rxn-anim-label">Condición: a T° ambiente el diazonio se descompone</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">Ar−N₂⁺ Cl⁻ → Ar−X (Sandmeyer)</div>
-              <div class="rxn-anim-label">Producto: sal de diazonio, lista para cambiar el N₂⁺ por Cl, Br, CN...</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="am-2"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="am-2"></div>
+        </div></details>
         <button class="rxn-adv-toggle" onclick="toggleAdv(this)">▸ Ver mecanismo avanzado (opcional)</button>
         <div class="rxn-adv-body">
         <div class="mech-stepper" id="mech-am-2">
@@ -6956,38 +6123,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER DE MECANISMO ── -->
-        <div data-rxnvideo="cb-0"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-cb-0" onclick="rxnAnimStep('cb-0',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-cb-0" onclick="rxnAnimStep('cb-0',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-cb-0">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('cb-0',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('cb-0',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('cb-0',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-cb-0">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−CHO + HCN</div>
-              <div class="rxn-anim-label">Reactivo: aldehído o cetona + ácido cianhídrico</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">OH⁻ (catalítico)</div>
-              <div class="rxn-anim-label">Condición: el CN⁻ ataca el C del carbonilo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">R−CHOH−CN</div>
-              <div class="rxn-anim-label">Producto: cianohidrina — nuevo enlace C−C</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="cb-0"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="cb-0"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-cb-0">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Mecanismo paso a paso — Adición Nucleofílica al C=O</span>
@@ -7113,38 +6254,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Reducción de Aldehídos/Cetonas → Alcohol — Mecanismo ── -->
-        <div data-rxnvideo="cb-1"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-cb-1" onclick="rxnAnimStep('cb-1',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-cb-1" onclick="rxnAnimStep('cb-1',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-cb-1">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('cb-1',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('cb-1',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('cb-1',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-cb-1">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−CHO o R₂C=O</div>
-              <div class="rxn-anim-label">Reactivo: aldehído o cetona</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">LiAlH₄ / NaBH₄</div>
-              <div class="rxn-anim-label">Condición: fuente de H⁻ (hidruro nucleofílico)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">alcohol 1° o 2°</div>
-              <div class="rxn-anim-label">Producto: aldehído da 1°, cetona da 2°</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="cb-1"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="cb-1"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-cb-1">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Reducción de Aldehídos/Cetonas → Alcohol — Mecanismo</span>
@@ -7281,38 +6396,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Reacción de Grignard — Mecanismo ── -->
-        <div data-rxnvideo="cb-2"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-cb-2" onclick="rxnAnimStep('cb-2',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-cb-2" onclick="rxnAnimStep('cb-2',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-cb-2">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('cb-2',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('cb-2',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('cb-2',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-cb-2">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R'MgBr + R−C(=O)−R″</div>
-              <div class="rxn-anim-label">Reactivo: reactivo de Grignard + carbonilo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">éter seco, luego H₃O⁺</div>
-              <div class="rxn-anim-label">Condición: nunca agua mientras reacciona</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">R'−C(OH)(R)(R″)</div>
-              <div class="rxn-anim-label">Producto: alcohol — nuevo enlace C−C</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="cb-2"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="cb-2"></div>
+        </div></details>
         <button class="rxn-adv-toggle" onclick="toggleAdv(this)">▸ Ver mecanismo avanzado (opcional)</button>
         <div class="rxn-adv-body">
         <div class="mech-stepper" id="mech-cb-2">
@@ -7430,38 +6519,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Condensación Aldólica — Mecanismo ── -->
-        <div data-rxnvideo="cb-3"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-cb-3" onclick="rxnAnimStep('cb-3',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-cb-3" onclick="rxnAnimStep('cb-3',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-cb-3">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('cb-3',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('cb-3',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('cb-3',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-cb-3">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">2 R−CH₂−CHO</div>
-              <div class="rxn-anim-label">Reactivo: dos moléculas de aldehído con Hα</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">NaOH diluido, luego Δ</div>
-              <div class="rxn-anim-label">Condición: forma el enolato, luego deshidrata</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">aldol → enal (α,β-insaturado)</div>
-              <div class="rxn-anim-label">Producto: nuevo enlace C−C, la cadena crece</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="cb-3"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="cb-3"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-cb-3">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Condensación Aldólica — Mecanismo</span>
@@ -7586,38 +6649,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Tollens/Fehling/Yodoformo — Visión general ── -->
-        <div data-rxnvideo="cb-4"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-cb-4" onclick="rxnAnimStep('cb-4',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-cb-4" onclick="rxnAnimStep('cb-4',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-cb-4">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('cb-4',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('cb-4',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('cb-4',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-cb-4">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−CHO + Ag(NH₃)₂⁺ (o Cu²⁺)</div>
-              <div class="rxn-anim-label">Reactivo: un aldehído con H sobre el carbonilo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">Δ, medio básico</div>
-              <div class="rxn-anim-label">Condición: el aldehído se oxida; la cetona NO reacciona</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">Ag⁰↓ espejo (o Cu₂O↓ ladrillo)</div>
-              <div class="rxn-anim-label">Producto: −COO⁻ (carboxilato) + un precipitado metálico que se ve a simple vista</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="cb-4"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="cb-4"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-cb-4">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Tollens/Fehling — Mecanismo · Yodoformo — Ruta distinta</span>
@@ -7633,9 +6670,9 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
             <span class="mech-dot" onclick="mechDot('cb-4',2)" title="Paso 3"></span>
           </div>
           <div class="mech-step on" id="ms-cb-4-0">
-            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 5 200 95" style="overflow:visible;display:block;margin:0 auto" ><text x="15" y="50" text-anchor="start" font-size="10" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">R</text><line x1="28" y1="50" x2="48" y2="50" stroke="var(--tx)" stroke-width="1.8" stroke-linecap="round"/><text x="54" y="50" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--tx);font-family:'JetBrains Mono',monospace">C</text><line x1="63" y1="46" x2="63" y2="26" stroke="var(--tx)" stroke-width="1.6" stroke-linecap="round"/><line x1="57" y1="46" x2="57" y2="26" stroke="var(--tx)" stroke-width="1.6" stroke-linecap="round"/><text x="60" y="18" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--tx);font-family:'JetBrains Mono',monospace">O</text><line x1="54" y1="58" x2="54" y2="72" stroke="var(--tx)" stroke-width="1.8" stroke-linecap="round"/><text x="54" y="80" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--err);font-family:'JetBrains Mono',monospace">H</text><text x="20" y="20" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c1t);font-family:'JetBrains Mono',monospace">OH</text><circle cx="22.5" cy="16.8" r="1.9" fill="var(--c1t)"/><circle cx="17.5" cy="16.8" r="1.9" fill="var(--c1t)"/><path d="M24,18 Q44,24 50,44" fill="none" stroke="var(--c1t)" stroke-width="2.1" marker-end="url(#arrFull)"/><path d="M60,34 Q72,32 72,20" fill="none" stroke="var(--arr)" stroke-width="2.1" marker-end="url(#arrFull)"/><circle cx="7" cy="10" r="6" fill="none" stroke="var(--c1t)" stroke-width="1.6"/><text x="7" y="13.5" text-anchor="middle" font-size="8" font-weight="800" style="fill:var(--c1t)">-</text><text x="80" y="90" text-anchor="middle" font-size="8" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">el OH⁻ se une al carbono del C=O</text></svg></div>
+            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 5 200 95" style="overflow:visible;display:block;margin:0 auto" ><text x="15" y="50" text-anchor="start" font-size="10" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">R</text><line x1="28" y1="50" x2="48" y2="50" stroke="var(--tx)" stroke-width="1.8" stroke-linecap="round"/><text x="54" y="50" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--tx);font-family:'JetBrains Mono',monospace">C</text><line x1="63" y1="46" x2="63" y2="26" stroke="var(--tx)" stroke-width="1.6" stroke-linecap="round"/><line x1="57" y1="46" x2="57" y2="26" stroke="var(--tx)" stroke-width="1.6" stroke-linecap="round"/><text x="60" y="18" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--tx);font-family:'JetBrains Mono',monospace">O</text><line x1="54" y1="58" x2="54" y2="72" stroke="var(--tx)" stroke-width="1.8" stroke-linecap="round"/><text x="54" y="80" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--err);font-family:'JetBrains Mono',monospace">H</text><text x="20" y="20" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c1t);font-family:'JetBrains Mono',monospace">OH</text><circle cx="22.5" cy="16.8" r="1.9" fill="var(--c1t)"/><circle cx="17.5" cy="16.8" r="1.9" fill="var(--c1t)"/><path d="M24,18 Q44,24 50,44" fill="none" stroke="var(--c1t)" stroke-width="2.1" marker-end="url(#arrFull)"/><path d="M60,34 Q72,32 72,20" fill="none" stroke="var(--arr)" stroke-width="2.1" marker-end="url(#arrFull)"/><circle cx="7" cy="10" r="6" fill="none" stroke="var(--c1t)" stroke-width="1.6"/><text x="7" y="13.5" text-anchor="middle" font-size="8" font-weight="800" style="fill:var(--c1t)">-</text><text x="80" y="90" text-anchor="middle" font-size="8" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">el OH⁻ se une al C: gem-diolato</text></svg></div>
             <div class="mech-step-n">Paso 1 de 3 — Adición nucleofílica de OH⁻</div>
-            <div class="mech-step-h">El OH⁻ del medio básico ataca el carbono carbonílico del aldehído y queda unido a él</div>
+            <div class="mech-step-h">El OH⁻ del medio básico ataca el carbono carbonílico del aldehído y queda unido a él: gem-diolato, un carbono con dos oxígenos</div>
             <button class="speak-btn" onclick="speakStep(this,this.closest('.mech-step').querySelector('.mech-step-h').innerText)">🔊 Escuchar</button>
             <div class="mech-step-txt mx"><p class="mx-key"><span class="mx-lbl">💡 Idea clave</span>Las pruebas de <strong>Tollens</strong> y <strong>Fehling</strong> distinguen aldehídos de cetonas.</p><ul class="mx-pts"><li>Tollens: Ag(NH₃)₂⁺ en medio amoniacal. Fehling: Cu²⁺ en medio básico.</li><li>Primero, el OH⁻ del medio se une al carbono del C=O del aldehído.</li><li>Este paso también le puede pasar a una cetona; la diferencia viene en el paso siguiente: solo el aldehído tiene un <strong>H</strong> sobre el carbono del C=O para entregar.</li></ul></div>
           </div>
@@ -7735,7 +6772,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
           • Que el grupo carboxilo (−COOH) combina un carbonilo (C=O) con un hidroxilo (−OH)
           (<a href="grupos.html">Grupos → Ácidos Carboxílicos</a>)<br>
           • Por qué el H del −COOH es <strong>ácido</strong> (se libera fácil como H⁺) frente al H de un alcohol<br>
-          • Qué es una <strong>esterificación de Fischer</strong> — el ácido con un alcohol forma un éster; la ves completa en la pestaña Alcoholes
+          • Qué es una <strong>esterificación de Fischer</strong> — el ácido con un alcohol forma un éster; la ves completa en la pestaña Alcoholes, y
           es la base para nombrar ésteres en el grupo de Derivados
         </div>
       </div>
@@ -7783,38 +6820,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Reacción Ácido-Base de RCOOH — Mecanismo ── -->
-        <div data-rxnvideo="ac-0"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-ac-0" onclick="rxnAnimStep('ac-0',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-ac-0" onclick="rxnAnimStep('ac-0',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-ac-0">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('ac-0',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ac-0',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ac-0',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-ac-0">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−COOH + NaOH</div>
-              <div class="rxn-anim-label">Reactivo: ácido carboxílico + base fuerte</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">neutralización ácido-base</div>
-              <div class="rxn-anim-label">Condición: el carboxilato es muy estable (resonancia)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">RCOO⁻Na⁺ + H₂O</div>
-              <div class="rxn-anim-label">Producto: sal de carboxilato — la base de los jabones</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="ac-0"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="ac-0"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-ac-0">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Reacción Ácido-Base de RCOOH — Mecanismo</span>
@@ -7837,7 +6848,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
             <div class="mech-step-txt mx"><p class="mx-key"><span class="mx-lbl">💡 Idea clave</span>Los ácidos carboxílicos son <strong>ácidos débiles</strong>: en agua solo una pequeña parte suelta su H⁺.</p><ul class="mx-pts"><li>RCOOH ⇌ RCOO⁻ + H⁺ (el equilibrio está casi todo a la izquierda).</li><li>Aun así, son mucho más ácidos que los alcoholes y que el agua.</li><li>La razón: el ion carboxilato (RCOO⁻) es muy estable (lo verás en el siguiente paso).</li></ul><details class="mx-more"><summary>🔍 Para saber más</summary><p><a href="#g-pka" class="gloss-ref" onclick="jumpToGloss('g-pka');return false;">pKa</a> aproximados: ácido carboxílico 4–5; agua 15,7; alcohol ≈ 16. Menor pKa = más ácido.</p></details></div>
           </div>
           <div class="mech-step" id="ms-ac-0-1">
-            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="190" height="100" viewBox="0 5 190 95" style="overflow:visible;display:block;margin:0 auto" ><text x="55" y="50" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">C</text><line x1="55" y1="50" x2="55" y2="28" stroke="var(--c2t)" stroke-width="1.6" stroke-linecap="round"/><text x="55" y="20" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">O</text><line x1="55" y1="50" x2="90" y2="60" stroke="var(--c2t)" stroke-width="1.6" stroke-dasharray="3 2" stroke-linecap="round"/><text x="102" y="64" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">O</text><path d="M55,32 Q43.81953090508079,46.47401502063461 60,55" fill="none" stroke="var(--arr)" stroke-width="1.6" marker-end="url(#arrFull)"/><text x="30" y="68" text-anchor="middle" font-size="8" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">−½</text><text x="112" y="74" text-anchor="middle" font-size="8" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">−½</text><text x="75" y="90" text-anchor="middle" font-size="8.3" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">resonancia: carga repartida en 2 O → muy estable</text></svg></div>
+            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="230" height="110" viewBox="0 0 230 110" style="overflow:visible;display:block;margin:0 auto"><text x="28" y="62" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">R</text><line x1="35" y1="58" x2="52" y2="58" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><text x="60" y="62" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">C</text><line x1="57.4" y1="48" x2="57.4" y2="30" stroke="var(--c2t)" stroke-width="1.7" stroke-linecap="round"/><line x1="62.6" y1="48" x2="62.6" y2="30" stroke="var(--c2t)" stroke-width="1.7" stroke-linecap="round"/><text x="60" y="24" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">O</text><line x1="67" y1="62" x2="84" y2="72" stroke="var(--c2t)" stroke-width="1.7" stroke-linecap="round"/><text x="92" y="80" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">O⁻</text><text x="117" y="62" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">↔</text><text x="142" y="62" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">R</text><line x1="149" y1="58" x2="166" y2="58" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><text x="174" y="62" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">C</text><line x1="174" y1="48" x2="174" y2="30" stroke="var(--c2t)" stroke-width="1.7" stroke-linecap="round"/><text x="176" y="24" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">O⁻</text><line x1="180" y1="60" x2="196" y2="69" stroke="var(--c2t)" stroke-width="1.7" stroke-linecap="round"/><line x1="177.5" y1="64.5" x2="193.5" y2="73.5" stroke="var(--c2t)" stroke-width="1.7" stroke-linecap="round"/><text x="204" y="80" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">O</text><text x="115" y="104" text-anchor="middle" font-size="8.3" font-weight="400" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">la carga se reparte entre los 2 O → muy estable</text></svg></div>
             <div class="mech-step-n">Paso 2 de 3 — Por qué el carboxilato es tan estable</div>
             <div class="mech-step-h">RCOO⁻ se estabiliza por resonancia: los dos C−O son equivalentes (1.5 entre simple y doble)</div>
             <button class="speak-btn" onclick="speakStep(this,this.closest('.mech-step').querySelector('.mech-step-h').innerText)">🔊 Escuchar</button>
@@ -7881,7 +6892,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
         <div class="rxn-vida">
   <span class="rxn-vida-ico">🧼</span>
-  <div><strong>¿Para qué te sirve esto?</strong> Fíjate: las sales de ácidos carboxílicos de cadena larga (C₁₂−C₁₈) son ni más ni menos que los <strong>jabones</strong> — estearato de sodio, palmitato de sodio. El jabón artesanal colombiano (<em>jabón de tierra</em>, <em>jabón rey</em>) se hace hirviendo aceite o grasa con soda cáustica (NaOH): ojo: el aceite no es un ácido graso libre sino un éster (triglicérido); la soda lo rompe (saponificación) y el producto es la misma sal que ves aquí, el jabón, más glicerina. Y el propionato de calcio que le echan al pan industrial para que no le salga moho, también es una sal de ácido carboxílico.</div>
+  <div><strong>¿Para qué te sirve esto?</strong> Fíjate: las sales de ácidos carboxílicos de cadena larga (C₁₂−C₁₈) son ni más ni menos que los <strong>jabones</strong> — estearato de sodio, palmitato de sodio. El jabón artesanal colombiano se hace hirviendo aceite o grasa con soda cáustica (NaOH). Ojo: el aceite no es un ácido graso libre sino un éster (triglicérido); la soda lo rompe (saponificación) y el producto es la misma sal que ves aquí, el jabón, más glicerina. Y el propionato de calcio que le echan al pan industrial para que no le salga moho, también es una sal de ácido carboxílico.</div>
 </div>
         <div class="rxn-extra">
           <div class="rxn-extra-box inquiry">
@@ -7935,38 +6946,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
 
         <!-- ── STEPPER: Preparación de Ácidos Carboxílicos — Mecanismo ── -->
-        <div data-rxnvideo="ac-1"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-ac-1" onclick="rxnAnimStep('ac-1',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-ac-1" onclick="rxnAnimStep('ac-1',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-ac-1">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('ac-1',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ac-1',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('ac-1',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-ac-1">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−CH₂OH · Ar−R · R−CN</div>
-              <div class="rxn-anim-label">Reactivo: tres puntos de partida distintos</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">CrO₃/H⁺ · KMnO₄ · H₂O/H⁺</div>
-              <div class="rxn-anim-label">Condición: cada ruta oxida o hidroliza hasta −COOH</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">R−COOH</div>
-              <div class="rxn-anim-label">Producto: mismo grupo funcional por tres caminos distintos</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="ac-1"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="ac-1"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-ac-1">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Preparación de Ácidos Carboxílicos — Mecanismo</span>
@@ -7982,21 +6967,21 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
             <span class="mech-dot" onclick="mechDot('ac-1',2)" title="Paso 3"></span>
           </div>
           <div class="mech-step on" id="ms-ac-1-0">
-            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="190" height="76" viewBox="0 5 190 70" style="overflow:visible;display:block;margin:0 auto" ><text x="35" y="20" text-anchor="middle" font-size="10" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">R−CH₂OH</text><text x="35" y="30" text-anchor="middle" font-size="7.5" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">C: −1</text><line x1="10" y1="38" x2="60" y2="38" stroke="var(--dimmer)" stroke-width="1.4"/><polygon points="60,38 52,34 52,42" fill="var(--dimmer)"/><text x="90" y="20" text-anchor="middle" font-size="10" style="fill:var(--c4t);font-family:'JetBrains Mono',monospace">RCHO</text><text x="90" y="30" text-anchor="middle" font-size="7.5" style="fill:var(--c4t);font-family:'JetBrains Mono',monospace">C: +1</text><line x1="65" y1="38" x2="115" y2="38" stroke="var(--dimmer)" stroke-width="1.4"/><polygon points="115,38 107,34 107,42" fill="var(--dimmer)"/><text x="150" y="20" text-anchor="middle" font-size="10" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">RCOOH</text><text x="150" y="30" text-anchor="middle" font-size="7.5" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">C: +3</text><text x="80" y="55" text-anchor="middle" font-size="8.3" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">KMnO₄ fuerte no para en el aldehído</text><text x="80" y="68" text-anchor="middle" font-size="8.5" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">CCP sí para ahí ✓</text></svg></div>
+            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="250" height="76" viewBox="0 0 250 76" style="overflow:visible;display:block;margin:0 auto"><text x="34" y="26" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">RCH₂OH</text><text x="34" y="40" text-anchor="middle" font-size="8" font-weight="400" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">C: −1</text><line x1="64" y1="22" x2="90" y2="22" stroke="var(--dimmer)" stroke-width="1.5" stroke-linecap="round"/><polygon points="96,22 88,18 88,26" fill="var(--dimmer)"/><text x="124" y="26" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c4t);font-family:'JetBrains Mono',monospace">RCHO</text><text x="124" y="40" text-anchor="middle" font-size="8" font-weight="400" style="fill:var(--c4t);font-family:'JetBrains Mono',monospace">C: +1</text><line x1="150" y1="22" x2="176" y2="22" stroke="var(--dimmer)" stroke-width="1.5" stroke-linecap="round"/><polygon points="182,22 174,18 174,26" fill="var(--dimmer)"/><text x="214" y="26" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">RCOOH</text><text x="214" y="40" text-anchor="middle" font-size="8" font-weight="400" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">C: +3</text><text x="125" y="58" text-anchor="middle" font-size="8.3" font-weight="400" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">el KMnO₄ no para en el aldehído</text><text x="125" y="71" text-anchor="middle" font-size="8.5" font-weight="400" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">el CCP sí para ahí</text></svg></div>
             <div class="mech-step-n">Paso 1 de 3 — Oxidar un alcohol 1° hasta el final</div>
             <div class="mech-step-h">CrO₃/H⁺ (oxidante fuerte) oxida alcohol 1° → aldehído → RCOOH (sobreoxidación)</div>
             <button class="speak-btn" onclick="speakStep(this,this.closest('.mech-step').querySelector('.mech-step-h').innerText)">🔊 Escuchar</button>
             <div class="mech-step-txt mx"><p class="mx-key"><span class="mx-lbl">💡 Idea clave</span>Primera ruta: oxidar un <strong>alcohol 1°</strong> con un oxidante fuerte.</p><ul class="mx-pts"><li>Con CrO₃/H⁺ (o K₂Cr₂O₇/H₂SO₄, o KMnO₄): alcohol 1° → aldehído → ácido carboxílico.</li><li>El oxidante fuerte no se detiene en el aldehído: en agua, el aldehído se hidrata (el agua se une al C=O y queda un carbono con dos −OH y un H) y de ese hidrato sale el ácido.</li><li>El O nuevo del −COOH <strong>viene del agua</strong> (del hidrato), no del oxidante.</li><li>El cromo gana los electrones: Cr(VI) (naranja) pasa a Cr(III) (verde). Ecuación: 3 R−CH₂OH + 4 CrO₃ + 12 H⁺ → 3 R−COOH + 4 Cr³⁺ + 9 H₂O.</li></ul><p class="mx-exam"><span class="mx-lbl">📝 Para el examen</span>Si quieres quedarte en el aldehído, usa <strong>CCP</strong> (clorocromato de piridinio, un oxidante suave), no CrO₃/H⁺.</p><details class="mx-more"><summary>🔍 Para saber más</summary><p>El número de oxidación del carbono sube de 2 en 2: −1 (alcohol) → +1 (aldehído) → +3 (ácido).</p></details></div>
           </div>
           <div class="mech-step" id="ms-ac-1-1">
-            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="200" height="96" viewBox="0 5 200 91" style="overflow:visible;display:block;margin:0 auto" ><line x1="45.0" y1="25.0" x2="62.32050807568878" y2="35.0" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/><line x1="62.32050807568878" y1="35.0" x2="62.32050807568878" y2="55.0" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/><line x1="62.32050807568878" y1="55.0" x2="45.0" y2="65.0" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/><line x1="45.0" y1="65.0" x2="27.679491924311225" y2="55.0" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/><line x1="27.679491924311225" y1="55.0" x2="27.67949192431123" y2="35.0" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/><line x1="27.67949192431123" y1="35.0" x2="45.0" y2="25.0" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/><circle cx="45" cy="45" r="13" fill="none" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="45.0" y1="25.0" x2="45.0" y2="11.0" stroke="var(--tx)" stroke-width="1.6" stroke-linecap="round"/><line x1="45.0" y1="11.0" x2="45.0" y2="-1.0" stroke="var(--err)" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round" opacity=".85"/><text x="45.0" y="-7.0" text-anchor="middle" font-size="8" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">R</text><line x1="90" y1="30" x2="120" y2="30" stroke="var(--dimmer)" stroke-width="1.4"/><polygon points="120,30 112,26 112,34" fill="var(--dimmer)"/><text x="105" y="20" text-anchor="middle" font-size="8" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">KMnO₄/OH⁻/Δ</text><text x="150" y="21.0" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">COOH</text><text x="90" y="88" text-anchor="middle" font-size="8.3" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">la cadena se oxida; el anillo queda intacto</text></svg></div>
+            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="230" height="112" viewBox="0 0 230 112" style="overflow:visible;display:block;margin:0 auto"><line x1="45" y1="40" x2="62.3" y2="50" stroke="var(--tx)" stroke-width="2" stroke-linecap="round"/><line x1="62.3" y1="50" x2="62.3" y2="70" stroke="var(--tx)" stroke-width="2" stroke-linecap="round"/><line x1="62.3" y1="70" x2="45" y2="80" stroke="var(--tx)" stroke-width="2" stroke-linecap="round"/><line x1="45" y1="80" x2="27.7" y2="70" stroke="var(--tx)" stroke-width="2" stroke-linecap="round"/><line x1="27.7" y1="70" x2="27.7" y2="50" stroke="var(--tx)" stroke-width="2" stroke-linecap="round"/><line x1="27.7" y1="50" x2="45" y2="40" stroke="var(--tx)" stroke-width="2" stroke-linecap="round"/><circle cx="45" cy="60" r="12" fill="none" stroke="var(--tx)" stroke-width="1.5"/><line x1="45" y1="40" x2="45" y2="26" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><text x="45" y="20" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--err);font-family:'JetBrains Mono',monospace">CH₂−R</text><text x="115" y="46" text-anchor="middle" font-size="8" font-weight="400" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">1) KMnO₄, OH⁻, Δ</text><line x1="84" y1="56" x2="140" y2="56" stroke="var(--dimmer)" stroke-width="1.5" stroke-linecap="round"/><polygon points="146,56 138,52 138,60" fill="var(--dimmer)"/><text x="115" y="71" text-anchor="middle" font-size="8" font-weight="400" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">2) H⁺</text><line x1="185" y1="40" x2="202.3" y2="50" stroke="var(--tx)" stroke-width="2" stroke-linecap="round"/><line x1="202.3" y1="50" x2="202.3" y2="70" stroke="var(--tx)" stroke-width="2" stroke-linecap="round"/><line x1="202.3" y1="70" x2="185" y2="80" stroke="var(--tx)" stroke-width="2" stroke-linecap="round"/><line x1="185" y1="80" x2="167.7" y2="70" stroke="var(--tx)" stroke-width="2" stroke-linecap="round"/><line x1="167.7" y1="70" x2="167.7" y2="50" stroke="var(--tx)" stroke-width="2" stroke-linecap="round"/><line x1="167.7" y1="50" x2="185" y2="40" stroke="var(--tx)" stroke-width="2" stroke-linecap="round"/><circle cx="185" cy="60" r="12" fill="none" stroke="var(--tx)" stroke-width="1.5"/><line x1="185" y1="40" x2="185" y2="26" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><text x="185" y="20" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">COOH</text><text x="115" y="104" text-anchor="middle" font-size="8.3" font-weight="400" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">la cadena se oxida; el anillo queda intacto</text></svg></div>
             <div class="mech-step-n">Paso 2 de 3 — Oxidando un anillo con cola</div>
             <div class="mech-step-h">KMnO₄ en medio básico (OH⁻) y con calor oxida la cadena lateral R de Ar−R hasta −COOH; el anillo aromático no se toca</div>
             <button class="speak-btn" onclick="speakStep(this,this.closest('.mech-step').querySelector('.mech-step-h').innerText)">🔊 Escuchar</button>
             <div class="mech-step-txt mx"><p class="mx-key"><span class="mx-lbl">💡 Idea clave</span>Segunda ruta: oxidar la <strong>cadena lateral</strong> de un anillo aromático con KMnO₄.</p><ul class="mx-pts"><li>El anillo aromático no se oxida.</li><li>La cadena unida al anillo se oxida hasta −COOH, sin importar su largo.</li><li>Ejemplo: tolueno (C₆H₅−CH₃) → ácido benzoico (C₆H₅−COOH).</li></ul><p class="mx-exam"><span class="mx-lbl">📝 Para el examen</span>Para que funcione, el carbono unido al anillo debe tener al menos un H.</p></div>
           </div>
           <div class="mech-step" id="ms-ac-1-2">
-            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="210" height="85" viewBox="0 5 210 75" style="overflow:visible;display:block;margin:0 auto" ><text x="15" y="42" text-anchor="start" font-size="9" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">R</text><line x1="28" y1="42" x2="50" y2="42" stroke="var(--tx)" stroke-width="1.6" stroke-linecap="round"/><line x1="54" y1="38" x2="74" y2="38" stroke="var(--tx)" stroke-width="1.5" stroke-linecap="round"/><line x1="54" y1="42" x2="74" y2="42" stroke="var(--tx)" stroke-width="1.5" stroke-linecap="round"/><line x1="54" y1="46" x2="74" y2="46" stroke="var(--tx)" stroke-width="1.5" stroke-linecap="round"/><text x="50" y="46" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--tx);font-family:'JetBrains Mono',monospace">C</text><text x="80" y="42" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c1t);font-family:'JetBrains Mono',monospace">N</text><text x="30" y="12" text-anchor="middle" font-size="9" font-weight="700" style="fill:var(--c1t);font-family:'JetBrains Mono',monospace">H₂O</text><circle cx="32.5" cy="8.8" r="1.9" fill="var(--c1t)"/><circle cx="27.5" cy="8.8" r="1.9" fill="var(--c1t)"/><path d="M30,18 Q45,21 50,36" fill="none" stroke="var(--c1t)" stroke-width="2.1" marker-end="url(#arrFull)"/><path d="M64,40 Q68,28 80,34" fill="none" stroke="var(--arr)" stroke-width="2.1" marker-end="url(#arrFull)"/><circle cx="96" cy="30" r="6" fill="none" stroke="var(--c1t)" stroke-width="1.6"/><text x="96" y="33.5" text-anchor="middle" font-size="8" font-weight="800" style="fill:var(--c1t)">-</text><text x="50" y="66" text-anchor="middle" font-size="7.8" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">H₂O ataca el C; el N⁻ se protona a NH</text><line x1="112" y1="42" x2="140" y2="42" stroke="var(--dimmer)" stroke-width="1.4" stroke-linecap="round"/><polygon points="140,42 132,38 132,46" fill="var(--dimmer)"/><text x="126" y="32" text-anchor="middle" font-size="7.8" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">H₂O/H⁺</text><text x="175" y="42" text-anchor="middle" font-size="9.5" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">RCOOH + NH₄⁺</text></svg></div>
+            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="230" height="74" viewBox="0 0 230 74" style="overflow:visible;display:block;margin:0 auto"><text x="40" y="34" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">R−C≡N</text><text x="110" y="24" text-anchor="middle" font-size="8" font-weight="400" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">2 H₂O, H⁺, Δ</text><line x1="76" y1="31" x2="138" y2="31" stroke="var(--dimmer)" stroke-width="1.5" stroke-linecap="round"/><polygon points="144,31 136,27 136,35" fill="var(--dimmer)"/><text x="184" y="34" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">RCOOH + NH₄⁺</text><text x="115" y="62" text-anchor="middle" font-size="8.3" font-weight="400" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">el C se queda con 2 O del agua; el N sale como NH₄⁺</text></svg></div>
             <div class="mech-step-n">Paso 3 de 3 — La ruta que además te alarga la cadena</div>
             <div class="mech-step-h">R−CN + 2 H₂O + H⁺ → RCOOH + NH₄⁺ (en medio básico: RCOO⁻ + NH₃) — el ácido tiene 1 C más que el R−X de partida</div>
             <button class="speak-btn" onclick="speakStep(this,this.closest('.mech-step').querySelector('.mech-step-h').innerText)">🔊 Escuchar</button>
@@ -8047,7 +7032,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         <div class="rxn-extra">
           <div class="rxn-extra-box inquiry">
             <span class="rxn-extra-ico">🔎</span>
-            <div><b>Para indagar:</b> sin importar si la cadena lateral es metilo, etilo o propilo, el KMnO₄ siempre la oxida hasta el mismo −COOH pegado al anillo. Investiga qué le pasa a los carbonos intermedios de una cadena más larga — ¿por qué no quedan como parte del producto?</div>
+            <div><b>Para indagar:</b> sin importar si la cadena lateral es metilo, etilo o propilo, el KMnO₄ siempre la oxida hasta el mismo −COOH pegado al anillo. Investiga qué les pasa a los carbonos intermedios de una cadena más larga — ¿por qué no quedan como parte del producto?</div>
           </div>
           <div class="rxn-extra-box calc">
             <span class="rxn-extra-ico">🧮</span>
@@ -8101,7 +7086,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
           • Que todos comparten el mismo carbonilo del ácido carboxílico, pero con distinto
           "grupo saliente" (L) — por eso reaccionan igual (SAcN) pero con distinta reactividad<br>
           • El orden de reactividad <strong>cloruro &gt; anhídrido &gt; éster &gt; amida</strong> —
-          repaso rápido en la pestaña Ácidos Carboxílicos<br>
+          lo repasas en esta misma pestaña<br>
           • Así se escribe: <strong>L</strong> es de <em>leaving group</em> (grupo saliente) — queda
           genérico porque puede ser Cl⁻, un carboxilato o un alcóxido, según el derivado. <strong>SAcN</strong>
           es la sigla de "sustitución nucleofílica de acilo", el mecanismo que comparten los cuatro
@@ -8138,38 +7123,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
       <div class="rxn-body" id="body-dv-0">
 
         <!-- ── STEPPER: Ésteres — Reacciones Clave ── -->
-        <div data-rxnvideo="dv-0"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-dv-0" onclick="rxnAnimStep('dv-0',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-dv-0" onclick="rxnAnimStep('dv-0',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-dv-0">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('dv-0',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('dv-0',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('dv-0',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-dv-0">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−COOR′</div>
-              <div class="rxn-anim-label">Reactivo: éster</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">NaOH (irreversible) · H⁺/H₂O (reversible) · LiAlH₄</div>
-              <div class="rxn-anim-label">Condición: tres formas distintas de romperlo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">RCOO⁻/RCOOH + R′OH · o 2 alcoholes</div>
-              <div class="rxn-anim-label">Producto: depende del reactivo que uses</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="dv-0"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="dv-0"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-dv-0">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Ésteres — Reacciones Clave</span>
@@ -8199,7 +7158,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
             <div class="mech-step-txt mx"><p class="mx-key"><span class="mx-lbl">💡 Idea clave</span><strong>Hidrólisis ácida</strong>: un éster con agua y H⁺ da ácido carboxílico + alcohol, pero es <strong>reversible</strong>.</p><ul class="mx-pts"><li>Es la esterificación de Fischer al revés: mismos pasos, en sentido contrario.</li><li>El H⁺ activa el C=O, el agua ataca, se forma el intermediario tetraédrico y sale el alcohol.</li></ul><p class="mx-exam"><span class="mx-lbl">📝 Para el examen</span>Con exceso de agua el equilibrio se desplaza hacia el ácido y el alcohol.</p></div>
           </div>
           <div class="mech-step" id="ms-dv-0-2">
-            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="190" height="82" viewBox="0 10 190 72" style="overflow:visible;display:block;margin:0 auto" ><text x="45" y="20" text-anchor="middle" font-size="10" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">RCOOR′</text><line x1="15" y1="30" x2="65" y2="30" stroke="var(--dimmer)" stroke-width="1.4"/><polygon points="65,30 57,26 57,34" fill="var(--dimmer)"/><text x="45" y="45" text-anchor="middle" font-size="8.5" style="fill:var(--c4t);font-family:'JetBrains Mono',monospace">LiAlH₄ ×2</text><text x="115" y="20" text-anchor="middle" font-size="10" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">RCH₂OH</text><text x="115" y="35" text-anchor="middle" font-size="9" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">+</text><text x="115" y="50" text-anchor="middle" font-size="10" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">R′OH</text><text x="90" y="72" text-anchor="middle" font-size="8.3" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">salen DOS alcoholes distintos</text></svg></div>
+            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="230" height="64" viewBox="0 0 230 64" style="overflow:visible;display:block;margin:0 auto"><text x="42" y="30" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">RCOOR′</text><text x="104" y="16" text-anchor="middle" font-size="8" font-weight="400" style="fill:var(--c4t);font-family:'JetBrains Mono',monospace">1) LiAlH₄</text><line x1="74" y1="26" x2="128" y2="26" stroke="var(--dimmer)" stroke-width="1.5" stroke-linecap="round"/><polygon points="134,26 126,22 126,30" fill="var(--dimmer)"/><text x="104" y="40" text-anchor="middle" font-size="8" font-weight="400" style="fill:var(--c4t);font-family:'JetBrains Mono',monospace">2) H₂O</text><text x="184" y="30" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">RCH₂OH + R′OH</text><text x="115" y="58" text-anchor="middle" font-size="8.3" font-weight="400" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">salen DOS alcoholes</text></svg></div>
             <div class="mech-step-n">Paso 3 de 3 — LiAlH₄ no deja nada del éster en pie</div>
             <div class="mech-step-h">LiAlH₄ reduce el éster hasta DOS alcoholes: R−CH₂OH y R'−OH</div>
             <button class="speak-btn" onclick="speakStep(this,this.closest('.mech-step').querySelector('.mech-step-h').innerText)">🔊 Escuchar</button>
@@ -8253,7 +7212,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         </div>
         <div class="rxn-vida">
   <span class="rxn-vida-ico">♻️</span>
-  <div><strong>¿Para qué te sirve esto?</strong> Mira la botella de gaseosa que tienes al lado: ese <strong>PET (polietilentereftalato)</strong> es un poliéster, miles de unidades de ácido tereftálico y etilenglicol amarradas por enlaces éster. Cuando el PET se recicla químicamente, se aplica la misma idea del Paso 2 a escala industrial: se rompen esos enlaces éster (con agua, metanol o glicol) para recuperar los monómeros y fabricar PET nuevo. Y los ésteres pequeños de frutas son las esencias artificiales que le dan sabor a helados y dulces.</div>
+  <div><strong>¿Para qué te sirve esto?</strong> Mira la botella de gaseosa que tienes al lado: ese <strong>PET (polietilentereftalato)</strong> es un poliéster, más de cien unidades de ácido tereftálico y etilenglicol amarradas por enlaces éster. Cuando el PET se recicla químicamente, se aplica la misma idea del Paso 2 a escala industrial: se rompen esos enlaces éster (con agua, metanol o glicol) para recuperar los monómeros y fabricar PET nuevo. Y los ésteres pequeños de frutas son las esencias artificiales que le dan sabor a helados y dulces.</div>
 </div>
         <div class="rxn-extra">
           <div class="rxn-extra-box inquiry">
@@ -8311,38 +7270,12 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
         <!-- 5 nucleófilos posibles -->
 
         <!-- ── STEPPER: Cloruros de Ácido — Mecanismo (SAcN) ── -->
-        <div data-rxnvideo="dv-1"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-dv-1" onclick="rxnAnimStep('dv-1',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-dv-1" onclick="rxnAnimStep('dv-1',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-dv-1">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('dv-1',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('dv-1',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('dv-1',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-dv-1">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−COCl + Nu:</div>
-              <div class="rxn-anim-label">Reactivo: cloruro de ácido + casi cualquier nucleófilo</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">sin catalizador — reacciona solo</div>
-              <div class="rxn-anim-label">Condición: el Cl⁻ es tan buen GS que no necesita ayuda</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">R−CO−Nu + HCl</div>
-              <div class="rxn-anim-label">Producto: ácido, éster, amida o anhídrido, según el Nu</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="dv-1"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="dv-1"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-dv-1">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Cloruros de Ácido — Mecanismo (SAcN)</span>
@@ -8358,14 +7291,14 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
             <span class="mech-dot" onclick="mechDot('dv-1',2)" title="Paso 3"></span>
           </div>
           <div class="mech-step on" id="ms-dv-1-0">
-            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="190" height="100" viewBox="0 5 190 95" style="overflow:visible;display:block;margin:0 auto" ><text x="25" y="45" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c1t);font-family:'JetBrains Mono',monospace">Nu</text><circle cx="21.8" cy="42.5" r="1.9" fill="var(--c1t)"/><circle cx="21.8" cy="47.5" r="1.9" fill="var(--c1t)"/><text x="75" y="50" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--tx);font-family:'JetBrains Mono',monospace">C</text><line x1="77.6" y1="50.0" x2="77.6" y2="26.0" stroke="var(--tx)" stroke-width="1.8" stroke-linecap="round"/><line x1="72.4" y1="50.0" x2="72.4" y2="26.0" stroke="var(--tx)" stroke-width="1.8" stroke-linecap="round"/><text x="75" y="18" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c1t);font-family:'JetBrains Mono',monospace">O</text><line x1="75" y1="50" x2="105" y2="60" stroke="var(--err)" stroke-width="1.6" stroke-linecap="round"/><text x="118" y="64" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--err);font-family:'JetBrains Mono',monospace">Cl</text><line x1="75" y1="50" x2="50" y2="64" stroke="var(--tx)" stroke-width="1.4" stroke-linecap="round"/><text x="40" y="70" text-anchor="middle" font-size="9" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">R</text><path d="M32,42 Q51.73544366254925,38.190503518528374 68,50" fill="none" stroke="var(--arr)" stroke-width="1.7" marker-end="url(#arrFull)"/><path d="M75,38 Q83.0,31.5 75,25" fill="none" stroke="var(--arr)" stroke-width="1.7" marker-end="url(#arrFull)"/><text x="90" y="92" text-anchor="middle" font-size="8.3" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">Nu ataca el C=O (δ+) → intermediario sp³</text></svg></div>
+            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="200" height="106" viewBox="0 0 200 106" style="overflow:visible;display:block;margin:0 auto"><text x="24" y="40" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--c1t);font-family:'JetBrains Mono',monospace">Nu</text><circle cx="37" cy="33.5" r="1.7" fill="var(--c1t)"/><circle cx="37" cy="38.5" r="1.7" fill="var(--c1t)"/><text x="90" y="56" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--tx);font-family:'JetBrains Mono',monospace">C</text><line x1="87.4" y1="42" x2="87.4" y2="26" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><line x1="92.6" y1="42" x2="92.6" y2="26" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><text x="90" y="20" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c1t);font-family:'JetBrains Mono',monospace">O</text><line x1="98" y1="55" x2="118" y2="63" stroke="var(--err)" stroke-width="1.7" stroke-linecap="round"/><text x="128" y="70" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--err);font-family:'JetBrains Mono',monospace">Cl</text><line x1="83" y1="56" x2="64" y2="66" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><text x="56" y="73" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">R</text><path d="M42,36 Q62,32 80,47" fill="none" stroke="var(--arr)" stroke-width="1.7" marker-end="url(#arrFull)"/><path d="M95,36 Q108,28 99,17" fill="none" stroke="var(--arr)" stroke-width="1.7" marker-end="url(#arrFull)"/><text x="100" y="98" text-anchor="middle" font-size="8.3" font-weight="400" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">Nu ataca el C=O (δ+) → intermediario sp³</text></svg></div>
             <div class="mech-step-n">Paso 1 de 3 — El nucleófilo entra sin pensarlo dos veces</div>
             <div class="mech-step-h">El Nu (H₂O, ROH, R'NH₂, RCOO⁻, NH₃) ataca el C=O del cloruro de ácido (altamente electrofílico)</div>
             <button class="speak-btn" onclick="speakStep(this,this.closest('.mech-step').querySelector('.mech-step-h').innerText)">🔊 Escuchar</button>
             <div class="mech-step-txt mx"><p class="mx-key"><span class="mx-lbl">💡 Idea clave</span>El carbono del C=O de un <strong>cloruro de ácido</strong> es muy atacable: casi cualquier nucleófilo reacciona.</p><ul class="mx-pts"><li>El Cl y el O le quitan electrones al carbono: queda muy δ+.</li><li>Nucleófilos que sirven: H₂O, alcoholes, aminas, NH₃, carboxilatos.</li><li>El nucleófilo ataca y se forma el intermediario tetraédrico.</li></ul></div>
           </div>
           <div class="mech-step" id="ms-dv-1-1">
-            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="190" height="105" viewBox="0 5 190 100" style="overflow:visible;display:block;margin:0 auto" ><text x="70" y="50" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--c4t);font-family:'JetBrains Mono',monospace">C</text><line x1="70" y1="50" x2="70" y2="28" stroke="var(--c4t)" stroke-width="1.6" stroke-linecap="round"/><text x="70" y="20" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c4t);font-family:'JetBrains Mono',monospace">O</text><circle cx="80" cy="14" r="5.5" fill="none" stroke="var(--c4t)" stroke-width="1.6"/><text x="80" y="17.5" text-anchor="middle" font-size="7.5" font-weight="800" style="fill:var(--c4t)">−</text><line x1="70" y1="50" x2="45" y2="65" stroke="var(--tx)" stroke-width="1.4" stroke-linecap="round"/><text x="35" y="72" text-anchor="middle" font-size="9" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">R</text><line x1="70" y1="50" x2="95" y2="65" stroke="var(--tx)" stroke-width="1.4" stroke-linecap="round"/><text x="105" y="72" text-anchor="middle" font-size="9" style="fill:var(--c1t);font-family:'JetBrains Mono',monospace">Nu</text><line x1="70" y1="54" x2="95" y2="68" stroke="var(--err)" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round" opacity=".85"/><text x="112" y="80" text-anchor="middle" font-size="9" style="fill:var(--err);font-family:'JetBrains Mono',monospace">Cl</text><path d="M70,25 Q81.3233031891709,16.61651594585448 95,20" fill="none" stroke="var(--arr)" stroke-width="1.6" marker-end="url(#arrFull)"/><text x="80" y="95" text-anchor="middle" font-size="8.3" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">el O⁻ empuja y expulsa Cl⁻ (mejor GS)</text></svg></div>
+            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="200" height="112" viewBox="0 0 200 112" style="overflow:visible;display:block;margin:0 auto"><text x="90" y="60" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--c4t);font-family:'JetBrains Mono',monospace">C</text><line x1="90" y1="46" x2="90" y2="30" stroke="var(--c4t)" stroke-width="1.7" stroke-linecap="round"/><text x="93" y="24" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c4t);font-family:'JetBrains Mono',monospace">O⁻</text><line x1="82" y1="56" x2="62" y2="56" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><text x="52" y="60" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c1t);font-family:'JetBrains Mono',monospace">Nu</text><line x1="87" y1="64" x2="80" y2="80" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><text x="77" y="92" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">R</text><line x1="98" y1="56" x2="120" y2="56" stroke="var(--err)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/><text x="130" y="60" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--err);font-family:'JetBrains Mono',monospace">Cl</text><path d="M80,22 Q68,34 85,40" fill="none" stroke="var(--arr)" stroke-width="1.7" marker-end="url(#arrFull)"/><path d="M109,51 Q118,36 130,45" fill="none" stroke="var(--arr)" stroke-width="1.7" marker-end="url(#arrFull)"/><text x="100" y="108" text-anchor="middle" font-size="8.3" font-weight="400" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">se rehace el C=O y sale Cl⁻</text></svg></div>
             <div class="mech-step-n">Paso 2 de 3 — Ese intermediario no dura nada</div>
             <div class="mech-step-h">El C con 4 grupos (R, O⁻, Nu, Cl) expulsa el Cl⁻ (mejor GS) restaurando el C=O</div>
             <button class="speak-btn" onclick="speakStep(this,this.closest('.mech-step').querySelector('.mech-step-h').innerText)">🔊 Escuchar</button>
@@ -8442,8 +7375,7 @@ body.fx-practice .rxn-ex .fx-rhs:not(.show){filter:blur(7px);cursor:pointer;user
           </div>
         </div>
         </div><!-- /rxn-adv-body -->
-        <div class="rxn-cond">Cl⁻ es el mejor grupo saliente de los derivados: los cloruros son los más reactivos
-Reaccionan rápidamente con agua, alcoholes, aminas, LiAlH₄ y Grignard</div>
+        <div class="rxn-cond">Cl⁻ es el mejor grupo saliente de los derivados: los cloruros son los más reactivos · Reaccionan rápidamente con agua, alcoholes, aminas, LiAlH₄ y Grignard</div>
         <div class="rxn-regla">📌 Ojo con la estequiometría de la aminólisis: hacen falta 2 NH₃, uno forma la amida y el otro neutraliza el HCl que se libera</div>
         <div class="rxn-ex-lbl">Ejemplo</div>
         <div class="rxn-ex" data-eq="CH_3⟦=O|C⟧Cl + 2NH_3 -&gt; CH_3⟦=O|C⟧«NH_2» + NH_4Cl" style="animation-delay:.05s">
@@ -8525,38 +7457,12 @@ Reaccionan rápidamente con agua, alcoholes, aminas, LiAlH₄ y Grignard</div>
           </div>
         </div>
         <!-- ── STEPPER: Amidas — Hidrólisis y Reacciones ── -->
-        <div data-rxnvideo="dv-2"></div>
-        <div class="rxn-anim-stepper">
-          <div class="mech-top">
-            <span class="mech-title-sm">🎬 Visión general — 3 pasos</span>
-            <div class="rxn-anim-nav">
-              <button class="mech-btn" id="raprev-dv-2" onclick="rxnAnimStep('dv-2',-1)" disabled>← Ant.</button>
-              <button class="mech-btn" id="ranext-dv-2" onclick="rxnAnimStep('dv-2',1)">Sig. →</button>
-            </div>
-          </div>
-          <div class="mech-dots rxn-anim-dots" id="rdots-dv-2">
-            <span class="rxn-anim-dot on" onclick="rxnAnimDot('dv-2',0)" title="Paso 1"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('dv-2',1)" title="Paso 2"></span>
-            <span class="rxn-anim-dot" onclick="rxnAnimDot('dv-2',2)" title="Paso 3"></span>
-          </div>
-          <div id="ras-dv-2">
-            <div class="rxn-anim-step on">
-              <div class="rxn-anim-vis green">R−CONH₂</div>
-              <div class="rxn-anim-label">Reactivo: amida — la más estable de los derivados</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis orange">H⁺/Δ fuerte, o LiAlH₄</div>
-              <div class="rxn-anim-label">Condición: el N dona su par al C=O y lo desactiva</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-            <div class="rxn-anim-step">
-              <div class="rxn-anim-vis blue">RCOOH + NH₄⁺ (H⁺) · RCOO⁻ + NH₃ (OH⁻)</div>
-              <div class="rxn-anim-label">Producto: hidrólisis ácida da ácido + NH₄⁺; básica da carboxilato + NH₃; LiAlH₄ da amina (único caso)</div>
-              <button class="speak-btn" onclick="speakStep(this,this.closest('.rxn-anim-step').querySelector('.rxn-anim-label').innerText)">🔊 Escuchar</button>
-            </div>
-          </div>
-        </div>
+        <div class="rxn-sec">Cómo ocurre</div>
+        <div data-rxna="dv-2"></div>
+        <details class="rx-more rx-prof"><summary>🔬 Profundización opcional · no se evalúa: el mecanismo</summary><div class="rx-more-body">
+          <p class="rx-prof-nota">Muestra con flechas cómo se mueven los electrones. Es un tema de universidad: si te interesa, míralo; no entra en las evaluaciones.</p>
+          <div data-rxnvideo="dv-2"></div>
+        </div></details>
         <div class="mech-stepper" id="mech-dv-2">
           <div class="mech-top">
             <span class="mech-title-sm">⚗️ Amidas — Hidrólisis y Reacciones</span>
@@ -8572,7 +7478,7 @@ Reaccionan rápidamente con agua, alcoholes, aminas, LiAlH₄ y Grignard</div>
             <span class="mech-dot" onclick="mechDot('dv-2',2)" title="Paso 3"></span>
           </div>
           <div class="mech-step on" id="ms-dv-2-0">
-            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 5 200 95" style="overflow:visible;display:block;margin:0 auto" ><text x="75" y="55" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--tx);font-family:'JetBrains Mono',monospace">C</text><line x1="77.6" y1="55.0" x2="77.6" y2="31.0" stroke="var(--tx)" stroke-width="1.8" stroke-linecap="round"/><line x1="72.4" y1="55.0" x2="72.4" y2="31.0" stroke="var(--tx)" stroke-width="1.8" stroke-linecap="round"/><text x="75" y="23" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c1t);font-family:'JetBrains Mono',monospace">O</text><line x1="75" y1="55" x2="105" y2="68" stroke="var(--tx)" stroke-width="1.5" stroke-linecap="round"/><text x="118" y="72" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">N</text><circle cx="121.2" cy="74.5" r="1.9" fill="var(--c3t)"/><circle cx="121.2" cy="69.5" r="1.9" fill="var(--c3t)"/><path d="M112,68 Q98.38619994508757,55.36416017571976 80,58" fill="none" stroke="var(--arr)" stroke-width="1.6" marker-end="url(#arrFull)"/><text x="75" y="25" text-anchor="middle" font-size="8" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">δ+ más chico</text><text x="90" y="92" text-anchor="middle" font-size="8.2" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">el N dona su par al C=O → menos δ+ → menos reactivo</text></svg></div>
+            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="200" height="104" viewBox="0 0 200 104" style="overflow:visible;display:block;margin:0 auto"><text x="90" y="56" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--tx);font-family:'JetBrains Mono',monospace">C</text><line x1="87.4" y1="42" x2="87.4" y2="26" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><line x1="92.6" y1="42" x2="92.6" y2="26" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><text x="90" y="20" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c1t);font-family:'JetBrains Mono',monospace">O</text><line x1="98" y1="56" x2="118" y2="64" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><text x="134" y="72" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">NH₂</text><circle cx="122" cy="57" r="1.7" fill="var(--c3t)"/><circle cx="127" cy="57" r="1.7" fill="var(--c3t)"/><line x1="83" y1="56" x2="64" y2="66" stroke="var(--tx)" stroke-width="1.7" stroke-linecap="round"/><text x="56" y="73" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">R</text><path d="M121,53 Q110,44 106,55" fill="none" stroke="var(--arr)" stroke-width="1.7" marker-end="url(#arrFull)"/><text x="52" y="46" text-anchor="middle" font-size="8" font-weight="400" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">δ+ más chico</text><text x="100" y="96" text-anchor="middle" font-size="8.3" font-weight="400" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">el N comparte su par con el C=O → menos reactivo</text></svg></div>
             <div class="mech-step-n">Paso 1 de 3 — Por qué la amida es la más tranquila de todas</div>
             <div class="mech-step-h">La amida es el menos reactivo de los derivados por resonancia N→C=O que blinda el carbono</div>
             <button class="speak-btn" onclick="speakStep(this,this.closest('.mech-step').querySelector('.mech-step-h').innerText)">🔊 Escuchar</button>
@@ -8586,16 +7492,14 @@ Reaccionan rápidamente con agua, alcoholes, aminas, LiAlH₄ y Grignard</div>
             <div class="mech-step-txt mx"><p class="mx-key"><span class="mx-lbl">💡 Idea clave</span>Para hidrolizar una amida se necesitan condiciones <strong>fuertes</strong>: ácido concentrado y calor por largo tiempo.</p><ul class="mx-pts"><li>El H⁺ se une al oxígeno del C=O: el carbono queda más atacable.</li><li>El agua ataca ese carbono.</li><li>En <strong>medio ácido</strong> el nitrógeno sale como <strong>NH₄⁺</strong> y queda el ácido carboxílico: RCONH₂ + H₃O⁺ → RCOOH + NH₄⁺.</li><li>En <strong>medio básico</strong> el OH⁻ ataca el C=O y salen el carboxilato y NH₃: RCONH₂ + OH⁻ → RCOO⁻ + NH₃ (el ácido libre solo aparece si luego se acidifica).</li></ul><details class="mx-more"><summary>🔍 Para saber más</summary><p>Para analizar proteínas en el laboratorio se hidrolizan con HCl concentrado a 110 °C durante 24 horas.</p></details></div>
           </div>
           <div class="mech-step" id="ms-dv-2-2">
-            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="180" height="68" viewBox="0 10 180 58" style="overflow:visible;display:block;margin:0 auto" ><text x="45" y="20" text-anchor="middle" font-size="10" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">RCONH₂</text><line x1="15" y1="30" x2="65" y2="30" stroke="var(--dimmer)" stroke-width="1.4"/><polygon points="65,30 57,26 57,34" fill="var(--dimmer)"/><text x="45" y="45" text-anchor="middle" font-size="8.5" style="fill:var(--c4t);font-family:'JetBrains Mono',monospace">LiAlH₄ ×4[H]</text><text x="115" y="20" text-anchor="middle" font-size="10" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">RCH₂NH₂</text><text x="90" y="58" text-anchor="middle" font-size="8.3" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">único derivado que da AMINA (C=O → CH₂)</text></svg></div>
+            <div class="mech-vis"><svg xmlns="http://www.w3.org/2000/svg" width="230" height="64" viewBox="0 0 230 64" style="overflow:visible;display:block;margin:0 auto"><text x="42" y="30" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c3t);font-family:'JetBrains Mono',monospace">RCONH₂</text><text x="104" y="16" text-anchor="middle" font-size="8" font-weight="400" style="fill:var(--c4t);font-family:'JetBrains Mono',monospace">1) LiAlH₄</text><line x1="74" y1="26" x2="128" y2="26" stroke="var(--dimmer)" stroke-width="1.5" stroke-linecap="round"/><polygon points="134,26 126,22 126,30" fill="var(--dimmer)"/><text x="104" y="40" text-anchor="middle" font-size="8" font-weight="400" style="fill:var(--c4t);font-family:'JetBrains Mono',monospace">2) H₂O</text><text x="182" y="30" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--c2t);font-family:'JetBrains Mono',monospace">RCH₂NH₂</text><text x="115" y="58" text-anchor="middle" font-size="8.3" font-weight="400" style="fill:var(--dimmer);font-family:'JetBrains Mono',monospace">único derivado que da AMINA (C=O → CH₂)</text></svg></div>
             <div class="mech-step-n">Paso 3 de 3 — El único derivado que se convierte en amina</div>
             <div class="mech-step-h">RCONH₂ + LiAlH₄ → RCH₂NH₂ (amina primaria): el C=O pasa a CH₂ porque entran 2 H⁻ al carbono</div>
             <button class="speak-btn" onclick="speakStep(this,this.closest('.mech-step').querySelector('.mech-step-h').innerText)">🔊 Escuchar</button>
             <div class="mech-step-txt mx"><p class="mx-key"><span class="mx-lbl">💡 Idea clave</span>Con <strong>LiAlH₄</strong>, la amida no da alcohol: da una <strong>amina</strong>.</p><ul class="mx-pts"><li>El C=O se convierte en CH₂.</li><li>El nitrógeno se queda unido al carbono.</li><li>Ejemplo: etanamida (CH₃CONH₂) → etilamina (CH₃CH₂NH₂).</li></ul><p class="mx-exam"><span class="mx-lbl">📝 Para el examen</span>Ruta para preparar aminas: R−COOH → R−COCl → R−CONH₂ → (LiAlH₄) → R−CH₂NH₂.</p></div>
           </div>
         </div><!-- /mech-stepper -->
-        <div class="rxn-cond">Amidas: NH₂ es mal grupo saliente → las menos reactivas de los derivados
-Hidrólisis requiere condición fuerte (H⁺ o OH⁻ + calor)
-LiAlH₄ reduce C=O de amida + N: da RCH₂NH₂ (amina primaria, no alcohol)</div>
+        <div class="rxn-cond">Amidas: NH₂ es mal grupo saliente → las menos reactivas de los derivados · La hidrólisis necesita condiciones fuertes (H⁺ u OH⁻, y calor) · Con LiAlH₄ el C=O de la amida pasa a CH₂ y el N se conserva: da RCH₂NH₂ (amina primaria, no alcohol)</div>
         <div class="rxn-regla">📌 No lo confundas: con LiAlH₄ una amida da amina (no alcohol) — el N se queda pegado y sale RCH₂NH₂</div>
         <button class="rxn-adv-toggle" onclick="toggleAdv(this)">▸ Ver mecanismo avanzado (opcional)</button>
         <div class="rxn-adv-body">
@@ -8630,7 +7534,7 @@ LiAlH₄ reduce C=O de amida + N: da RCH₂NH₂ (amina primaria, no alcohol)</d
         </div>
         <div class="rxn-vida">
   <span class="rxn-vida-ico">🇨🇴</span>
-  <div><strong>¿Para qué te sirve esto?</strong> El <strong>paracetamol (acetaminofén)</strong>, el analgésico más consumido en Colombia, es literalmente una amida: el grupo acetilo (CH₃CO−) pegado al nitrógeno del 4-aminofenol (una anilina con un −OH en el anillo). El <strong>nylon (poliamida)</strong> de las medias, la ropa deportiva y las cuerdas es una cadena de miles de enlaces amida repetidos uno tras otro. Y las <strong>proteínas</strong> de tu propio cuerpo también son poliamidas — cada enlace peptídico que las mantiene unidas es, químicamente, un enlace amida, así de estable como acabamos de ver en el Paso 1.</div>
+  <div><strong>¿Para qué te sirve esto?</strong> El <strong>paracetamol (acetaminofén)</strong>, el analgésico más consumido en Colombia, es literalmente una amida: el grupo acetilo (CH₃CO−) pegado al nitrógeno del 4-aminofenol (una anilina con un −OH en el anillo). El <strong>nylon (poliamida)</strong> de las medias, la ropa deportiva y las cuerdas es una cadena con cientos de enlaces amida repetidos uno tras otro. Y las <strong>proteínas</strong> de tu propio cuerpo también son poliamidas — cada enlace peptídico que las mantiene unidas es, químicamente, un enlace amida, así de estable como acabamos de ver en el Paso 1.</div>
 </div>
         <div class="rxn-extra">
           <div class="rxn-extra-box inquiry">
@@ -8752,7 +7656,8 @@ function actualizarConteosRxn(){
       total+=n;
       const txt=n+(n===1?' reacción':' reacciones');
       const c=btn.querySelector('.tab-count'); if(c)c.textContent=txt;
-      panel.querySelectorAll('.tipo-card-badge').forEach(b=>{
+      // con varias tarjetas de tipo (Haluros) cada una ya trae su propio número
+      if(panel.querySelectorAll('.tipo-card').length===1)panel.querySelectorAll('.tipo-card-badge').forEach(b=>{
         if(/^\d+ reacci(o|ó)n(es)?$/.test(b.textContent.trim()))b.textContent=txt;
       });
     });
@@ -9889,7 +8794,15 @@ document.addEventListener('DOMContentLoaded',()=>{
     const mech=body.querySelector(':scope > .mech-stepper, :scope > .rxn-adv-toggle');
     const exl=body.querySelector(':scope > .rxn-ex-lbl, :scope > .fx-lblrow');
     const mk=(t)=>{const d=document.createElement('div');d.className='rxn-sec';d.textContent=t;return d;};
-    if(mech&&mech.classList.contains('mech-stepper'))body.insertBefore(mk('Mecanismo paso a paso'),mech);
+    // el mecanismo paso a paso y los apuntes avanzados van dentro de «Profundización opcional»
+    const prof=body.querySelector(':scope > .rx-prof'),pb=prof&&prof.querySelector('.rx-more-body');
+    if(pb){
+      body.querySelectorAll(':scope > .mech-stepper').forEach(k=>pb.appendChild(k));
+      body.querySelectorAll(':scope > .rxn-adv-toggle').forEach(t=>{const b=t.nextElementSibling;t.remove();if(b&&b.classList.contains('rxn-adv-body')){b.classList.add('open');pb.appendChild(b);}});
+      const sig=body.querySelector(':scope > details.rx-more:not(.rx-prof)');
+      body.insertBefore(prof,sig?sig.nextSibling:(body.querySelector(':scope > .quiz-sep')||null));
+      prof.addEventListener('toggle',()=>window.dispatchEvent(new Event('resize')));
+    }
     const cond=body.querySelector(':scope > .rxn-cond');
     if(cond)body.insertBefore(mk('Condiciones y reglas'),cond);
     if(exl)body.insertBefore(mk('Ejemplos y práctica'),exl);
@@ -9959,7 +8872,12 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script src="pantalla.js?v=97"></script>
 <script src="r3d.js?v=98"></script>
 <script src="simx.js?v=98"></script>
-<script src="rxnvideo-datos.js?v=103"></script>
+<script src="rxn-anim.js?v=109"></script>
+<script src="rxna-1.js?v=109"></script>
+<script src="rxna-2.js?v=109"></script>
+<script src="rxna-3.js?v=109"></script>
+<script src="rxna-4.js?v=109"></script>
+<script src="rxnvideo-datos.js?v=109"></script>
 <script src="rxnv-a.js?v=103"></script>
 <script src="rxnv-b.js?v=103"></script>
 <script src="rxnv-c.js?v=103"></script>

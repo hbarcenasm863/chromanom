@@ -127,7 +127,7 @@ SIM.evaporacion=function(box){
   var sk='etanal',T0=0.55,Lx=22,Ly=14,N=64,P=[],g=0.12,rc=2.4;
   function iniciar(){P=[];var k=0;for(var j=0;k<N;j++)for(var i=0;i<10&&k<N;i++,k++)P.push({x:2+i*1.12+(j%2)*0.5,y:Ly-1-j*1.0,vx:gauss()*0.4,vy:gauss()*0.4});}
   iniciar();
-  var c1=fila(box);pildoras(c1,Object.keys(SUST).map(function(k){return [k,SUST[k].n];}),sk,function(k){sk=k;A.dibujar();});
+  var c1=fila(box);pildoras(c1,Object.keys(SUST).map(function(k){return [k,SUST[k].n];}),sk,function(k){sk=k;iniciar();hist=[];A.dibujar();});
   var c2=fila(box);
   deslizador(c2,'Temperatura',0.2,1.4,0.05,T0,function(x){T0=x;return x<0.4?'fría':x<0.8?'tibia':x<1.1?'caliente':'muy caliente';});
   var bR=el('button',{type:'button',class:'btn-sm'},'↺ Reiniciar');c2.appendChild(bR);bR.addEventListener('click',function(){iniciar();A.dibujar();});
@@ -149,7 +149,7 @@ SIM.evaporacion=function(box){
     var pct=Math.round(vapor/P.length*100);hist.push(pct);if(hist.length>120)hist.shift();var prom=Math.round(hist.reduce(function(a,b){return a+b;},0)/hist.length);
     ctx.fillStyle='#0d2d42';ctx.font='700 12px Outfit,sans-serif';ctx.textAlign='left';ctx.fillText('En el vapor: '+prom+' %',ox+14,oy+22);
     ctx.fillStyle='#b45309';ctx.font='11px Outfit,sans-serif';ctx.fillText('● amarillo = molécula que escapó al vapor',ox+14,oy+38);
-    msg.innerHTML='<b>'+su.n+'</b>: '+(su.hb?'las líneas punteadas son puentes de hidrógeno entre moléculas vecinas. ':'')+'a la misma temperatura, cuanto más fuerte es la atracción, <b>menos</b> moléculas escapan al vapor: hay que calentar más para hervir. Compara las cuatro sustancias a la misma temperatura.';
+    msg.innerHTML='<b>'+su.n+'</b>: '+(su.hb?'las líneas punteadas son puentes de hidrógeno entre moléculas vecinas; ':'')+'a la misma temperatura, cuanto más fuerte es la atracción, <b>menos</b> moléculas escapan al vapor: hay que calentar más para hervir. Compara las cuatro sustancias a la misma temperatura y espera unos 20 segundos en cada una.';
   }
   var A=animar(L,paso);botonPausa(A,c2);
 };
@@ -212,11 +212,11 @@ SIM.enzima=function(box){
    temperatura que tendría la Tierra sin efecto invernadero. Es un modelo
    cualitativo: muestra la tendencia, no el valor real de cada año. Con el
    vapor de agua (fijo) y CO₂ de 280 a 420 ppm se calibró para quedar cerca
-   de 13–15 °C; sin vapor ni CO₂ se equilibra cerca de −18 °C. */
-var VAPOR=22,RADIO_IR=15,VEL_INV=2.2,DIV_CO2=80;
+   de 14–16 °C; sin vapor ni CO₂ se equilibra cerca de −18 °C. */
+var TAU_VAPOR=.62,TAU_CO2=.155,VAPOR=22,VEL_INV=2.2,DIV_CO2=20;
 SIM.invernadero=function(box){
   var L=lienzo(box,0.62,'Modelo del efecto invernadero: luz solar, infrarrojo y moléculas de CO₂'),ctx=L.ctx;
-  var ppm=420,Tk=285,F=[],M=[],V=[],acc=0,acs=0,esc=0,vuelve=0,rate0=16,sol=16,RC=RADIO_IR;
+  var ppm=420,Tk=285,Tp=285,F=[],M=[],V=[],acc=0,acs=0,esc=0,vuelve=0,rate0=16,sol=16;
   for(var iv=0;iv<VAPOR;iv++)V.push({x:(iv+0.5)/VAPOR+rnd(-0.03,0.03),y:rnd(0.55,0.8),ex:0});
   function moleculas(){var n=Math.round(ppm/DIV_CO2);while(M.length<n)M.push({x:rnd(0.04,0.96),y:rnd(0.12,0.7),ex:0,a:rnd(0,PI2)});M.length=n;}
   moleculas();
@@ -234,14 +234,19 @@ SIM.invernadero=function(box){
         if(f.x<0)f.x+=W;if(f.x>W)f.x-=W;
         if(f.y>=suelo){Tk+=0.12;if(f.t==='i')vuelve++;F.splice(i,1);continue;}
         if(f.y<0&&f.vy<0){if(f.t==='i')esc++;F.splice(i,1);continue;}
-        if(f.t==='i'&&!(f.cd>0)){var todas=conVapor?M.concat(V):M;for(var j=0;j<todas.length;j++){var m=todas[j];if(Math.hypot(f.x-m.x*W,f.y-m.y*H)<RC){var a=rnd(0,PI2);f.vx=Math.cos(a)*190;f.vy=Math.sin(a)*190;f.cd=0.25;m.ex=0.4;break;}}}}
+        if(f.t==='i'){
+          /* absorción por distancia recorrida (no depende del tamaño de la pantalla ni de la rapidez del equipo) */
+          var tau=(conVapor?TAU_VAPOR:0)+TAU_CO2*Math.log(1+ppm/20)*(ppm?1:0);
+          if(Math.random()<1-Math.exp(-tau*190*k/suelo)){var gas=!conVapor?M:M.length&&Math.random()>TAU_VAPOR/tau?M:V,cer=null,dm=1e9;
+            gas.forEach(function(m){var d=Math.hypot(f.x-m.x*W,f.y-m.y*H);if(d<dm){dm=d;cer=m;}});if(cer)cer.ex=0.4;
+            var a=rnd(0,PI2);f.vx=Math.cos(a)*190;f.vy=Math.sin(a)*190;}}}
       M.forEach(function(m){if(m.ex>0)m.ex-=dt;});V.forEach(function(m){if(m.ex>0)m.ex-=dt;});
-      Tk=Math.max(200,Math.min(340,Tk));}
+      Tk=Math.max(200,Math.min(340,Tk));Tp+=(Tk-Tp)*Math.min(1,dt/6);} /* el termómetro muestra el promedio de los últimos segundos: así se ve el efecto del CO₂ y no el azar de cada fotón */
     ctx.clearRect(0,0,W,H);var gr=ctx.createLinearGradient(0,0,0,suelo);gr.addColorStop(0,'#0c4a6e');gr.addColorStop(1,'#7dd3fc');ctx.fillStyle=gr;ctx.fillRect(0,0,W,suelo);
-    var tc=Tk-273.15,cs=tc<0?'#bae6fd':tc<20?'#86efac':tc<30?'#fde047':'#fb923c';ctx.fillStyle=cs;ctx.fillRect(0,suelo,W,H-suelo);
+    var tc=Tp-273.15,cs=tc<0?'#bae6fd':tc<20?'#86efac':tc<30?'#fde047':'#fb923c';ctx.fillStyle=cs;ctx.fillRect(0,suelo,W,H-suelo);
     R3D.img(ctx,'sol',W*0.08-20,H*0.07-20,40,40);
-    M.forEach(function(m){var x=m.x*W,y=m.y*H,d=m.ex>0?Math.sin(performance.now()/30)*2.5:0;R3D.bola(ctx,x-9-d,y,6.5,'#ef4444');R3D.bola(ctx,x+9+d,y,6.5,'#ef4444');
-      R3D.bola(ctx,x,y,7,'#374151');if(m.ex>0){ctx.strokeStyle='rgba(254,202,202,.9)';ctx.beginPath();ctx.arc(x,y,13,0,PI2);ctx.stroke();}});
+    M.forEach(function(m){var x=m.x*W,y=m.y*H,d=m.ex>0?Math.sin(performance.now()/30)*2.5:0;R3D.bola(ctx,x-6-d*.6,y,4.2,'#ef4444');R3D.bola(ctx,x+6+d*.6,y,4.2,'#ef4444');
+      R3D.bola(ctx,x,y,4.8,'#374151');if(m.ex>0){ctx.strokeStyle='rgba(254,202,202,.9)';ctx.beginPath();ctx.arc(x,y,11,0,PI2);ctx.stroke();}});
     if(conVapor)V.forEach(function(m){var x=m.x*W,y=m.y*H;R3D.bola(ctx,x-6,y+4.5,4,'#ffffff');R3D.bola(ctx,x+6,y+4.5,4,'#ffffff');R3D.bola(ctx,x,y,6,'#ef4444');if(m.ex>0){ctx.strokeStyle='rgba(254,202,202,.9)';ctx.beginPath();ctx.arc(x,y,11,0,PI2);ctx.stroke();}});
     F.forEach(function(f){if(f.t==='s'){ctx.fillStyle='#fde047';ctx.fillRect(f.x-1.5,f.y-5,3,10);}else{ctx.strokeStyle='#f87171';ctx.lineWidth=2;ctx.beginPath();var ang=Math.atan2(f.vy,f.vx);for(var u=0;u<12;u++){var px=f.x-Math.cos(ang)*u,py=f.y-Math.sin(ang)*u+Math.sin(u*1.3)*2;if(u)ctx.lineTo(px,py);else ctx.moveTo(px,py);}ctx.stroke();ctx.lineWidth=1;}});
     ctx.fillStyle='rgba(255,255,255,.92)';ctx.fillRect(W-158,8,150,46);ctx.fillStyle='#0d2d42';ctx.font='800 15px Outfit,sans-serif';ctx.textAlign='left';ctx.fillText('Suelo: '+coma(tc,0)+' °C',W-150,28);
@@ -251,7 +256,7 @@ SIM.invernadero=function(box){
     var tot=esc+vuelve;msg.innerHTML='CO₂: <b>'+ppm+' ppm</b> · del infrarrojo que sale del suelo, '+(tot>20?'<b>'+Math.round(vuelve/tot*100)+' %</b> vuelve al suelo':'…')+'. '+(ppm<40&&!conVapor?'Sin ningún gas de efecto invernadero casi todo el infrarrojo escapa al espacio: el suelo se enfría hasta cerca de −18 °C, la temperatura que tendría la Tierra sin efecto invernadero.':!conVapor?'Solo con CO₂ (sin vapor de agua) el efecto es más débil. El vapor de agua es el gas de efecto invernadero más abundante; el CO₂ que agregamos refuerza el efecto.':'Cada molécula de CO₂ absorbe infrarrojo y lo reemite en cualquier dirección: con más CO₂, más calor vuelve al suelo y la temperatura de equilibrio <b>sube</b>. Espera unos segundos después de mover el control.');
   }
   var A=animar(L,paso);botonPausa(A,c1);
-  box._prueba=function(seg){for(var t=0;t<seg;t+=0.05)paso(0.05);return {T:Tk-273.15,ppm:ppm,vuelve:vuelve,esc:esc};};
+  box._prueba=function(seg){for(var t=0;t<seg;t+=0.05)paso(0.05);return {T:Tk-273.15,prom:Tp-273.15,ppm:ppm,vuelve:vuelve,esc:esc};};
 };
 
 /* ── 5. ADN: doble hélice y replicación ─────────────────────────────────
@@ -276,11 +281,11 @@ SIM.adn=function(box){
     ctx.clearRect(0,0,W,H);ctx.fillStyle='#f8fafc';ctx.fillRect(0,0,W,H);
     var nGC=sec.split('').filter(function(b){return b==='G'||b==='C';}).length,ph=sec.split('').reduce(function(s,b){return s+(b==='G'||b==='C'?3:2);},0);
     if(modo==='helice'){if(dt>0)rot+=dt*0.9;var R=H*0.3;
-      var pts=[];for(var i=0;i<n;i++){var th=i*Math.PI*2/10+rot;pts.push({x:mx+i*esp,y1:cy+R*Math.cos(th),y2:cy-R*Math.cos(th),z:Math.sin(th)});}
+      var pts=[];for(var i=0;i<n;i++){var th=i*Math.PI*2/10+rot;pts.push({x:mx+i*esp,y1:cy+R*Math.cos(th),y2:cy-R*Math.cos(th),z:-Math.sin(th)});}
       // peldaños (pares de bases) detrás → delante
       var ord=pts.map(function(p,i){return i;}).sort(function(a,b){return pts[a].z-pts[b].z;});
       /* primero lo que queda atrás, luego los peldaños y al final lo que queda adelante */
-      function hebra(k,col,delante){var tr=[];for(var t=0;t<=(n-1)*8;t++){var u=t/8,th=u*Math.PI*2/10+rot,z=(k?-1:1)*Math.sin(th);if((z>=0)===delante)tr.push([mx+u*esp,cy+(k?-1:1)*R*Math.cos(th)]);if((z>=0)!==delante||t===(n-1)*8){if(tr.length>1){if(!delante)ctx.globalAlpha=.6;R3D.tubo(ctx,tr,delante?10:7.5,col);ctx.globalAlpha=1;}tr=[];}}}
+      function hebra(k,col,delante){var tr=[];for(var t=0;t<=(n-1)*8;t++){var u=t/8,th=u*Math.PI*2/10+rot,z=(k?1:-1)*Math.sin(th);if((z>=0)===delante)tr.push([mx+u*esp,cy+(k?-1:1)*R*Math.cos(th)]);if((z>=0)!==delante||t===(n-1)*8){if(tr.length>1){if(!delante)ctx.globalAlpha=.6;R3D.tubo(ctx,tr,delante?10:7.5,col);ctx.globalAlpha=1;}tr=[];}}}
       hebra(0,'#ea580c',false);hebra(1,'#0e7490',false);
       ord.forEach(function(i){var p=pts[i],b=sec[i],c=COMP[b],ym=(p.y1+p.y2)/2,sg=p.y1<ym?1:-1;
         R3D.vara(ctx,p.x,p.y1,p.x,ym-sg*1.5,7,COLB[b]);R3D.vara(ctx,p.x,ym+sg*1.5,p.x,p.y2,7,COLB[c]);
@@ -384,7 +389,7 @@ SIM.traduccion=function(box){
     var rx=(sub==='transloca'?pP+mov:pP)+1.5*bw;
     ctx.globalAlpha=.55;R3D.img(ctx,'ribo_mayor',rx+1.5*bw-4.3*bw,ym-96,8.6*bw,94,{c:'#94a3b8'});R3D.img(ctx,'ribo_menor',rx+1.5*bw-3.9*bw,ym+16,7.8*bw,30,{c:'#94a3b8'});ctx.globalAlpha=1;
     ctx.fillStyle='#475569';ctx.font='700 10px Outfit,sans-serif';ctx.textAlign='center';ctx.fillText('ribosoma',rx+1.5*bw,ym-100);
-    if(i>0){ctx.fillText('P',pP+1.5*bw,ym-4);}ctx.fillText('A',pA+1.5*bw,ym-4);
+    if(i>0){ctx.fillText('P',pP+1.5*bw,ym-4);}ctx.fillText(i>0?'A':'P',pA+1.5*bw,ym-4);
     // ARNt
     function arnt(xc,cd,aa,y,lleno){var anti=cd.split('').map(function(b){return {A:'U',U:'A',G:'C',C:'G'}[b];}).join('');
       R3D.img(ctx,'arnt',xc-17,y-37,34,40,{c:'#fca5a5'});
@@ -408,10 +413,10 @@ SIM.traduccion=function(box){
     ctx.fillStyle='#94a3b8';ctx.font='700 11px Outfit,sans-serif';ctx.textAlign='left';ctx.fillText('CITOPLASMA',12,20);
     ctx.restore();
     var prot=cad.map(function(a){return AA3[a];}).join('–');
-    var txt={llega:i===0?'<b>2 · Inicio de la traducción:</b> el ribosoma se une al ARNm en el codón <b>AUG</b> (inicio). Llega el primer ARNt, con el anticodón <b>UAC</b>, trayendo <b>metionina (Met)</b>.':'<b>Llega un ARNt</b> al sitio A: su anticodón <b>'+cdA.split('').map(function(b){return {A:'U',U:'A',G:'C',C:'G'}[b];}).join('')+'</b> es complementario del codón <b>'+cdA+'</b>, así que trae <b>'+(AA3[aaA]||'—')+'</b>.',
+    var txt={llega:cdA.length<3?'El ribosoma llega al final del ARNm.':i===0?'<b>2 · Inicio de la traducción:</b> el ribosoma se une al ARNm en el codón <b>AUG</b> (inicio). Llega el primer ARNt, con el anticodón <b>UAC</b>, trayendo <b>metionina (Met)</b>.':'<b>Llega un ARNt</b> al sitio A: su anticodón <b>'+cdA.split('').map(function(b){return {A:'U',U:'A',G:'C',C:'G'}[b];}).join('')+'</b> es complementario del codón <b>'+cdA+'</b>, así que trae <b>'+(AA3[aaA]||'—')+'</b>.',
       enlace:'<b>Se forma el enlace peptídico:</b> el ribosoma une el −COOH del último aminoácido de la cadena con el −NH₂ del aminoácido nuevo: −CO−NH− (una amida). La cadena pasa al ARNt del sitio A.',
-      transloca:'<b>El ribosoma avanza un codón</b> (3 bases). El ARNt que quedó vacío sale y el sitio A queda libre para el siguiente.',para:'<b>Codón de parada ('+cdA+'):</b> no hay ARNt para él. Un factor de liberación suelta la cadena.'}[sub];
-    msg.innerHTML=(fin?'✅ <b>Proteína terminada:</b> '+prot+' ('+cad.length+' aminoácidos unidos por '+Math.max(0,cad.length-1)+' enlaces peptídicos). Luego la cadena se pliega y adquiere su forma 3D.':txt)+(prot&&!fin?'<br>Cadena: <b>'+prot+'</b>':'');
+      transloca:i===0?'<b>Todo listo para empezar:</b> el ARNt con Met queda en el sitio <b>P</b>. El sitio <b>A</b> está libre para el siguiente ARNt.':'<b>El ribosoma avanza un codón</b> (3 bases). El ARNt que quedó vacío sale y el sitio A queda libre para el siguiente.',para:cdA.length<3?'<b>Se acabó el ARNm</b> y no apareció un codón de parada (UAA, UAG o UGA). Agrégalo a tu secuencia.':'<b>Codón de parada ('+cdA+'):</b> no hay ARNt para él. Un factor de liberación suelta la cadena.'}[sub];
+    msg.innerHTML=(fin?'✅ <b>Proteína terminada:</b> '+prot+' ('+cad.length+' aminoácidos unidos por '+Math.max(0,cad.length-1)+(cad.length===2?' enlace peptídico':' enlaces peptídicos')+'). Luego la cadena se pliega y adquiere su forma 3D.':txt)+(prot&&!fin?'<br>Cadena: <b>'+prot+'</b>':'');
   }
   A=animar(L,paso);botonPausa(A,c2);reiniciar();
   box._prueba=function(seg){for(var s=0;s<seg;s+=0.05)paso(0.05);return {fase:fase,fin:fin,prot:cad.map(function(a){return AA3[a];}).join('-')};};
@@ -432,7 +437,7 @@ SIM.jabon=function(box){
   var c1=fila(box);
   deslizador(c1,'Jabón',0,80,5,nj,function(x){nj=x;return x+' moléculas';});
   var bA=el('button',{type:'button',class:'btn-sm prim'},'🌀 Agitar (lavar)');c1.appendChild(bA);bA.addEventListener('click',function(){agita=3;A.play();});
-  var bE=el('button',{type:'button',class:'btn-sm'},'🚿 Enjuagar');c1.appendChild(bE);bE.addEventListener('click',function(){enjuaga=2.5;A.play();});
+  var bE=el('button',{type:'button',class:'btn-sm'},'🚿 Enjuagar');c1.appendChild(bE);bE.addEventListener('click',function(){enjuaga=6;A.play();});
   var bR=el('button',{type:'button',class:'btn-sm'},'↺ Ropa sucia otra vez');c1.appendChild(bR);bR.addEventListener('click',function(){iniciar();});
   c1.querySelector('input').addEventListener('change',function(){iniciar();});
   var msg=nota(box,'');
@@ -452,7 +457,7 @@ SIM.jabon=function(box){
           if(g.x>W+g.r+20){g.fuera=true;quitada++;J=J.filter(function(j){return j.g!==g;});}}});}
     ctx.clearRect(0,0,W,H);var ga=ctx.createLinearGradient(0,0,0,tela);ga.addColorStop(0,'#e6f5fe');ga.addColorStop(1,'#bfe3f8');ctx.fillStyle=ga;ctx.fillRect(0,0,W,tela);
     if(R3D.lista('tela')){for(var tx=0,tw=(H-tela)*6.24;tx<W;tx+=tw-2)R3D.img(ctx,'tela',tx,tela,tw,H-tela);}else{ctx.fillStyle='#c4b5fd';ctx.fillRect(0,tela,W,H-tela);}ctx.fillStyle='#2e1065';ctx.font='700 11px Outfit,sans-serif';ctx.textAlign='left';ctx.fillText('tela',8,H-6);
-    G.forEach(function(g){if(g.fuera)return;if(!R3D.img(ctx,'grumo',g.x-g.r*1.05,g.y-g.r*1.07,g.r*2.1,g.r*2.15,{c:'#facc15'}))R3D.bola(ctx,g.x,g.y,g.r,'#facc15');ctx.fillStyle='#854d0e';ctx.font='700 10px Outfit,sans-serif';ctx.textAlign='center';ctx.fillText(g.suelta?'micela':'grasa',g.x,g.y+3);});
+    G.forEach(function(g){if(g.fuera)return;if(!R3D.img(ctx,'grumo',g.x-g.r*1.05,g.y-g.r*1.07,g.r*2.1,g.r*2.15,{c:'#facc15'}))R3D.bola(ctx,g.x,g.y,g.r,'#facc15');ctx.fillStyle='#854d0e';ctx.font='700 10px Outfit,sans-serif';ctx.textAlign='center';if(g.suelta){ctx.fillText('micela',g.x,g.y-2);ctx.fillText('con grasa',g.x,g.y+9);}else ctx.fillText('grasa',g.x,g.y+3);});
     J.forEach(function(j){var hx=j.x,hy=j.y,ta=j.a+Math.PI,co=[[hx,hy]];for(var u=1;u<=5;u++)co.push([hx+Math.cos(ta)*u*3.6+Math.cos(ta+Math.PI/2)*(u%2?2:-2),hy+Math.sin(ta)*u*3.6+Math.sin(ta+Math.PI/2)*(u%2?2:-2)]);R3D.tubo(ctx,co,3.4,'#475569');
       R3D.bola(ctx,hx,hy,6,'#2563eb');});
     ctx.fillStyle='#0d2d42';ctx.font='700 11px Outfit,sans-serif';ctx.textAlign='left';ctx.fillText('Grasa quitada: '+quitada+' de '+total,8,16);
@@ -464,7 +469,7 @@ SIM.jabon=function(box){
       'Las <b>colas</b> apolares del jabón se meten en la grasa y las <b>cabezas</b> iónicas quedan hacia el agua. Cuando la mancha está rodeada, <b>agita</b> para despegarla de la tela.';
   }
   var A=animar(L,paso);botonPausa(A,c1);iniciar();
-  box._prueba=function(seg,acc){if(acc==='agita')agita=3;if(acc==='enjuaga')enjuaga=2.5;for(var s=0;s<seg;s+=0.05)paso(0.05);return {quitada:quitada,total:total,pegadas:G.map(function(g){return g.pegadas;})};};
+  box._prueba=function(seg,acc){if(acc==='agita')agita=3;if(acc==='enjuaga')enjuaga=6;for(var s=0;s<seg;s+=0.05)paso(0.05);return {quitada:quitada,total:total,pegadas:G.map(function(g){return g.pegadas;})};};
 };
 
 function iniciar(){document.querySelectorAll('.sim[data-sim]').forEach(function(b){if(b.dataset.listo)return;b.dataset.listo='1';var f=SIM[b.dataset.sim];if(f)try{f(b);}catch(e){b.innerHTML='<p>No se pudo iniciar la simulación.</p>';if(window.console)console.error(e);}});}

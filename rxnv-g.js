@@ -29,7 +29,7 @@ Object.assign(window.RXNVIDEO_DATOS,{
 
 /* ───────── Cloruro de ácido + nucleófilo (adición–eliminación) (dv-1) ───────── */
 'dv-1':{
- titulo:"Cloruro de ácido + nucleófilo (adición–eliminación)",
+ titulo:"Cloruro de ácido + nucleófilo (entra el nucleófilo, sale el Cl)",
  general:{nom:"Modelo general",
   at:[{"id":"R","t":"R"},{"id":"C","t":"C"},{"id":"O1","t":"O"},{"id":"Cl","t":"Cl"},{"id":"Nu","t":"Nu"},{"id":"H","t":"H"}],
   f:[
