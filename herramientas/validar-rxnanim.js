@@ -45,7 +45,7 @@ let n=0;for(const k in D){if(pide.length&&!pide.includes(k))continue;n++;const d
     for(const x in e.b){if(!e.b[x])continue;const [a,b]=x.split('-');if(sum[a]==null||sum[b]==null)continue;tx.forEach(r=>{for(let z=.1;z<.95;z+=.1){const X=e.p[a][0]+z*(e.p[b][0]-e.p[a][0]),Y=e.p[a][1]+z*(e.p[b][1]-e.p[a][1]);if(X>r[0]&&X<r[2]&&Y>r[1]&&Y<r[3]){E(w,'el enlace '+x+' cruza el texto «'+r[4]+'»');break;}}});}
   });
   /* balance de la ecuación final */
-  const ec=(d.c[d.c.length-1].ec||'').split('→');if(ec.length===2&&!d.ecn){const lado=s=>{const m={};let q=0;s.split(/ \+ /).forEach(x=>{x=x.trim().replace(/[−=≡]/g,(c,i,s0)=>/[⁺⁻]/.test(c)?c:'-');const co=x.match(/^(\d+) ?/),f=co?+co[1]:1;x=x.replace(/^\d+ ?/,'');if(/[⁺]/.test(x))q+=f;if(/[⁻]/.test(x))q-=f;
+  const ec=(d.c[d.c.length-1].ec||'').split(/→|⇌/);if(ec.length===2&&!d.ecn){const lado=s=>{const m={};let q=0;s.split(/ \+ /).forEach(x=>{x=x.trim().replace(/[−=≡]/g,(c,i,s0)=>/[⁺⁻]/.test(c)?c:'-');const co=x.match(/^(\d+) ?/),f=co?+co[1]:1;x=x.replace(/^\d+ ?/,'');if(/[⁺]/.test(x))q+=f;if(/[⁻]/.test(x))q-=f;
       let y=x;const r=/\(([^()]*)\)([₀-₉]*)/;while(r.test(y))y=y.replace(r,(_,g,z)=>g.repeat(z?+[...z].map(c=>SUB.indexOf(c)).join(''):1));cuenta(y.replace(/[\[\]⁺⁻]/g,''),m,f);});return Object.keys(m).sort().map(x=>x+m[x]).join(' ')+' q'+q;};
     const a=lado(ec[0]),b=lado(ec[1]);if(a!==b)E(k,'la ecuación no está balanceada: '+a+' → '+b);}
   else if(ec.length!==2&&ec[0])E(k,'la ecuación necesita una flecha →');}

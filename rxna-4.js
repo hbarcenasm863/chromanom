@@ -2,7 +2,7 @@
 window.RXNANIM=window.RXNANIM||{};
 Object.assign(window.RXNANIM,{
 'ac-0':{
- tit:'Vinagre y soda: ¿qué hidrógeno se va?',tipo:'Ácido-base',
+ tit:'Vinagre y soda cáustica: ¿qué hidrógeno se va?',tipo:'Ácido-base',
  pre:{q:'El ácido etanoico (CH₃COOH) reacciona con NaOH. ¿Cuál de sus hidrógenos se va?',
   o:[['El que está unido al O.','Ese H es el ácido: el grupo −COOH lo cede con facilidad a una base como el OH⁻.'],
      ['Uno de los tres del CH₃.','Los H unidos a ese carbono no son ácidos frente al NaOH: se quedan en su sitio.'],
@@ -37,7 +37,7 @@ Object.assign(window.RXNANIM,{
   {n:'Segunda oxidación',d:'Entra otro oxígeno entre el carbono y el H que le quedaba: se forma el grupo −COOH. El CrO₃ en ácido no se detiene en el aldehído; el CCP (clorocromato de piridinio), sí.',
    t:{x2:'O'},p:{x2:[205,130],hb:[250,130]},b:{'c-hb':0,'c-x2':1,'x2-hb':1},re:{x2:'entra'},
    nom:[[128,214,'ácido :g|et:c|an:i|oico:g']],et:[[285,165,'Entra O','t']],cond:['cat','CrO₃ y H⁺',405,100]},
-  {n:'Producto',d:'Se forma ácido etanoico. El cromo pasa de Cr⁶⁺, naranja, a Cr³⁺, verde: así funcionaban los primeros alcoholímetros. En la ecuación, [O] resume el oxidante.',
+  {n:'Producto',d:'Se forma ácido etanoico. El cromo pasa de Cr(VI), naranja, a Cr(III), verde: así funcionaban los primeros alcoholímetros. En la ecuación, [O] resume el oxidante.',
    nom:[[128,205,'ácido :g|et:c|an:i|oico:g']],et:[[382,125,'El cromo cambia:','t'],[382,148,'naranja → verde']],ec:'CH₃−CH₂−OH + 2 [O] → CH₃−COOH + H₂O'}
  ]},
 'dv-0':{

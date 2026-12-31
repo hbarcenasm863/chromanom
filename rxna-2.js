@@ -60,7 +60,7 @@ Object.assign(window.RXNANIM,{
    cond:['cat','Catalizador de Lindlar\n(Pd, CaCO₃ y plomo)',364,140],et:[[364,64,'C≡C → C=C'],[364,90,'Entran dos H','t']]},
   {n:'Se detiene ahí',d:'El plomo frena al paladio: el doble enlace casi no recibe más H₂. Con níquel, platino o paladio sin envenenar seguiría hasta butano.',
    act:['c1','c2'],et:[[364,64,'Lindlar: se queda en C=C','t'],[364,90,'Ni, Pt o Pd: llega a C−C']]},
-  {n:'Producto',d:'Se forma but-2-eno cis: los dos H están del mismo lado del doble enlace. Entraron dos átomos y no salió ninguno: es una adición.',
+  {n:'Producto',d:'Se forma cis-but-2-eno: los dos H están del mismo lado del doble enlace. Entraron dos átomos y no salió ninguno: es una adición.',
    act:['ha','hb'],nom:[[145,212,'but:c|-2-en:i|o:g']],et:[[364,64,'Cis:','t'],[364,86,'los dos H del mismo lado']],ec:'CH₃−C≡C−CH₃ + H₂ → CH₃−CH=CH−CH₃'}
  ]},
 'ai-3':{
@@ -100,14 +100,14 @@ Object.assign(window.RXNANIM,{
    nom:[[338,122,'amoníaco']],et:[[368,160,'Sale H⁺ del C≡C−H','t']]},
   {n:'El triple sigue igual',d:'El C≡C no cambió: solo se movió un H⁺ del propino a la base. Por eso es una reacción ácido-base, y no una adición.',
    act:['c1','c2'],et:[[368,160,'C≡C sigue siendo triple','t']]},
-  {n:'Producto',d:'Se forma prop-1-inuro de sodio, una sal, y amoníaco. El but-2-ino no reacciona así: no tiene H en los carbonos del triple enlace.',
-   nom:[[160,205,'prop:c|-1-in:i|uro de sodio:g'],[338,122,'amoníaco']],et:[[368,160,'Solo si hay C≡C−H,\nen el extremo','t']],ec:'CH₃−C≡CH + NaNH₂ → CH₃−C≡C⁻Na⁺ + NH₃'}
+  {n:'Producto',d:'Se forma prop-1-in-1-uro de sodio, una sal, y amoníaco. El but-2-ino no reacciona así: no tiene H en los carbonos del triple enlace.',
+   nom:[[160,205,'prop:c|-1-in:i|-1-uro de sodio:g'],[338,122,'amoníaco']],et:[[368,160,'Solo si hay C≡C−H,\nen el extremo','t']],ec:'CH₃−C≡CH + NaNH₂ → CH₃−C≡C⁻Na⁺ + NH₃'}
  ]},
 'ar-0':{
  tit:'¿El benceno suma bromo o cambia un H?',tipo:'Sustitución',
  pre:{q:'El benceno reacciona con Br₂ y FeBr₃. ¿Qué pasa con los átomos del anillo?',
   o:[['Cambia un H por un Br.','El anillo se conserva: sale un H y en su lugar queda un Br.'],
-     ['Se suman los dos Br.','Eso haría un alqueno; el benceno perdería la estabilidad de su anillo.'],
+     ['Se suman los dos Br.','Eso lo hace un alqueno. Si el benceno sumara los Br, perdería la estabilidad de su anillo.'],
      ['Se rompe el anillo.','El anillo de seis carbonos es muy estable y sigue completo.']]},
  at:{v1:'',v2:'',v3:'',v4:'',v5:'',v6:'',h:'H',x:'Br',y:'Br'},
  p:{v1:[178,128],v2:[154,86],v3:[106,86],v4:[82,128],v5:[106,170],v6:[154,170],h:[226,128],x:[315,100],y:[370,100]},
@@ -161,7 +161,7 @@ Object.assign(window.RXNANIM,{
   {n:'Se forma agua',d:'El H que salió se une al OH: queda agua. Esta reacción es reversible: con más agua y calor, el SO₃H sale y vuelve el benceno.',
    act:['h','o'],nom:[[347,198,'agua']],et:[[345,70,'Reversible:','t'],[345,92,'puede devolverse']]},
   {n:'Productos',d:'Se forman ácido bencenosulfónico y agua. Un grupo entró y un átomo salió: es una sustitución. Con ácidos como este se fabrican detergentes.',
-   nom:[[130,205,'ácido :g|benceno:c|sulfónico:g'],[347,198,'agua']],et:[[345,70,'Entra SO₃H, sale H','t']],ec:'C₆H₆ + H₂SO₄ → C₆H₅−SO₃H + H₂O'}
+   nom:[[130,205,'ácido :g|benceno:c|sulfónico:g'],[347,198,'agua']],et:[[345,70,'Entra SO₃H, sale H','t']],ec:'C₆H₆ + H₂SO₄ ⇌ C₆H₅−SO₃H + H₂O'}
  ]},
 'ar-3':{
  tit:'¿Cómo ponerle un CH₃ al benceno?',tipo:'Sustitución',
@@ -194,7 +194,7 @@ Object.assign(window.RXNANIM,{
  b:{'v1-v2':1.5,'v2-v3':1.5,'v3-v4':1.5,'v4-v5':1.5,'v5-v6':1.5,'v6-v1':1.5,'v1-h':1,'c-o':2,'c-m':1,'c-x':1},ar:[['v1','v2','v3','v4','v5','v6']],
  c:[
   {n:'Reactivos',d:'Benceno y cloruro de etanoílo (o cloruro de acetilo), CH₃COCl. El AlCl₃ debilita el enlace C−Cl. Aquí se necesita bastante, porque también se une al producto.',
-   act:['h'],nom:[[130,205,'benceno:c'],[350,212,'cloruro de etanoílo']],cond:['cat','AlCl₃',438,60]},
+   act:['h'],nom:[[130,205,'benceno:c'],[350,212,'cloruro de :g|et:c|an:i|oílo:g']],cond:['cat','AlCl₃',438,60]},
   {n:'Entra C=O, sale H',d:'Se rompen los enlaces C−H del anillo y C−Cl. El grupo CH₃−C=O entra completo y ocupa el lugar del H. El H que sale se une al Cl.',
    p:{c:[230,128],o:[255,85],m:[255,171],h:[285,50],x:[337,50]},b:{'v1-h':0,'c-x':0,'v1-c':1,'h-x':1},re:{c:'entra',h:'sale'},
    cond:['cat','AlCl₃',438,60],et:[[370,130,'Entra CH₃−C=O','t'],[370,154,'Sale H','t']]},
@@ -204,7 +204,7 @@ Object.assign(window.RXNANIM,{
    nom:[[130,212,'1-fenil:r|et:c|an:i|-1-ona:g'],[376,82,'cloruro de hidrógeno']],et:[[370,130,'También se llama:','t'],[370,152,'acetofenona']],ec:'C₆H₆ + CH₃COCl → C₆H₅−CO−CH₃ + HCl'}
  ]},
 'hg-0':{
- tit:'¿Cómo pasa un halogenuro a ser alcohol?',tipo:'Sustitución',
+ tit:'¿Cómo pasa un haluro de alquilo a ser alcohol?',tipo:'Sustitución',
  pre:{q:'El bromometano, CH₃Br, reacciona con NaOH disuelto en agua. ¿Qué cambia en el carbono?',
   o:[['Sale Br y entra OH.','El OH ocupa el lugar del Br y queda un alcohol.'],
      ['Sale H y entra OH.','Los tres H siguen unidos al carbono; el enlace que se rompe es C−Br.'],
@@ -233,7 +233,7 @@ Object.assign(window.RXNANIM,{
  p:{c:[125,128],m1:[72,128],m2:[125,78],m3:[125,178],x:[180,128],o:[330,90],ha:[330,138],hb:[378,90]},
  b:{'c-m1':1,'c-m2':1,'c-m3':1,'c-x':1,'o-ha':1,'o-hb':1},
  c:[
-  {n:'Reactivos',d:'Un halogenuro y agua. Mira el carbono unido al Br: está unido a otros tres carbonos. En compuestos así, el Br sale con facilidad.',
+  {n:'Reactivos',d:'Un haluro de alquilo y agua. Mira el carbono unido al Br: está unido a otros tres carbonos. En compuestos así, el Br sale con facilidad.',
    act:['x'],nom:[[130,212,'2-bromo-2-metil:r|prop:c|an:i|o:g'],[400,125,'agua']]},
   {n:'Sale Br, entra OH',d:'Se rompen el enlace C−Br y un enlace O−H del agua. El OH queda donde estaba el Br, y el H del agua se une al Br que salió.',
    p:{o:[180,128],hb:[230,128],x:[325,175],ha:[380,175]},b:{'c-x':0,'o-ha':0,'c-o':1,'x-ha':1},re:{o:'entra',x:'sale'},
@@ -258,7 +258,7 @@ Object.assign(window.RXNANIM,{
   {n:'Salen H y Br',d:'Se rompen los enlaces C−Br y C−H de carbonos vecinos. El OH⁻ se lleva el H y forma agua. Entre los dos carbonos queda un doble enlace.',
    p:{x:[300,62],k:[360,62],hx:[150,215],o:[200,215],ha:[90,80],m1:[90,176],m4:[206,80],hb:[206,176]},b:{'c2-x':0,'c3-hx':0,'c3-c2':2,'o-hx':1},q:{o:'',x:'−'},re:{x:'sale',hx:'sale'},
    cond:['calor','Etanol\ny calor',435,60],et:[[360,140,'C−C → C=C'],[360,166,'Salen H y Br','t']]},
-  {n:'¿Por qué ahí?',d:'El H sale sobre todo del carbono vecino con menos hidrógenos: el C3 tiene dos y el C1, tres. Esa es la regla de Zaitsev. Se forma menos but-1-eno.',
+  {n:'¿Por qué ahí?',d:'El H sale sobre todo del carbono vecino con menos hidrógenos: el C3 tenía dos y el C1 tiene tres. Esa es la regla de Zaitsev. Se forma menos but-1-eno.',
    p:{hx:[330,175],o:[380,175]},act:['c3','c2'],et:[[360,100,'Regla de Zaitsev:','t'],[360,122,'sale el H del carbono\ncon menos hidrógenos']]},
   {n:'Productos',d:'Se forman but-2-eno, sobre todo en la forma trans, con los CH₃ en lados opuestos; bromuro de potasio y agua. Salieron H y Br: es una eliminación.',
    act:['m1','m4'],nom:[[148,212,'but:c|-2-en:i|o:g'],[330,92,'bromuro de potasio'],[355,205,'agua']],et:[[360,124,'Trans: los CH₃ en\nlados opuestos','t']],ec:'C₄H₉Br + KOH → CH₃−CH=CH−CH₃ + KBr + H₂O'}

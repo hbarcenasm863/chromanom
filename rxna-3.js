@@ -29,7 +29,7 @@ Object.assign(window.RXNANIM,{
  p:{m:[80,130],c:[140,130],h1:[140,82],h2:[140,178],o:[198,130],ho:[242,130],x1:[345,90],x2:[345,155]},
  b:{'m-c':1,'c-h1':1,'c-h2':1,'c-o':1,'o-ho':1},
  c:[
-  {n:'Reactivos',d:'Etanol, un alcohol primario: su carbono del OH tiene dos H. Cada [O] es un oxígeno que aporta el oxidante, CrO₃ en medio ácido.',
+  {n:'Reactivos',d:'Etanol, un alcohol primario: su carbono del OH tiene dos H. Cada [O] es un oxígeno que aporta el medio oxidante: CrO₃ en ácido.',
    act:['h1','h2'],nom:[[145,212,'et:c|an:i|ol:g']],et:[[345,190,'[O]: oxígeno\ndel oxidante','g']],cond:['nada','CrO₃ / H⁺',425,62]},
   {n:'Salen dos H',d:'Un [O] se lleva el H del OH y un H del carbono, y forma agua. El enlace C−O pasa a C=O: es etanal, un aldehído. Con CCP, un oxidante suave y sin agua, la oxidación para aquí.',
    p:{o:[168,82],h2:[168,178],x1:[350,72],h1:[322,99],ho:[378,99],x2:[350,155]},t:{x1:'O'},b:{'c-h1':0,'o-ho':0,'x1-h1':1,'x1-ho':1,'c-o':2},
@@ -73,7 +73,7 @@ Object.assign(window.RXNANIM,{
    p:{oa:[300,183],ha:[318,216],hb:[336,168],ob:[172,125],e:[228,125],f:[294,125]},b:{'c-oa':0,'hb-ob':0,'oa-hb':1,'c-ob':1},
    re:{oa:'sale',ha:'sale',hb:'sale'},cond:['calor','H₂SO₄ y calor',130,170]},
   {n:'Producto',d:'Se forma etanoato de etilo, un éster de olor frutal. Es reversible: el agua puede deshacerlo. Por eso se usa alcohol de sobra o se retira el agua.',
-   act:['c','ob'],nom:[[170,170,'et:c|an:i|oato:g| de etilo:r'],[368,195,'agua']],et:[[385,72,'Reacción reversible','k'],[170,200,'éster de olor frutal','g']],ec:'CH₃−COOH + CH₃−CH₂−OH → CH₃−COO−CH₂−CH₃ + H₂O'}
+   act:['c','ob'],nom:[[170,170,'et:c|an:i|oato:g| de etilo:r'],[368,195,'agua']],et:[[385,72,'Reacción reversible','k'],[170,200,'éster de olor frutal','g']],ec:'CH₃−COOH + CH₃−CH₂−OH ⇌ CH₃−COO−CH₂−CH₃ + H₂O'}
  ]},
 'am-0':{
  tit:'¿Por qué el ácido le quita el olor a una amina?',tipo:'Ácido-base',
@@ -105,7 +105,7 @@ Object.assign(window.RXNANIM,{
  c:[
   {n:'Reactivos',d:'Nitrobenceno y tres moléculas de hidrógeno, H₂. El grupo nitro, −NO₂, tiene dos oxígenos unidos al nitrógeno.',
    act:['o1','o2'],nom:[[110,208,'nitro:r|benceno:c'],[337,208,'hidrógeno']],cond:['cat','Pt o Pd/C',430,115]},
-  {n:'Salen O, entran H',d:'El platino es el catalizador: en su superficie se separan los H₂. Cuatro H se llevan los dos oxígenos como agua y los otros dos H se unen al nitrógeno.',
+  {n:'Salen O, entran H',d:'En la superficie del catalizador, platino (Pt) o paladio sobre carbón (Pd/C), se separan los H₂. Cuatro H se llevan los dos O como agua y los otros dos se unen al N.',
    p:{b1:[214,82],b2:[214,168],o1:[337,62],o2:[337,188],a1:[309,89],a2:[365,89],d1:[309,161],d2:[365,161]},q:{n:'',o2:''},
    b:{'n-o1':0,'n-o2':0,'a1-a2':0,'b1-b2':0,'d1-d2':0,'n-b1':1,'n-b2':1,'o1-a1':1,'o1-a2':1,'o2-d1':1,'o2-d2':1},re:{b1:'entra',b2:'entra',o1:'sale',o2:'sale'},cond:['cat','Pt o Pd/C',430,115]},
   {n:'Producto',d:'Se forma anilina, base de muchos colorantes y medicamentos. Perdió oxígeno y ganó hidrógeno: es una reducción. También se logra con estaño, Sn, y HCl, y luego NaOH.',

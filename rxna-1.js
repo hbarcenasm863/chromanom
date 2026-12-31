@@ -130,8 +130,8 @@ Object.assign(window.RXNANIM,{
  c:[
   {n:'Reactivos',d:'Eteno y bromo. El bromo está disuelto en tetracloruro de carbono, CCl₄, y se ve anaranjado. No hace falta luz ni calor.',
    act:['c1','c2'],nom:[[161,205,'et:c|en:i|o:g'],[360,114,'bromo, Br₂']],et:[[360,132,'disuelto en CCl₄','g']],tubo:[[360,175,'#f59e0b','anaranjado']]},
-  {n:'Entran dos Br',d:'Se rompen el enlace Br−Br y uno de los dos enlaces del C=C. Cada carbono recibe un Br.',
-   p:{x:[130,80],y:[192,80],h1:[82,128],h2:[130,176],h3:[240,128],h4:[192,176]},b:{'x-y':0,'c1-c2':1,'c1-x':1,'c2-y':1},re:{x:'entra',y:'entra'},
+  {n:'Entran dos Br',d:'Se rompen el enlace Br−Br y uno de los dos enlaces del C=C. Cada carbono recibe un Br, uno por cada lado.',
+   p:{x:[192,80],y:[130,176],h1:[130,80],h2:[82,128],h3:[240,128],h4:[192,176]},b:{'x-y':0,'c1-c2':1,'c2-x':1,'c1-y':1},re:{x:'entra',y:'entra'},
    et:[[360,105,'C=C → C−C'],[360,132,'Entran dos Br','t'],[360,156,'No sale nada']]},
   {n:'Producto',d:'Se forma 1,2-dibromoetano, que no tiene color. Por eso el bromo se decolora: es la señal de que puede haber un doble enlace. Es una adición.',
    nom:[[161,208,'1,2-dibromo:r|et:c|an:i|o:g']],et:[[365,150,'Prueba del bromo\npositiva','t']],tubo:[[335,88,'#f59e0b','antes'],[400,88,'#eef6fb','después']],ec:'CH₂=CH₂ + Br₂ → CH₂Br−CH₂Br'}
