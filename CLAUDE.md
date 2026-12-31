@@ -220,6 +220,11 @@ archivo y el formato (Word o PDF).
      en un libro. En el código se escribe con la notación del motor FX de
      `fx-libro.js` (`CH₃—⟦CH₃|CH⟧—CH₃`, `⟦arriba|C|abajo⟧`), o con figuras
      SVG que dibujen los enlaces.
+     **El carbonilo siempre va desplegado** (pedido por el docente, 31-12-2026): nunca CHO, COOH, COO, CO, CONH₂ ni
+     COCl condensados, tampoco en los anillos; se ve el C=O con sus dos rayas y el enlace de cada grupo. En el código
+     se puede escribir `CH₃−CH₂−CHO`: `fxCadena`, `fxAtomos` y `fxGrupo` (`fx-libro.js`) lo dibujan en todas las
+     páginas, el Juego, el Generador, los anillos y las hojas del panel docente. `window.FX_ENLACES=true` (Juego y
+     panel docente) separa además CH₃CH₂OH en CH₃—CH₂—OH. En un `<text>` de SVG hay que dibujarlo a mano.
   2. **Fórmula molecular** (C₄H₁₀, C₂H₆O…) cuando lo que importa es la
      composición y no la estructura.
   Red de seguridad: `fx-libro.js` (cargado en todas las páginas de

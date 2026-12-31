@@ -93,6 +93,17 @@ function anillo(n,o,aria){
   Object.keys(sub).forEach(function(k){
     var p=P[+k],L=Math.hypot(p[0],p[1]),ux=p[0]/L,uy=p[1]/L,e=[p[0]+ux*20,p[1]+uy*20],t=[p[0]+ux*20+ux*hw(sub[k])+ux*4,p[1]+uy*34];
     if(Math.abs(uy)>0.9)t=[p[0],p[1]+uy*40];
+    // COOH, COCl, CH₂−CH₃…: con todos sus enlaces (fxGrupo, de fx-libro.js)
+    var W=function(l){return hw(l)*2+4;},g=window.fxGrupo&&/C/.test(sub[k])?window.fxGrupo(sub[k],ux,uy,W,14,34):null;
+    if(g){
+      var x0=Math.abs(uy)>0.9?p[0]:e[0]+(ux<0?-1:1)*W(g.at[0].t)/2,y0=Math.abs(uy)>0.9?e[1]+uy*11:e[1];
+      body+=ln(p[0],p[1],e[0],e[1],INK,2);
+      g.en.forEach(function(b){var c=b.vert?g.v*11:0,xa=x0+b.x1,ya=y0+b.y1+c,xb=x0+b.x2,yb=y0+b.y2-c;
+        if(b.o===2){var ox=b.vert?2.5:0,oy=b.vert?0:2.5;body+=ln(xa-ox,ya-oy,xb-ox,yb-oy,INK,2)+ln(xa+ox,ya+oy,xb+ox,yb+oy,INK,2);}else body+=ln(xa,ya,xb,yb,INK,2);});
+      g.at.forEach(function(n){body+=tx(x0+n.x,y0+n.y,n.t,colTxt(n.t),14);
+        minX=Math.min(minX,x0+n.x-n.w/2);maxX=Math.max(maxX,x0+n.x+n.w/2);minY=Math.min(minY,y0+n.y-10);maxY=Math.max(maxY,y0+n.y+10);});
+      return;
+    }
     body+=ln(p[0],p[1],e[0],e[1],INK,2)+tx(t[0],t[1],sub[k],colTxt(sub[k]),14);
     minX=Math.min(minX,t[0]-hw(sub[k]));maxX=Math.max(maxX,t[0]+hw(sub[k]));minY=Math.min(minY,t[1]-10);maxY=Math.max(maxY,t[1]+10);
   });

@@ -958,7 +958,14 @@ function _reg(x,y,pad=6){_pts.push({x,y,pad});}
 function ln(x1,y1,x2,y2){_reg(x1,y1);_reg(x2,y2);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1a1714" stroke-width="2.2" stroke-linecap="round"/>`;}
 function dbl(x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,len=Math.sqrt(dx*dx+dy*dy)||1,ox=-dy/len*2.5,oy=dx/len*2.5;_reg(x1,y1);_reg(x2,y2);return `<line x1="${x1+ox}" y1="${y1+oy}" x2="${x2+ox}" y2="${y2+oy}" stroke="#1a1714" stroke-width="2.2" stroke-linecap="round"/><line x1="${x1-ox}" y1="${y1-oy}" x2="${x2-ox}" y2="${y2-oy}" stroke="#1a1714" stroke-width="2.2" stroke-linecap="round"/>`;}
 function tri(x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,len=Math.sqrt(dx*dx+dy*dy)||1,ox=-dy/len*3.5,oy=dx/len*3.5;_reg(x1,y1);_reg(x2,y2);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1a1714" stroke-width="2.2" stroke-linecap="round"/><line x1="${x1+ox}" y1="${y1+oy}" x2="${x2+ox}" y2="${y2+oy}" stroke="#1a1714" stroke-width="2.2" stroke-linecap="round"/><line x1="${x1-ox}" y1="${y1-oy}" x2="${x2-ox}" y2="${y2-oy}" stroke="#1a1714" stroke-width="2.2" stroke-linecap="round"/>`;}
-function atm(x,y,t){const w=t.length*6.5+10,h=18;_reg(x,y,w/2+2);return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="4" fill="white" stroke="#1a1714" stroke-width="1.2"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="9.5" fill="#1a1714">${t}</text>`;}
+// Grupo de varios átomos (COOH, CHO, OCH₃…): se dibuja con todos sus enlaces
+// (fxGrupo, de fx-libro.js); un solo átomo o grupo simple, en su recuadro.
+function atm(x,y,t){
+  const a=_pts[_pts.length-2],g=/C/.test(t)&&t.length>2&&a&&window.fxGrupo?fxGrupo(t,(x-a.x)/BL,(y-a.y)/BL,l=>l.length*6.5+10,14,BL-4):null;
+  if(!g)return _atm1(x,y,t);
+  return g.en.map(e=>(e.o===2?dbl:ln)(x+e.x1,y+e.y1,x+e.x2,y+e.y2)).join('')+g.at.map(n=>_atm1(x+n.x,y+n.y,n.t)).join('');
+}
+function _atm1(x,y,t){const w=t.length*6.5+10,h=18;_reg(x,y,w/2+2);return `<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="4" fill="white" stroke="#1a1714" stroke-width="1.2"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="9.5" fill="#1a1714">${t}</text>`;}
 function zz(x,y,n,up=true){const pts=[];for(let i=0;i<n;i++){if(i===0)pts.push({x,y});else{const prev=pts[i-1];const goUp=(i%2===1)?up:!up;pts.push({x:prev.x+BL*COS30,y:prev.y+(goUp?-BL*SIN30:BL*SIN30)});}}return pts;}
 function chain(p){let s='';for(let i=0;i<p.length-1;i++){s+=ln(p[i].x,p[i].y,p[i+1].x,p[i+1].y);_reg(p[i].x,p[i].y);}if(p.length)_reg(p[p.length-1].x,p[p.length-1].y);return s;}
 function bnzRing(cx,cy){let s='';const r=28;const v=[0,1,2,3,4,5].map(i=>({x:cx+r*Math.cos(-Math.PI/2+i*Math.PI/3),y:cy+r*Math.sin(-Math.PI/2+i*Math.PI/3)}));v.forEach((vi,i)=>{const n=v[(i+1)%6];s+=ln(vi.x,vi.y,n.x,n.y);_reg(vi.x,vi.y,3);});s+=`<circle cx="${cx}" cy="${cy}" r="13" fill="none" stroke="#1a1714" stroke-width="1.4"/>`;return s;}
@@ -3639,6 +3646,7 @@ function toggleHelp(){
 <div class="site-footer" style="text-align:center;padding:16px;font-size:.74rem;color:rgba(255,255,255,.88);background:var(--tx,#1a1714);margin-top:auto;line-height:1.6">
   <a href="https://hbarcenasm863.github.io/chromanom/" style="color:#fff;font-weight:700">ChromaNom</a> © 2026 · Harvey Barcenas Morales · Licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" style="color:#fff;text-decoration:underline">CC BY-NC 4.0</a> (uso libre sin fines comerciales, citando al autor)
 </div>
+<script src="fx-libro.js?v=102"></script>
 <script src="pwa-install.js?v=97"></script>
 <script src="text-zoom.js?v=97"></script>
 <script src="site-ui.js?v=101"></script>

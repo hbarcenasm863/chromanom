@@ -242,6 +242,15 @@ function anilloSVG(A,px){
     var t=A.s[k],p=V[k],ux=Math.cos(p[2]),uy=Math.sin(p[2]),dbl=t.charAt(0)==='=';if(dbl)t=t.slice(1);
     var x1=p[0],y1=p[1],x2=p[0]+ux*L,y2=p[1]+uy*L;
     if(dbl){var nx=-uy*2.2,ny=ux*2.2;ln(x1+nx,y1+ny,x2+nx,y2+ny);ln(x1-nx,y1-ny,x2-nx,y2-ny);}else ln(x1,y1,x2,y2);
+    // COOH, CHO, CO—NH₂…: con todos sus enlaces (fxGrupo, de fx-libro.js)
+    var AW=function(l){return anchoTexto(l,px)+px*0.25;},g=typeof fxGrupo==='function'&&/C/.test(t)&&t!=='CH₃'?fxGrupo(t,ux,uy,AW,px*0.75,px*1.75):null;
+    if(g){
+      var vert=Math.abs(ux)<0.2,x0=vert?x2:x2+(ux>0?1:-1)*AW(g.at[0].t)/2,y0=vert?y2+(uy<0?-px*0.65:px*0.6):y2;
+      g.en.forEach(function(b){var c=b.vert?g.v*px*0.6:0,xa=x0+b.x1,ya=y0+b.y1+c,xb=x0+b.x2,yb=y0+b.y2-c;
+        if(b.o===2){var ox=b.vert?2.2:0,oy=b.vert?0:2.2;ln(xa-ox,ya-oy,xb-ox,yb-oy);ln(xa+ox,ya+oy,xb+ox,yb+oy);}else ln(xa,ya,xb,yb);});
+      g.at.forEach(function(a){el.push(svgTexto(a.t,x0+a.x,y0+a.y+px*0.35,'middle',px));caja(x0+a.x-a.w/2,y0+a.y-px*0.6,x0+a.x+a.w/2,y0+a.y+px*0.6);});
+      return;
+    }
     var w=anchoTexto(t,px),anc,tx,ty;
     if(Math.abs(ux)<0.2){anc='middle';tx=x2;ty=uy<0?y2-px*0.3:y2+px*0.95;caja(tx-w/2,ty-px*0.85,tx+w/2,ty+px*0.35);}
     else{anc=ux>0?'start':'end';if(ux<0){t=alReves(t);w=anchoTexto(t,px);}tx=x2+(ux>0?1:-1)*px*0.2;ty=y2+px*0.35+(uy<-0.2?-px*0.15:uy>0.2?px*0.25:0);caja(ux>0?tx:tx-w,ty-px*0.85,ux>0?tx+w:tx,ty+px*0.35);}
@@ -760,7 +769,7 @@ function htmlEjercicio(it,num){
   if(it.k==='X')return '<div class="ej"><span class="num">'+num+'</span><div class="x-fila">'+figura(it.fig,260,110)+'<div class="x-txt"><p>'+it.texto+'</p><div class="resp">Error:<i></i></div><div class="resp">Nombre correcto:<i></i></div></div></div></div>';
   if(it.k==='Q'){var ops=barajar(it.opts,rng('q|'+it.q)),L=['A','B','C','D'];
     return '<div class="ej"><span class="num">'+num+'</span><p class="enun">'+escQ(it.q)+'</p>'+(it.fig?figura(it.fig,300,110):'')+
-      '<ol class="sq-ops'+(ops.every(function(o){return o.length<=34;})?' dos':'')+'">'+ops.map(function(o,j){return '<li><span class="let">'+L[j]+'</span> '+escQ(o)+'</li>';}).join('')+'</ol>'+cuad(2)+'</div>';}
+      '<ol class="sq-ops'+(ops.every(function(o){return o.length<=34;})?' dos':'')+'">'+ops.map(function(o,j){return '<li><span class="let">'+L[j]+'</span> <span>'+escQ(o)+'</span></li>';}).join('')+'</ol>'+cuad(2)+'</div>';}
   if(it.k==='E')return '<div class="ej"><span class="num">'+num+'</span><p class="enun">'+esc(it.q)+'</p>'+(it.fig?figura(it.fig,260,100):'')+cuad(7,'espacio')+'</div>';
   return '';
 }
@@ -830,7 +839,7 @@ function bloquesSaber(qs,r){
     /* las preguntas MDEC traen su versión con colores (q.html): el color es la parte central del método */
     var H=q.mdec&&q.html||{};
     return '<div class="sq" data-k="'+i+'"><p class="sq-ctx"><span class="num">'+(i+1)+'</span>'+(H.ctx||escQ(q.ctx))+'</p>'+fig+(q.q?'<p class="sq-q">'+(H.q||escQ(q.q))+'</p>':'')+
-      ((q.imgOps||q.opsGraf)&&SI?SI.opsImgHTML(q):'<ol class="sq-ops'+(cortas?' dos':'')+(muyCortas?' mc':'')+'">'+ops.map(function(o,j){return '<li><span class="let">'+letras[j]+'</span> '+((H.o&&H.o[o])||escQ(o))+'</li>';}).join('')+'</ol>')+
+      ((q.imgOps||q.opsGraf)&&SI?SI.opsImgHTML(q):'<ol class="sq-ops'+(cortas?' dos':'')+(muyCortas?' mc':'')+'">'+ops.map(function(o,j){return '<li><span class="let">'+letras[j]+'</span> <span>'+((H.o&&H.o[o])||escQ(o))+'</span></li>';}).join('')+'</ol>')+
       (SI&&(ofi||q.fuente)?SI.creditoHTML(q):'')+'</div>';
   });
 }

@@ -7,6 +7,22 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-31 (266) — Carbonilo desplegado en todas las estructuras y ocho preguntas a Profundización
+
+**Contexto.** El docente vio en el Juego una estructura escrita CH₃CH₂CHO y recordó su regla: enlaces completos y el carbonilo bien desplegado, no CHO. También aprobó pasar a Profundización las ocho preguntas señaladas en la sesión 265.
+
+**Estructuras.** El error estaba en los programas que dibujan, no en una sola pregunta:
+- `fx-libro.js` lee ahora las fórmulas condensadas átomo por átomo (`fxCadena`), revisa la valencia y las dibuja con el C=O y todos sus enlaces. Una fórmula molecular o una palabra no se tocan.
+- **Juego:** reactivos, productos, opciones, enunciados y explicaciones. Ya no se pierde el coeficiente («2 CH₃CHO»).
+- **Anillos** (ácido benzoico, benzaldehído, salicílico, vainillina, aspirina, paracetamol, benzamida, benzoatos…): el grupo ya no es una etiqueta «COOH» o «CHO»; se ve cada átomo. Vale para el Juego, el Generador, `fundamentos.js` y las hojas impresas. `mdec-moleculas.js` se volvió a generar.
+- **Panel docente y páginas de contenido:** la misma regla. En las opciones impresas, la fórmula ya no se separa de su frase.
+
+**Profundización (`prof:1`).** Gem-dioles, orden de reactividad de los derivados de ácido, giro del enlace sencillo, tres de Lindlar, condición de la reacción con SOCl₂ y producto de Finkelstein. Son preguntas del banco del Juego: al marcarlas dejan de salir, y **no** aparecen en el «Banco de preguntas» del panel, que solo muestra las tipo Saber.
+
+**Pruebas.** 401 preguntas con reacciones o carbonilos vistas a 390 px, sin desbordes; hojas de evaluación, taller y guía de aldehídos y ácidos; todas las páginas a 390 y 1280 px sin errores.
+
+**Pendiente.** Los esquemas pequeños dentro de los recuadros «Profundización» de `reacciones.html` son dibujos fijos y todavía tienen 23 rótulos condensados (RCHO, RCOOH, R₂CHOH…).
+
 ## 2026-12-31 (265) — «Profundización» a secas y preguntas del juego que delataban la respuesta
 
 **Contexto.** El docente pidió quitar «opcional · no se evalúa» y dejar solo «Profundización». También aprobó el nombre «prop-1-in-1-uro de sodio» (pendiente de la sesión 264) y pidió corregir las preguntas antiguas del juego en que la opción correcta era mucho más larga que las demás.

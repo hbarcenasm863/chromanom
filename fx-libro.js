@@ -96,10 +96,10 @@ const FX=(function(){
 function fxNorm(s){
   s=String(s||'').replace(/\s+/g,' ').trim().replace(/−/g,'—');
   s=s.replace(/(^|[^A-Za-z])(C(?:H[₂₃]?)?)([«‹]?)\(([^()]+)\)([»›]?)/g,(m,pre,at,o,inner,c)=>`${pre}⟦${o}${inner}${c}|${at}⟧`);
-  s=s.replace(/CHO(?![A-Za-z₀-₉])/g,'⟦=O|C⟧H');
+  s=s.replace(/CHO(?![A-Za-z₀-₉])/g,'⟦=O|C⟧—H');
   // −CHBr− / −CH(«Cl»)− condensado → halógeno (u OH) colgando del CH
   s=s.replace(/—CH([«‹]?)(Br|Cl|I|X|OH)([»›]?)(?=—)/g,'—⟦$1$2$3|CH⟧');
-  s=s.replace(/CO(?=[»›]?(?:O|Cl|NH|N|—|C|R|Nu))/g,'⟦=O|C⟧');
+  s=s.replace(/CO(?=[»›]?(?:O|Cl|NH|N|—|C|R|Nu))/g,'⟦=O|C⟧').replace(/(⟦=O\|C⟧[»›]?)(?=[«‹]?(?:O|Cl|N|C|R))/g,'$1—');
   // Un resaltado no puede cruzar un " + " (cada término es su propia caja):
   // se cierra antes y se reabre después.
   let out='',open='';
@@ -159,7 +159,110 @@ function fxCondensada(t){
   s=fxNorm(s);
   return /[()]/.test(s)?null:s;
 }
-const FX_TOKEN=/[A-Za-z0-9₀-₉−—=≡()′″⁺⁻]+/g;
+/* ── Fórmulas condensadas con todos sus enlaces ──────────────────────────
+   CH₃CH₂CHO, CH₃−COOH, −CONH₂… se leen átomo por átomo y se dibujan con el
+   carbonilo desplegado (C=O con doble raya) y con el enlace de cada grupo.
+   Solo se cambia lo que cumple la valencia (C 4, N 3, O 2, H y halógenos 1):
+   así una fórmula molecular (C₃H₇NO₂) o una palabra nunca se dañan.
+   fxCadena() devuelve la cadena para mkDevSVG; fxLinea(), la notación FX. */
+const FX_CARBONILO=/CHO(?!H)|CO(?=O|N|Cl|C|R|[−—])|[−—]CO/;
+const FX_PIEZAS=[['C₆H₅',1],['C₆H₄',2],['NO₂',1],['NH₃⁺Cl⁻',1],['NH₃⁺',1],['⁺H₃N',1],['ONH₄',1,'O⁻NH₄⁺'],['O⁻Na⁺',1],['ONa₂',1],['NHNa',1],['ONa',1,'O⁻Na⁺'],['O⁻',1],['HO',1],['H₂N',1],['OH',1],['NH₂',1],['NH',2],['Cl',1],['Br',1],['Ar',1],['R′',1],['R″',1],['R',1],['X',1],['I',1],['F',1],['N',3],['O',2],['H',1]];
+function fxCadena(t){
+  let s=String(t||'').replace(/[—–─]/g,'−').replace(/^HC(?=≡)/,'CH').replace(/^HOOC(?=−|C)/,'HO−CO'),i=0,sig=0,carb=false,imp=false,nC=0;
+  const cad=[],sub=/^[₀-₉a-z⁺⁻]/;
+  if(/^(H|Cl|Br)CN$/.test(s))return null;
+  const suelta=/^CO(OH|O⁻|OR|Cl|NH₂)$/.test(s);
+  let antes=0,desp=0;
+  if('−=≡'.includes(s[0])){antes='−=≡'.indexOf(s[0])+1;i=1;}
+  const pieza=j=>{                                   // un grupo a partir de j
+    const r=s.slice(j);let m;
+    if((m=r.match(/^C([₂-₉]|₁[₀-₉])H([₀-₉]+)(?=−?(?:CO|CHO))/))&&!r.startsWith('C₆H')){const n=x=>+x.replace(/[₀-₉]/g,c=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(c));if(n(m[2])===2*n(m[1])+1)return {nd:{tx:m[0]},v:1,l:m[0].length};}
+    if(/^CHO(?![H₀-₉])/.test(r))return {nd:{h:1,co:1},v:1,l:3};
+    if(/^CO(?![₀-₉a-z])/.test(r))return {nd:{h:0,co:1},v:2,l:2};
+    if(/^CN(?![₀-₉a-zH])/.test(r))return {nd:{h:0,cn:1},v:1,l:2};
+    if((m=r.match(/^C(H([₂₃])?)?(?![a-z₀-₉⁺⁻])/))&&!(m[0]==='C'&&/^C[HO]?[₀-₉]/.test(r))){const h=m[1]?(m[2]?'₀₁₂₃'.indexOf(m[2]):1):0;return {nd:{h},v:4-h,l:m[0].length};}
+    for(const [g,v,ver] of FX_PIEZAS)if(r.startsWith(g)&&!sub.test(r.slice(g.length)))return {nd:{tx:ver||g},v,l:g.length};
+    return null;
+  };
+  while(i<s.length){
+    if('−=≡'.includes(s[i])){if(sig)return null;sig='−=≡'.indexOf(s[i])+1;i++;if(i===s.length)desp=sig;continue;}
+    const u=cad[cad.length-1];
+    if(s[i]==='('){                                  // rama de un solo grupo
+      const f=s.indexOf(')',i);if(f<0||!u||sig||u.nd.tx)return null;
+      const d=s.slice(i+1,f);let k=i,q;[k,q]=[i+1,pieza(i+1)];
+      if(!q||q.l!==d.length||q.v!==1||q.nd.co||q.nd.cn||/^[₀-₉]/.test(s.slice(f+1)))return null;
+      u.r.push(q.nd);u.g++;i=f+1;continue;
+    }
+    const dos=u&&!sig&&u.nd.tx===undefined&&!u.nd.co&&s.slice(i).match(/^(Cl|Br|F|I)₂(?![₀-₉])/);
+    if(dos){                                          // CHBr₂, CBr₂: dos halógenos en el mismo carbono
+      if(cad.length<2&&i+dos[0].length>=s.length)return null;
+      u.r.push({tx:dos[1]});u.g++;imp=true;i+=dos[0].length;
+      if(i>=s.length){u.nd.bn=1;u.g++;cad.push({nd:{tx:dos[1]},v:1,g:1,r:[]});}else{u.r.push({tx:dos[1]});u.g++;}
+      continue;
+    }
+    const q=pieza(i);if(!q)return null;
+    if(q.nd.tx===undefined)nC++;
+    const fin=i+q.l>=s.length;
+    // grupo de una sola mano pegado a un carbono que sigue: es una rama
+    if(u&&!sig&&u.nd.tx===undefined&&!u.nd.co&&q.v===1&&q.nd.tx&&q.nd.tx!=='H'&&!fin){u.r.push(q.nd);u.g++;i+=q.l;imp=true;continue;}
+    if(q.nd.co)carb=true;
+    const n={nd:q.nd,v:q.v,g:0,r:[]};
+    if(u){const b=sig||1;if(!sig)imp=true;u.g+=b;n.g+=b;u.nd.bn=b;}
+    else if(sig)return null;
+    sig=0;cad.push(n);i+=q.l;
+  }
+  if(!cad.length||!nC)return null;
+  cad[0].g+=antes;if(desp)cad[cad.length-1].g+=desp;
+  if(suelta)cad[0].g++;
+  if(cad.some(n=>n.g!==n.v||n.r.length>2))return null;
+  return {cad,carb,imp,ramas:cad.some(n=>n.r.length),antes,desp};
+}
+function fxLinea(c){
+  const B=['','—','=','≡'],g=n=>n.tx||'C'+['','H','H₂','H₃'][n.h];
+  return B[c.antes]+c.cad.map((n,i)=>{
+    const d=n.nd;let x;
+    if(d.co)x='⟦=O|C⟧'+(d.h?'—H':'');else if(d.cn)x='C≡N';else x=n.r.length?`⟦${g(n.r[0])}|${g(d)}${n.r[1]?'|'+g(n.r[1]):''}⟧`:g(d);
+    if(!i&&!c.antes&&c.cad.length>1&&d.co&&d.h)x='H—⟦=O|C⟧';
+    return x+(i<c.cad.length-1?B[d.bn]:'');
+  }).join('')+B[c.desp];
+}
+// La misma cadena para mkDevSVG (juego y generador): C=O arriba y, en los
+// ácidos y las amidas, el −OH o el −NH₂ abajo.
+function fxAtomos(t){
+  const c=fxCadena(t);if(!c||c.antes||c.desp)return null;
+  const at=x=>x==='OH'||x==='HO'?{s:'O',h:1}:x==='NH₂'||x==='H₂N'?{s:'N',h:2}:x==='NH'?{s:'N',h:1}:{s:x,h:0};
+  const out=c.cad.map(n=>{
+    const d=n.nd,o=d.tx?at(d.tx):{h:d.h};if(d.bn)o.bn=d.bn;
+    if(d.co){o.bu=[{s:'O',h:0}];o.buBn=2;}
+    if(n.r[0])o.bd=[n.r[0].tx?at(n.r[0].tx):{h:n.r[0].h}];
+    if(n.r[1])o.bu=[n.r[1].tx?at(n.r[1].tx):{h:n.r[1].h}];
+    return o;
+  });
+  const u=c.cad[c.cad.length-1].nd;if(u.cn){out[out.length-1].bn=3;out.push({s:'N',h:0});}
+  const k=out.length;
+  if(k>1&&c.cad.length>1&&c.cad[c.cad.length-2].nd.co&&/^(OH|NH₂)$/.test(u.tx||'')&&k>2){out[k-2].bd=[out[k-1]];delete out[k-2].bn;out.pop();}
+  return out;
+}
+/* Grupo que cuelga de un anillo (COOH, CHO, CONH₂, OCOCH₃, OCH₃…), con todos
+   sus enlaces: cada átomo con su posición respecto al primero. Lo usan los
+   dibujos de anillos del Juego, el Generador, fundamentos.js y el panel docente.
+   (ux,uy): hacia dónde sale del anillo; ancho(t): ancho del rótulo. */
+function fxGrupo(t,ux,uy,ancho,sep,alto){
+  const c=fxCadena('−'+String(t).replace(/—/g,'−').replace(/C₂H₅/g,'CH₂CH₃').replace(/C₃H₇/g,'CH₂CH₂CH₃'));
+  if(!c||c.ramas||(c.cad.length<2&&!c.carb))return null;
+  const izq=ux<-.3,sg=izq?-1:1,v=uy>.2?1:-1,at=[],en=[];
+  const INV={'CH₃':'H₃C','CH₂':'H₂C','CH':'HC','OH':'HO','NH₂':'H₂N','NH':'HN','NO₂':'O₂N','C≡N':'N≡C'};
+  let x=0,w0=0;
+  c.cad.forEach((n,i)=>{
+    const d=n.nd,r=d.tx||(d.cn?'C≡N':'C'+['','H','H₂','H₃'][d.h]),l=izq?INV[r]||r:r,w=ancho(l);
+    if(i){const x0=x;x+=sg*(w0/2+sep+w/2);en.push({x1:x0+sg*w0/2,y1:0,x2:x-sg*w/2,y2:0,o:c.cad[i-1].nd.bn||1});}
+    at.push({t:l,x,y:0,w});
+    if(d.co){at.push({t:'O',x,y:v*alto,w:ancho('O')});en.push({x1:x,y1:0,x2:x,y2:v*alto,o:2,vert:1});}
+    w0=w;
+  });
+  return {at,en,v};
+}
+const FX_TOKEN=/[A-Za-z0-9₀-₉−–—=≡()′″⁺⁻]+/g;
 function fxFormulaHTML(tok){
   // Paréntesis que no son de la fórmula, como en «(CH₃−CH(CH₃)−CH₃)».
   let pre='',pos='';
@@ -170,15 +273,23 @@ function fxFormulaHTML(tok){
   while(tok.slice(-1)===')'&&n(tok,')')>n(tok,'(')){pos=')'+pos;tok=tok.slice(0,-1);}
   // solo fórmulas: un átomo con una rama entre paréntesis que empieza en
   // mayúscula o en «=» (no «C(sp³)» ni palabras con «(s)»)
+  const cond=fxCadena(tok);
+  if(cond&&(cond.carb||(window.FX_ENLACES&&(cond.imp||cond.ramas)))){
+    const f=fxLinea(cond),e=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const alto=/⟦/.test(f),abajo=cond.cad.some(n=>n.r.length>1);
+    const h=`<span class="fx-in${alto?'':' fx-pl0'}${abajo?' fx-dn':''}"><span class="fx-sr">${e(tok)}</span><span aria-hidden="true">${FX.mol(f)}</span></span>`;
+    return pre||pos?`<span style="white-space:nowrap">${e(pre)}${h}${e(pos)}</span>`:h;
+  }
   if(!/(?:[CN](?:H[₂₃]?)?\((?:[A-Z=]|R)|^\([A-Z][^()]*\)[₂₃₄][CNO]|\(CH₂\)[₂-₉])/.test(tok))return null;
   const f=fxCondensada(tok);if(f==null)return null;
   const e=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const abajo=/⟦[^⟧|]*\|[^⟧|]*\|[^⟧]+⟧/.test(f);
   return e(pre)+`<span class="fx-in${abajo?' fx-dn':''}"><span class="fx-sr">${e(tok)}</span><span aria-hidden="true">${FX.mol(f)}</span></span>`+e(pos);
 }
+const fxHay=s=>s.indexOf('(')>=0||FX_CARBONILO.test(s)||(window.FX_ENLACES&&/[CH₂₃₅]|R/.test(s));
 // Texto plano → HTML con las fórmulas dibujadas (null si no había ninguna).
 function fxTexto(s){
-  s=String(s==null?'':s);if(s.indexOf('(')<0)return null;
+  s=String(s==null?'':s);if(!fxHay(s))return null;
   const e=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   let out='',last=0,m,hay=false;FX_TOKEN.lastIndex=0;
   while((m=FX_TOKEN.exec(s))){const h=fxFormulaHTML(m[0]);if(h==null)continue;hay=true;out+=e(s.slice(last,m.index))+h;last=m.index+m[0].length;}
@@ -192,12 +303,14 @@ function fxAuto(raiz){
   else if(raiz.nodeType===1){
     if(raiz.closest&&raiz.closest(FX_NO_TOCAR))return;
     const w=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT);let k;
-    while((k=w.nextNode()))if(k.nodeValue.indexOf('(')>=0)nodos.push(k);
+    while((k=w.nextNode()))if(fxHay(k.nodeValue))nodos.push(k);
   }
   nodos.forEach(k=>{
     const p=k.parentElement;if(!p||p.closest(FX_NO_TOCAR))return;
     const h=fxTexto(k.nodeValue);if(h==null)return;
-    const t=document.createElement('template');t.innerHTML=h;k.replaceWith(t.content);
+    const t=document.createElement('template');
+    // en una caja flexible, la frase con su fórmula va junta en un solo <span>
+    t.innerHTML=/flex|grid/.test(getComputedStyle(p).display)?`<span>${h}</span>`:h;k.replaceWith(t.content);
   });
 }
 (function(){
@@ -205,6 +318,7 @@ function fxAuto(raiz){
   const css=document.createElement('style');
   css.textContent='.fx-in{display:inline-block;white-space:nowrap;padding-top:1.25em;line-height:1.2;vertical-align:baseline;text-indent:0}'+
     '.fx-in.fx-dn{padding-bottom:1.4em}'+
+    '.fx-in.fx-pl0{padding-top:0}'+
     '.fx-in sub,.fx-in sup{font-size:.7em;line-height:0;position:relative;vertical-align:baseline}.fx-in sub{top:.28em}.fx-in sup{top:-.45em}'+
     '.fx-in .fx-st{position:relative;display:inline-block}'+
     '.fx-in .fx-bu,.fx-in .fx-bl{position:absolute;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}'+

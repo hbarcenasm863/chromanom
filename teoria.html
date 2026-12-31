@@ -755,7 +755,7 @@ header{padding:18px 0 14px;border-bottom:2px solid var(--brd);margin-bottom:20px
 <div class="slbl" style="margin-top:8px">El algoritmo de 5 pasos</div>
 <div class="rule-card"><div class="rule-n">1</div><div class="rule-body"><strong>Identificar el grupo funcional principal (④)</strong><p>El que aparece más arriba en la tabla de jerarquía (IUPAC) determina el sufijo y la numeración. Si no hay grupo funcional → hidrocarburo (alcano, alqueno o alquino). Por eso el nombre se <strong>resuelve</strong> empezando por ④, aunque se <strong>escribe</strong> en el orden ①②③④.</p></div></div>
 <div class="rule-card"><div class="rule-n">2</div><div class="rule-body"><strong>Determinar la cadena principal (②)</strong><p>La más larga que contenga el grupo funcional. Si dos cadenas empatan en longitud, gana la que tenga más enlaces múltiples (dobles o triples) y, si empatan, la de más dobles; si siguen empatadas, la que tenga más sustituyentes (IUPAC 2013). Criterios completos A0–A6 en <a href="#desempate">Reglas de desempate</a>.</p></div></div>
-<div class="rule-card"><div class="rule-n">3</div><div class="rule-body"><strong>Numerar la cadena</strong><p>Se empieza por el extremo que dé el número más bajo, en este orden de prioridad: 1) al grupo funcional (④); 2) si empata, a los dobles y triples enlaces (③; si vuelven a empatar, el doble gana); 3) si empata, a los sustituyentes (①); 4) si todavía empata, al sustituyente que va primero en orden alfabético (criterios B1–B4, <a href="#desempate">ver desempate</a>). En cadenas abiertas, COOH y CHO siempre son C1. IUPAC: localizador inmediatamente antes del sufijo: <strong>butan-2-ol</strong> (nombre tradicional: 2-butanol).</p></div></div>
+<div class="rule-card"><div class="rule-n">3</div><div class="rule-body"><strong>Numerar la cadena</strong><p>Se empieza por el extremo que dé el número más bajo, en este orden de prioridad: 1) al grupo funcional (④); 2) si empata, a los dobles y triples enlaces (③; si vuelven a empatar, el doble gana); 3) si empata, a los sustituyentes (①); 4) si todavía empata, al sustituyente que va primero en orden alfabético (criterios B1–B4, <a href="#desempate">ver desempate</a>). En cadenas abiertas, −COOH y −CHO siempre son C1. IUPAC: localizador inmediatamente antes del sufijo: <strong>butan-2-ol</strong> (nombre tradicional: 2-butanol).</p></div></div>
 <div class="rule-card"><div class="rule-n">4</div><div class="rule-body"><strong>Identificar sustituyentes (①) e insaturaciones (③)</strong><p>Sustituyentes en orden <strong>alfabético</strong>. Los prefijos di-, tri-, tetra- no cuentan para el orden. Dobles + triples = eninos: primero los dobles (-en), luego los triples (-ino).</p></div></div>
 <div class="rule-card"><div class="rule-n">5</div><div class="rule-body"><strong>Construir el nombre</strong><p>Sustituyentes (alfabético) + prefijo de cadena + insaturaciones + sufijo del grupo funcional, en ese orden y sin espacios. Excepción: en ácidos, ésteres y haluros de ácido una palabra va aparte (<em>ácido</em> etanoico y <em>cloruro de</em> etanoílo, parte de ④; etanoato <em>de metilo</em>, parte ①).</p></div></div>
 
@@ -991,7 +991,7 @@ header{padding:18px 0 14px;border-bottom:2px solid var(--brd);margin-bottom:20px
   <div class="rule-n">B1</div>
   <div class="rule-body">
     <strong>Menor localizador al grupo funcional principal</strong>
-    <p>El grupo funcional de mayor prioridad (COOH, CHO, C=O de cetona, OH, NH₂…) debe recibir el menor localizador posible. En cadenas abiertas, los ácidos carboxílicos y aldehídos siempre son C1; esto resuelve el desempate automáticamente en esos casos.</p>
+    <p>El grupo funcional de mayor prioridad (−COOH, −CHO, C=O de cetona, OH, NH₂…) debe recibir el menor localizador posible. En cadenas abiertas, los ácidos carboxílicos y aldehídos siempre son C1; esto resuelve el desempate automáticamente en esos casos.</p>
   </div>
 </div>
 
@@ -1574,7 +1574,7 @@ const PD={
        ops:['4C → but-','5C → pent-','6C → hex-','7C → hept-'],
        resp:'5C → pent-',parte:'c',
        fb:'La cadena C1(−OH)−C2−C3−C4−C5 tiene <strong>5 C</strong> y recoge las dos ramas. El etilo y el metilo son sustituyentes → <strong>pent-</strong>.'},
-      {n:3,titulo:'Paso 3 — Numeración',expl:'Numera desde el extremo que dé el menor localizador al grupo funcional. En cadenas abiertas, COOH y CHO siempre son C1.',
+      {n:3,titulo:'Paso 3 — Numeración',expl:'Numera desde el extremo que dé el menor localizador al grupo funcional. En cadenas abiertas, −COOH y −CHO siempre son C1.',
        q:'¿En qué posición queda el −OH al numerar correctamente?',tipo:'mc',
        ops:['C1 (desde el extremo con −OH)','C2','C3','C5'],
        resp:'C1 (desde el extremo con −OH)',parte:'g',
@@ -2296,7 +2296,7 @@ function cpEstados(){
 <!-- CP-FIN -->
 <script src="pwa-install.js?v=97"></script>
 <script src="text-zoom.js?v=97"></script>
-<script src="fx-libro.js?v=97"></script>
+<script src="fx-libro.js?v=102"></script>
 <script src="site-ui.js?v=101"></script>
 <script src="calidad.js?v=97"></script>
 <script src="narracion.js?v=97"></script>
