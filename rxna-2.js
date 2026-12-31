@@ -185,7 +185,7 @@ Object.assign(window.RXNANIM,{
  ]},
 'ar-4':{
  tit:'¿Cómo se une un grupo C=O al benceno?',tipo:'Sustitución',
- pre:{q:'El benceno reacciona con cloruro de acetilo, CH₃COCl, y AlCl₃. ¿Qué clase de compuesto se forma?',
+ pre:{q:'El benceno reacciona con cloruro de etanoílo, CH₃COCl, y AlCl₃. ¿Qué clase de compuesto se forma?',
   o:[['Una cetona.','El C=O queda entre dos carbonos: el del anillo y el del CH₃.'],
      ['Un aldehído.','En un aldehído el C=O tiene un H, y aquí tiene un carbono a cada lado.'],
      ['Un ácido.','Un ácido tiene −COOH, y aquí el C=O no queda unido a un OH.']]},
@@ -193,8 +193,8 @@ Object.assign(window.RXNANIM,{
  p:{v1:[178,128],v2:[154,86],v3:[106,86],v4:[82,128],v5:[106,170],v6:[154,170],h:[226,128],c:[335,150],o:[335,100],m:[285,185],x:[388,150]},
  b:{'v1-v2':1.5,'v2-v3':1.5,'v3-v4':1.5,'v4-v5':1.5,'v5-v6':1.5,'v6-v1':1.5,'v1-h':1,'c-o':2,'c-m':1,'c-x':1},ar:[['v1','v2','v3','v4','v5','v6']],
  c:[
-  {n:'Reactivos',d:'Benceno y cloruro de acetilo, CH₃COCl. El AlCl₃ debilita el enlace C−Cl. Aquí se necesita bastante, porque también se une al producto.',
-   act:['h'],nom:[[130,205,'benceno:c'],[350,212,'cloruro de acetilo']],cond:['cat','AlCl₃',438,60]},
+  {n:'Reactivos',d:'Benceno y cloruro de etanoílo (o cloruro de acetilo), CH₃COCl. El AlCl₃ debilita el enlace C−Cl. Aquí se necesita bastante, porque también se une al producto.',
+   act:['h'],nom:[[130,205,'benceno:c'],[350,212,'cloruro de etanoílo']],cond:['cat','AlCl₃',438,60]},
   {n:'Entra C=O, sale H',d:'Se rompen los enlaces C−H del anillo y C−Cl. El grupo CH₃−C=O entra completo y ocupa el lugar del H. El H que sale se une al Cl.',
    p:{c:[230,128],o:[255,85],m:[255,171],h:[285,50],x:[337,50]},b:{'v1-h':0,'c-x':0,'v1-c':1,'h-x':1},re:{c:'entra',h:'sale'},
    cond:['cat','AlCl₃',438,60],et:[[370,130,'Entra CH₃−C=O','t'],[370,154,'Sale H','t']]},

@@ -19,7 +19,7 @@
 (function(){
 'use strict';
 var W=480,H=270,F=20,AZ='#1d4ed8',RJ='#c81e1e',TX='#0d2d42',GR='#475569';
-var TIPO={'Adición':'#166534','Sustitución':'#1d4ed8','Eliminación':'#9f1239','Oxidación':'#9a3412','Reducción':'#5b21b6','Ácido-base':'#9f1239','Condensación':'#0f5e73','Hidrólisis':'#1e40af','Polimerización':'#5b21b6'};
+var TIPO={'Adición':'#4d6b0a','Sustitución':'#1d4ed8','Eliminación':'#9f1239','Oxidación':'#9a3412','Reducción':'#5b21b6','Ácido-base':'#9f1239','Condensación':'#0f5e73','Hidrólisis':'#1e40af','Polimerización':'#5b21b6'};
 var MD={r:'#0e7490',c:'#14532d',i:'#92400e',g:'#9a4a78'};
 var CO={H:'#475569',C:TX,O:'#c81e1e',N:'#1d4ed8',Cl:'#15803d',Br:'#9a3412',I:'#6d28d9',S:'#854d0e',Na:'#6d28d9',K:'#6d28d9',Mg:'#3f6212'};
 var css='.ra{border:1.5px solid #cbd5e1;border-radius:14px;background:#fff;color:#0d2d42;margin:14px 0;padding:12px}'
