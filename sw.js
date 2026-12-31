@@ -3,7 +3,7 @@
 // JS y CSS: red primero. Íconos y fuentes: stale-while-revalidate (rápido y se
 // autoactualiza en segundo plano). Todo funciona offline como respaldo.
 
-const CACHE = 'chromanom-v169';
+const CACHE = 'chromanom-v170';
 const FONT_CACHE = 'chromanom-fonts-v1';
 
 const ASSETS = [

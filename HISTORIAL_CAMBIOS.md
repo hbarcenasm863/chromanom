@@ -7,6 +7,24 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-31 (265) — «Profundización» a secas y preguntas del juego que delataban la respuesta
+
+**Contexto.** El docente pidió quitar «opcional · no se evalúa» y dejar solo «Profundización». También aprobó el nombre «prop-1-in-1-uro de sodio» (pendiente de la sesión 264) y pidió corregir las preguntas antiguas del juego en que la opción correcta era mucho más larga que las demás.
+
+**Reacciones.** Los 43 recuadros, el glosario y la leyenda dicen solo «Profundización». Siguen cerrados, y las preguntas con `prof:1` siguen sin salir al azar en el juego, los laberintos y las evaluaciones.
+
+**Juego** (`juego.html`, `fundamentos.js`, `temas-11.js`, `temas-extra.js`).
+- 165 preguntas con las opciones reescritas: la correcta ya no supera por 12 o más caracteres a la opción equivocada más larga. Lo que se quitó de la opción (nombres de productos y reactivos, pKa) quedó en la explicación.
+- La pregunta «ácido pícrico y TNT» no tenía ninguna opción igual a la clave: siempre se marcaba mal. Corregida.
+- La pregunta del CCP mostraba la respuesta en la ecuación; ahora pide el reactivo que falta. La reducción del nitrobenceno dice 3 H₂.
+- La pregunta del dodecano tenía tres opciones; ahora tiene cuatro.
+
+**Auditoría.** Dos agentes expertos independientes, uno en química orgánica y otro en evaluación Icfes, revisaron las 165; se aplicaron 177 cambios en 84 preguntas. Lo principal: el metilmercurio se acumula porque se une a las proteínas (no por ser soluble en grasas); pKa del alcano cerca de 50 (44 es del alqueno); «dos ésteres» también podía ser correcta en la transesterificación; distractores absurdos cambiados por errores reales de los estudiantes; y cinco explicaciones que usaban lenguaje de mecanismos.
+
+**Pruebas.** Las 165 se jugaron en un navegador con tamaño de celular; todas las páginas se abrieron a 390 y 1280 px sin errores.
+
+**Pendiente.** El experto en Icfes señala ocho preguntas que quizá van más allá de lo básico de 11.° (gem-dioles, orden de reactividad de los derivados de ácido, giro del enlace sencillo, catalizador de Lindlar, SOCl₂ y Finkelstein): el docente decide si pasan a `prof:1`.
+
 ## 2026-12-31 (264) — Auditoría completa, reacciones sin mecanismos y animaciones nuevas
 
 **Contexto.** El docente pidió una auditoría química, biológica, didáctica y de redacción de los tres sitios, sobre todo de las reacciones orgánicas, sus animaciones y sus conceptos. Pidió no usar mecanismos (es bachillerato), tener siempre en cuenta el MDEC y los principios de Mayer, y rediseñar las animaciones al estilo de los videos. Decidió que los mecanismos queden como **Profundización opcional**, cerrada y no evaluada. En 11.° se nombran las enzimas, catalizadores y reactivos concretos y se explica qué hacen.

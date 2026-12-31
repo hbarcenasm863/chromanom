@@ -79,7 +79,7 @@ se explica qué hacen. Simplificar no es quitar el término ni crear errores con
 Decidido por el docente (29-12-2026), por ser un sitio de bachillerato. El texto principal, las animaciones, las
 guías y las preguntas explican solo **qué entra, qué sale, qué enlace se rompe y cuál se forma**. Los mecanismos
 (SN1, SN2, E1, E2, carbocatión, electrófilo, nucleófilo, radicales, flechas de electrones) van en
-`<details class="rx-more rx-prof">` cerrado, con el título «Profundización opcional · no se evalúa».
+`<details class="rx-more rx-prof">` cerrado, con el título «Profundización».
 - Una pregunta que exige mecanismo lleva `prof:1`: no sale en el juego, los laberintos ni las evaluaciones; en el
   «Banco de preguntas» se ve con la etiqueta «Profundización» y el docente puede elegirla a mano.
 - Las 42 animaciones de `reacciones.html` están en `rxna-1.js` a `rxna-4.js` y las dibuja `rxn-anim.js` (el formato
