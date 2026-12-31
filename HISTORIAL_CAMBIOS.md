@@ -7,6 +7,18 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-31 (267) — Esquemas de «Profundización» con el carbonilo desplegado y ocho preguntas Saber nuevas
+
+**Contexto.** El docente aprobó rehacer los 23 rótulos condensados que quedaban en los recuadros «Profundización» de Reacciones y convertir en preguntas Saber las ocho del Juego que pasaron a Profundización en la sesión 266.
+
+**`reacciones.html`.** Trece esquemas redibujados y dos retocados (Tollens y yodoformo): cada C=O con sus dos rayas y el enlace de cada grupo. De paso se corrigió: el producto del yodoformo en NaOH es el carboxilato; la flecha de Tollens sale del enlace C−H y ya no tapa el H; el esquema del cloruro de ácido muestra el cloruro; «no reacciona» pasó a «no se oxida» en el alcohol terciario; el pie de la oxidación del alcohol nombra el CrO₃/H⁺, como el texto; y el paso del LiAlH₄ ya no dice que la amida es el «único» derivado que da amina.
+
+**Banco Saber (`datos/saber/`).** Ocho preguntas nuevas con `prof:1`: hidrato de la propanona, reactividad de los derivados de ácido, giro en un anillo, tres de Lindlar (producto, datos de H₂ consumido y clasificación), SOCl₂ frente a HCl y Finkelstein. No son copia de las del Juego: se escribieron como situaciones y sin repetir las que ya había. Solo salen si el docente las escoge en el «Banco de preguntas» (filtro «Datos y tipo» → Profundización). DBA 11.4, salvo la del giro en el anillo (`sin`).
+
+**Auditoría.** Cuatro agentes expertos: química orgánica, evaluación Icfes, currículo MEN, y datos y dibujos. Las ocho claves se confirmaron; los expertos en química e Icfes las resolvieron a ciegas. Hallazgos aplicados: la de SOCl₂ mezclaba el avance de la reacción con la necesidad de catalizador; la situación de una de Lindlar regalaba la respuesta; un distractor del anillo se descartaba con solo leer; retirar el agua por evaporación no era realista; y faltaba definir varios términos.
+
+**Para tener en cuenta.** Las tres de Lindlar tratan temas cercanos, y las del hidrato, el SOCl₂ y Finkelstein miden la misma idea (retirar una sustancia desplaza la reacción): conviene no poner juntas las de un mismo grupo.
+
 ## 2026-12-31 (266) — Carbonilo desplegado en todas las estructuras y ocho preguntas a Profundización
 
 **Contexto.** El docente vio en el Juego una estructura escrita CH₃CH₂CHO y recordó su regla: enlaces completos y el carbonilo bien desplegado, no CHO. También aprobó pasar a Profundización las ocho preguntas señaladas en la sesión 265.
