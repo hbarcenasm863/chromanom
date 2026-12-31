@@ -158,7 +158,7 @@
   </div>
 
   <h3>De Fischer a Haworth: el azúcar se cierra en un anillo</h3>
-  <p>En el agua, casi todas las moléculas de glucosa no están abiertas: el −OH del <b>C5</b> ataca al carbonilo del <b>C1</b> y forma un anillo (un <b>hemiacetal</b>). La <b>proyección de Haworth</b> dibuja ese anillo como un hexágono plano visto de lado: el borde grueso está hacia ti.</p>
+  <p>En el agua, casi todas las moléculas de glucosa no están abiertas: el −OH del <b>C5</b> se une al carbonilo del <b>C1</b> y se forma un anillo (un <b>hemiacetal</b>). La <b>proyección de Haworth</b> dibuja ese anillo como un hexágono plano visto de lado: el borde grueso está hacia ti.</p>
   <div class="calc">
     <div class="calc-row"><label for="hw-az">Azúcar:</label><select id="hw-az" style="max-width:100%"><option value="glucosa">D-glucosa (piranosa: anillo de 6)</option><option value="galactosa">D-galactosa (piranosa)</option><option value="manosa">D-manosa (piranosa)</option><option value="fructosa">D-fructosa (furanosa: anillo de 5)</option><option value="ribosa">D-ribosa (furanosa)</option><option value="desoxirribosa">2-desoxi-D-ribosa (furanosa, la del ADN)</option></select>
       <span style="font-weight:800">Anómero:</span><div class="seg" id="hw-an" role="group" aria-label="Anómero"><button type="button" data-a="b" class="on">β</button><button type="button" data-a="a">α</button></div></div>
@@ -184,7 +184,7 @@
       <tr><td>Polisacárido</td><td><b>Glucógeno</b></td><td>α-glucosas muy ramificadas</td><td>Reserva de energía en tu hígado y músculos</td></tr>
     </tbody>
   </table></div>
-  <div class="warn">⚠️ El almidón y la celulosa son ambos «cadenas de glucosa». La diferencia es el <b>anómero</b>: α en el almidón y β en la celulosa (ahora puedes verlo en Haworth: el −OH del C1 abajo o arriba). Nuestras enzimas solo rompen los enlaces α: la celulosa pasa sin digerirse y funciona como fibra.</div>
+  <div class="warn">⚠️ El almidón y la celulosa son ambos «cadenas de glucosa». La diferencia es el <b>anómero</b>: α en el almidón y β en la celulosa (ahora puedes verlo en Haworth: el −OH del C1 abajo o arriba). La <b>amilasa</b> de tu saliva y tu páncreas rompe los enlaces α del almidón. En cambio, no produces <b>celulasa</b>, la enzima que rompe los enlaces β de la celulosa: por eso pasa sin digerirse y funciona como fibra.</div>
   <div class="life">
     <div class="life-h">🧪 Pruebas que puedes hacer en el laboratorio del colegio</div>
     <p><b>Lugol (yodo):</b> se pone azul oscuro con el almidón. Prueba una tajada de papa y una de manzana madura.</p>
@@ -486,7 +486,7 @@ function hwPinta(){var k=document.getElementById('hw-az').value,z=HW[k],svg=docu
   if(hwP===0){fischer(svg,z.n,z.t,z.c,true,false);o.innerHTML='<b>Paso 1 · Cadena abierta (Fischer).</b> Ubica el carbonilo ('+cAn+') y el −OH del <b>'+cAt+'</b>: son los que van a reaccionar.';}
   else if(hwP===1){fischer(svg,z.n,z.t,z.c,true,false);var dy=Math.min(62,250/(z.n-1)),iAt=z.ani===6?5:(z.t==='ceto'?5:4),iCa=z.t==='ceto'?2:1,yAt=34+(iAt-1)*dy,yCa=34+(iCa-1)*dy;
     sv('path',{d:'M244 '+yAt+' C 300 '+(yAt-20)+', 300 '+(yCa+10)+', 184 '+yCa,fill:'none',stroke:'#dc2626','stroke-width':2.5,'stroke-dasharray':'6 4'},svg);sv('circle',{cx:184,cy:yCa,r:5,fill:'#dc2626'},svg);
-    o.innerHTML='<b>Paso 2 · La cadena se dobla.</b> El O del −OH del <b>'+cAt+'</b> se acerca al C del carbonilo ('+cAn+') y lo ataca: se forma un enlace C−O y el anillo se cierra. Esta reacción alcohol + '+(z.t==='aldo'?'aldehído':'cetona')+' forma un <b>hemi'+(z.t==='aldo'?'acetal':'cetal')+'</b>.';}
+    o.innerHTML='<b>Paso 2 · La cadena se dobla.</b> El O del −OH del <b>'+cAt+'</b> se acerca al C del carbonilo ('+cAn+') y se une a él: se forma un enlace C−O y el anillo se cierra. Esta reacción alcohol + '+(z.t==='aldo'?'aldehído':'cetona')+' forma un <b>hemi'+(z.t==='aldo'?'acetal':'cetal')+'</b>.';}
   else if(hwP===2){haworth(svg,k,hwA);o.innerHTML='<b>Paso 3 · Anillo de Haworth.</b> Queda un anillo de <b>'+z.ani+'</b> átomos ('+(z.ani===6?'5 C y 1 O: «piranosa»':'4 C y 1 O: «furanosa»')+'). Cada −OH que estaba a la <b>derecha</b> en Fischer queda <b>abajo</b>; los de la <b>izquierda</b>, <b>arriba</b>. El CH₂OH del final queda arriba.';}
   else{haworth(svg,k,hwA);o.innerHTML='<b>Paso 4 · Anómeros α y β.</b> El '+cAn+' (en rojo) es un carbono quiral nuevo: el carbono <b>anomérico</b>. Si su −OH queda <b>abajo</b>, opuesto al CH₂OH, es <b>α</b>; si queda <b>arriba</b>, es <b>β</b>. Ahora ves la <b>'+anN+'</b>. Cambia α/β arriba. En el agua las dos formas se interconvierten pasando por la cadena abierta (mutarrotación).';}
   document.getElementById('hw-pn').textContent='Paso '+(hwP+1)+' de 4';document.getElementById('hw-ant').disabled=hwP===0;document.getElementById('hw-sig').disabled=hwP===3;}
@@ -519,7 +519,7 @@ function ogPinta(){var a=AG[+document.getElementById('og-s').value],n=a[1],db=a[
     st(svg,X(c),Y(c)+(c%2?20:-10),lab,{'font-size':9,fill:(ogNum==='d'&&db.indexOf(c)>=0)||hlw?'#b45309':'#94a3b8','font-family':'Outfit,sans-serif','font-weight':(ogNum==='d'&&db.indexOf(c)>=0)||hlw?800:600});}
   st(svg,X(n)+18,Y(n)+4,'CH₃',{'font-size':11,fill:'#0d2d42'});
   var w=db.length?n-Math.max.apply(null,db):null,not=n+':'+db.length+(w?' ω-'+w:''),delta=db.length?'cis-Δ'+db.join(','):'saturado';
-  document.getElementById('og-out').innerHTML='<b>'+a[0]+'</b> · notación <b>'+not+'</b> ('+n+' carbonos, '+db.length+' dobles enlaces) · '+delta+'.<br>'+(w?'<b>¿Por qué omega-'+w+'?</b> El último C=C empieza en el C'+Math.max.apply(null,db)+' contado desde el −COOH; desde el otro extremo es el carbono '+n+' − '+Math.max.apply(null,db)+' = <b>ω'+w+'</b>. ':'Sin dobles enlaces: no tiene número omega. ')+'Punto de fusión: <b>'+a[3]+' °C</b> ('+(a[3]>25?'sólido':'líquido')+' a temperatura ambiente). '+a[4]+(db.length?' <i>Fíjate: a más dobles enlaces cis, la cadena se dobla más y el punto de fusión baja.</i>':'');}
+  document.getElementById('og-out').innerHTML='<b>'+a[0]+'</b> · notación <b>'+not+'</b> ('+n+' carbonos, '+db.length+(db.length===1?' doble enlace) · ':' dobles enlaces) · ')+delta+'.<br>'+(w?'<b>¿Por qué omega-'+w+'?</b> El último C=C empieza en el C'+Math.max.apply(null,db)+' contado desde el −COOH; desde el otro extremo es el carbono '+n+' − '+Math.max.apply(null,db)+' = <b>ω'+w+'</b>. ':'Sin dobles enlaces: no tiene número omega. ')+'Punto de fusión: <b>'+a[3]+' °C</b> ('+(a[3]>25?'sólido':'líquido')+' a temperatura ambiente). '+a[4]+(db.length?' <i>El dibujo muestra la cadena extendida para poder contar los carbonos; en la molécula real, cada C=C cis la dobla. Por eso, con más dobles enlaces cis el punto de fusión suele bajar.</i>':'');}
 document.getElementById('og-s').addEventListener('change',ogPinta);seg('og-num',function(b){ogNum=b.dataset.k;ogPinta();});ogPinta();
 var NS='http://www.w3.org/2000/svg';
 function el(t,a,p){var x=document.createElementNS(NS,t);for(var k in a)x.setAttribute(k,a[k]);if(p)p.appendChild(x);return x;}

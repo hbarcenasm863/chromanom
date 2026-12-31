@@ -499,7 +499,7 @@ footer span{color:var(--naranja);font-weight:700}
 
 <!-- ── CIFRAS REALES ── -->
 <section class="stats2" aria-label="ChromaNom en cifras">
-  <div class="st2"><b>19</b><span>grupos funcionales</span></div>
+  <div class="st2"><b>20</b><span>grupos funcionales</span></div>
   <div class="st2"><b>1.400+</b><span>preguntas en el juego</span></div>
   <div class="st2"><b>42</b><span>reacciones explicadas</span></div>
   <div class="st2"><b>4</b><span>tipos de hoja imprimible</span></div>
@@ -525,7 +525,7 @@ footer span{color:var(--naranja);font-weight:700}
     <div class="mt-card i"><span class="mt-n">③</span><h3>Insaturaciones</h3><p>Dobles o triples enlaces, o ninguno.</p><code><span>-an-</span> · <span>-en-</span> · <span>-in-</span></code></div>
     <div class="mt-card g"><span class="mt-n">④</span><h3>Grupo funcional</h3><p>El sufijo que dice qué tipo de compuesto es (en hidrocarburos, solo <b>-o</b>).</p><code><span>-o</span> · <span>-ol</span> · <span>-al</span> · <span>-ona</span> · <span>-oico</span></code></div>
   </div>
-  <p class="orden-note">✍️ El nombre se <strong>escribe</strong> en el orden ① ② ③ ④, pero se <strong>resuelve</strong> empezando por ④: primero el grupo funcional, luego la cadena y su numeración, y al final los sustituyentes. En ácidos, ésteres y haluros de ácido una palabra del grupo funcional va aparte (<em>ácido</em> …, … <em>de metilo</em>, <em>cloruro de</em> …).</p>
+  <p class="orden-note">✍️ El nombre se <strong>escribe</strong> en el orden ① ② ③ ④, pero se <strong>resuelve</strong> empezando por ④: primero el grupo funcional, luego la cadena y su numeración, y al final los sustituyentes. En ácidos, ésteres y haluros de ácido una palabra va aparte: <em>ácido</em> … y <em>cloruro de</em> … son parte de ④; en los ésteres, … <em>de metilo</em> es ① (el grupo que viene del alcohol).</p>
   <div class="more-examples">
     <div class="me">
       <div class="np"><span class="nw r">2-metil</span><span class="nl r">Sust.</span></div>
@@ -611,7 +611,7 @@ footer span{color:var(--naranja);font-weight:700}
       <span class="mod2-ico" aria-hidden="true">🧪</span>
       <span class="mod2-tag">Fase 3 · Parada 2</span>
       <h3>Reacciones orgánicas</h3>
-      <p>42 reacciones en 10 pestañas: condiciones, mecanismo paso a paso, ejemplos y práctica rápida. Última parada de la ruta (Fase 3), junto con el juego completo.</p>
+      <p>42 reacciones en 10 pestañas: condiciones, animación paso a paso (qué entra, qué enlace cambia y qué sale), ejemplos y práctica rápida. Última parada de la ruta (Fase 3), junto con el juego completo.</p>
       <span class="mod2-go">Abrir →</span>
     </a>
     <div class="mods2-fase" style="--fc:#0f766e"><span class="mf-n">Fase 4</span><b>Química de la vida y del ambiente</b><span class="mf-s">Estructura, propiedades y contexto</span></div>
@@ -807,10 +807,10 @@ const TOUR=[
     title:'Fase 3 · Reacciones orgánicas',
     hdrColor:'linear-gradient(135deg,#1e3a8a,#2563eb)',
     body:`
-      <p>El módulo de <strong>Reacciones</strong> explica cómo reaccionan los grupos funcionales: 10 pestañas, 42 reacciones, con mecanismo paso a paso animado.</p>
+      <p>El módulo de <strong>Reacciones</strong> explica cómo reaccionan los grupos funcionales: 10 pestañas y 42 reacciones con animación paso a paso: qué entra, qué enlace cambia y qué sale.</p>
       <div class="tour-feat-row">
         <div class="tour-feat"><strong>⚗️ Mecanismo animado</strong>Cada reacción se dibuja átomo por átomo: reactivo → condición → producto.</div>
-        <div class="tour-feat"><strong>📖 Glosario previo</strong>30 conceptos clave (carbocatión, nucleófilo, Markovnikov...) antes de entrar al detalle.</div>
+        <div class="tour-feat"><strong>📖 Glosario previo</strong>30 conceptos clave (adición, sustitución, eliminación, regla de Markovnikov…) antes de entrar al detalle.</div>
       </div>
       <p style="margin-top:8px">Cubre alcanos, cicloalcanos, alquenos, alquinos, aromáticos, haluros de alquilo, alcoholes, aminas, carbonílicos, ácidos carboxílicos y sus derivados — con práctica rápida al final de cada una. Es la última parada de la ruta: después, juega el modo «Nomenclatura + reacciones».</p>`
   },
@@ -956,7 +956,7 @@ document.addEventListener('DOMContentLoaded',function(){
     'grupos.html':'Los 20 grupos con su prioridad IUPAC, estructuras y más de 200 ejercicios.',
     'juego.html':'Preguntas cronometradas: opción múltiple, arrastrar partes, escribir y construir.',
     'isomeria.html':'De cadena, posición y función, cis/trans (gira el enlace en 3D) y carbono quiral.',
-    'reacciones.html':'42 reacciones con mecanismo paso a paso; luego juega «Nomenclatura + reacciones».',
+    'reacciones.html':'42 reacciones con animación paso a paso; luego juega «Nomenclatura + reacciones».',
     'orbitales.html':'Forma una molécula de H₂, llena diagramas de orbitales, aromaticidad y color.',
     'propiedades.html':'Fuerzas intermoleculares, simulación de evaporación y laboratorio de datos.',
     'biomoleculas.html':'Carbohidratos, lípidos, proteínas, ADN y enzimas en acción.',
@@ -1073,7 +1073,7 @@ document.addEventListener('DOMContentLoaded',function(){
   function prog(g){var l=route.filter(function(a){return a.g===g;});return [l.filter(function(a){return visitas[a.id];}).length,l.length];}
   [['fg','<span>⭐ Tu progreso</span><span class="mp">'+hechos+'/'+route.length+'</span>']].concat(FASES.map(function(f){var p=prog('f'+f.n);
     return ['f'+f.n,'<span class="mp">Fase '+f.n+'</span><span>'+f.t+'</span><span class="mp">'+p[0]+'/'+p[1]+'</span>'];}))
-  .concat([['ra','<span>🌿 Ramificaciones</span><span class="mp">2</span>']]).forEach(function(c){
+  .concat([['ra','<span>🌿 Ramificaciones</span><span class="mp">3</span>']]).forEach(function(c){
     var b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.innerHTML=c[1]; b.dataset.g=c[0];
     b.addEventListener('click',function(){ elegir(c[0]); });
     bar.appendChild(b);

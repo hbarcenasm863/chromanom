@@ -117,7 +117,7 @@
   <div class="key">🔑 <b>Dos superpoderes del carbono.</b> <b>Tetravalencia:</b> forma 4 enlaces, que pueden ser sencillos, dobles o triples. <b>Concatenación:</b> se une a otros carbonos formando cadenas y anillos muy largos y estables. Por eso existen <b>millones</b> de compuestos orgánicos, muchos más que de todos los demás elementos juntos.</div>
   <div class="life">
     <div class="life-h">En tu vida diaria</div>
-    <p>✏️ La mina del lápiz es <b>grafito</b> y el anillo de compromiso puede ser de <b>diamante</b>: los dos son carbono puro. Lo que cambia es cómo están unidos sus átomos (su hibridación), y eso los hace uno blando y negro y el otro duro y transparente.</p>
+    <p>✏️ La mina del lápiz tiene <b>grafito</b> (mezclado con arcilla) y el anillo de compromiso puede llevar un <b>diamante</b>: el grafito y el diamante son carbono puro. Lo que cambia es cómo están unidos sus átomos (su hibridación), y eso los hace uno blando y negro y el otro duro y transparente.</p>
     <p>🧬 Tu ADN, el azúcar de la panela, el plástico de una botella y la gasolina están construidos sobre esqueletos de carbono.</p>
   </div>
 </section>
@@ -487,35 +487,35 @@ var FU=window.FUND;
         var c=[0,0,0],u=tramo(t,0,.65),sg=tramo(t,.6,.85);
         nucleo(c,'C',it);
         TET.forEach(function(d){hib(c,d,HG,it);
-          var h=add(c,d,lerp(2.5,1.35,u));elip(h,d,.32,.32,CH,1,it);nucleo(h,'H',it);
+          var h=add(c,d,lerp(1.9,1.35,u));elip(h,d,.32,.32,CH,1,it);nucleo(h,'H',it);
           elip(add(c,d,1.02),d,.2,.17,CSIG,sg,it);etiqueta(add(c,d,1.02),'σ','#b45309',sg,lab);});
       }},
     eteno:{
       badge:'CH₂=CH₂ · C sp²',cuenta:['σ','σ','σ','σ','σ','π'],
       msg:['Dos carbonos <b>sp²</b> se acercan. Cada uno ya tiene sus 2 enlaces σ con H, un sp² que apunta al otro carbono y un <b>p sin hibridar</b> (verde) perpendicular al plano…','Los sp² se solapan <b>de frente</b>: enlace <b>σ</b> C−C. Los dos p, paralelos, se solapan <b>de lado</b> y forman una nube arriba y otra abajo: ¡es <b>un solo enlace π</b>! Total: <b>5 σ + 1 π</b>. El π impide que el doble enlace gire.'],
       pinta:function(t,it,lab){
-        var sep=lerp(1.3,0,tramo(t,0,.45)),sg=tramo(t,.42,.6),pi=tramo(t,.62,.9);
+        var sep=lerp(.75,0,tramo(t,0,.45)),sg=tramo(t,.42,.6),pi=tramo(t,.62,.9);
         [-1,1].forEach(function(s){
           var c=[s*(.68+sep),0,0],hacia=[-s,0,0];nucleo(c,'C',it);
           hib(c,hacia,HG,it);
           [[s*.5,0,.866],[s*.5,0,-.866]].forEach(function(d){hib(c,d,HG,it);var h=add(c,d,1.3);elip(h,d,.3,.3,CH,1,it);nucleo(h,'H',it);elip(add(c,d,.98),d,.17,.14,CSIG,.85,it);});
           porb(c,Y,it,1-pi);
         });
-        elip([0,0,0],X,.24,.17,CSIG,sg,it);etiqueta([0,-.42,0],'σ','#b45309',sg,lab);
+        elip([0,0,0],X,.24,.17,CSIG,sg,it);etiqueta([0,0,0],'σ','#b45309',sg,lab);
         elip([0,.5,0],X,1.05,.24,CPI,pi,it);elip([0,-.5,0],X,1.05,.24,CPI,pi,it);etiqueta([0,1.0,0],'π','#7e22ce',pi,lab);
       }},
     etino:{
       badge:'HC≡CH · C sp',cuenta:['σ','σ','σ','π','π'],
       msg:['Dos carbonos <b>sp</b> se acercan en línea recta. A cada uno le quedan <b>2 p sin hibridar</b> (verdes), perpendiculares entre sí…','Los sp se solapan de frente (<b>σ</b> C−C) y los p se solapan de lado <b>dos veces</b>: una nube π arriba-abajo y otra adelante-atrás. Total: <b>3 σ + 2 π</b>. Las dos nubes rodean el eje como un cilindro.'],
       pinta:function(t,it,lab){
-        var sep=lerp(1.3,0,tramo(t,0,.45)),sg=tramo(t,.42,.6),pi=tramo(t,.62,.9);
+        var sep=lerp(.6,0,tramo(t,0,.45)),sg=tramo(t,.42,.6),pi=tramo(t,.62,.9);
         [-1,1].forEach(function(s){
           var c=[s*(.6+sep),0,0];nucleo(c,'C',it);
           hib(c,[-s,0,0],HG,it);hib(c,[s,0,0],HG,it);
           var h=add(c,[s,0,0],1.3);elip(h,X,.3,.3,CH,1,it);nucleo(h,'H',it);elip(add(c,[s,0,0],.98),X,.17,.14,CSIG,.85,it);
           porb(c,Y,it,1-pi);porb(c,Z,it,1-pi);
         });
-        elip([0,0,0],X,.22,.16,CSIG,sg,it);etiqueta([0,-.36,.36],'σ','#b45309',sg,lab);
+        elip([0,0,0],X,.22,.16,CSIG,sg,it);etiqueta([0,0,0],'σ','#b45309',sg,lab);
         [[0,.48,0],[0,-.48,0],[0,0,.48],[0,0,-.48]].forEach(function(c){elip(c,X,.95,.21,CPI,pi,it);});
         etiqueta([0,.95,0],'π','#7e22ce',pi,lab);etiqueta([0,0,.95],'π','#7e22ce',pi,lab);
       }}

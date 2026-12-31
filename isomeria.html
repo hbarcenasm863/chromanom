@@ -572,7 +572,7 @@ const F={
   but1eno(){const m=new Mol(),p=zz(4),id=chainOn(m,p);m.set(id[0],id[1],2,'i');nums(m,id,p);return m.svg('but-1-eno');},
   but2eno(){const m=new Mol(),p=zz(4),id=chainOn(m,p);m.set(id[1],id[2],2,'i');nums(m,id,p);return m.svg('but-2-eno');},
   etanol(){const m=new Mol(),p=zz(3),id=chainOn(m,p.slice(0,2));const o=m.at(p[2].x,p[2].y,'OH','g');m.bd(id[1],o,1,'g');nums(m,id,p.slice(0,2),{},['2','1']);return m.svg('etanol');},
-  metoximetano(){const m=new Mol(),p=zz(3);const a=m.at(p[0].x,p[0].y,'','r'),o=m.at(p[1].x,p[1].y,'O','g'),b=m.at(p[2].x,p[2].y,'','c');m.bd(a,o,1,'r').bd(o,b,1,'g');return m.svg('metoximetano');},
+  metoximetano(){const m=new Mol(),p=zz(3);const a=m.at(p[0].x,p[0].y,'','r'),o=m.at(p[1].x,p[1].y,'O','r'),b=m.at(p[2].x,p[2].y,'','c');m.bd(a,o,1,'r').bd(o,b,1,'r');return m.svg('metoximetano');},
   propanal(){const m=new Mol(),p=zz(4),id=chainOn(m,p.slice(0,3));const o=m.at(p[3].x,p[3].y,'O','g');m.bd(id[2],o,2,'g');nums(m,id,p.slice(0,3),{},['3','2','1']);return m.svg('propanal');},
   propanona(){const m=new Mol(),p=zz(3),id=chainOn(m,p);branch(m,id[1],'u','O','g',2);nums(m,id,p,{1:[0,16]});return m.svg('propanona');},
   butan2olNum(){const m=new Mol(),p=zz(4),id=chainOn(m,p);branch(m,id[1],'u','OH','g');nums(m,id,p,{1:[0,16]});return m.svg('butan-2-ol con carbonos numerados');},
@@ -671,7 +671,7 @@ put('fig-nocistrans',
 put('fig-grasas',
   fig(acidoGraso(true),'ácido oleico (doble enlace <i>cis</i>)','Cadena con "codo": aceite de oliva, líquido (funde a 13 °C).','yes fa')+
   fig(acidoGraso(false),'ácido elaídico (doble enlace <i>trans</i>)','Cadena casi recta: grasa trans, sólida (funde a 44 °C).','no fa'));
-put('fig-but2ol',fig(Q.but2ol(),'los dos enantiómeros del '+nm('c:butan|g:-2-ol',1),'C* unido a H, OH, CH₃ y CH₂−CH₃. Por más que gires una molécula, no coincide con la otra.'));
+put('fig-but2ol',fig(Q.but2ol(),'los dos enantiómeros del '+nm('c:but|i:an|g:-2-ol',1),'C* unido a H, OH, CH₃ y CH₂−CH₃. Por más que gires una molécula, no coincide con la otra.'));
 put('fig-lactico',fig(Q.lactico(),nm('g:ácido |r:2-hidroxi|c:prop|i:an|g:oico',1)+' (ácido láctico)','El OH es aquí un sustituyente ① (hidroxi-) porque el grupo principal ④ es el COOH.'));
 put('fig-alanina',
   fig(Q.alanina(),nm('g:ácido |r:2-amino|c:prop|i:an|g:oico',1)+' (alanina)','C* unido a H, NH₂, CH₃ y COOH.'));
@@ -781,7 +781,7 @@ const PRACT={
      ok:'E viene de <i>entgegen</i>, "opuestos": <b>(E)-but-2-eno</b> = <i>trans</i>-but-2-eno.'},
   ]},
   optica:{titulo:'Práctica: carbono quiral',qs:[
-    {q:'En el <b>butan-2-ol</b>, ¿cuál carbono es quiral?',fig:()=>fig(F.butan2olNum(),nm('c:butan|g:-2-ol',1)),opts:[
+    {q:'En el <b>butan-2-ol</b>, ¿cuál carbono es quiral?',fig:()=>fig(F.butan2olNum(),nm('c:but|i:an|g:-2-ol',1)),opts:[
       {t:'C1',fb:'El C1 es un CH₃: está unido a <b>tres H iguales</b>. Nunca puede ser quiral.'},
       {t:'C2',ok:true},
       {t:'C3',fb:'El C3 es un CH₂: tiene <b>dos H iguales</b>.'},

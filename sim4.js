@@ -95,7 +95,7 @@ SIM.enlaceH2=function(box){
       if(i===1&&!libre){ctx.strokeStyle='rgba(13,45,66,.35)';ctx.beginPath();ctx.arc(cx+xn*s,cy,15,0,PI2);ctx.stroke();}});
     ctx.fillStyle='#0d2d42';ctx.font='600 11px Outfit,sans-serif';ctx.textAlign='left';ctx.fillText('Arrastra el núcleo de la derecha o usa el control',10,16);
     // curva de energía
-    var gx=50,gy=H*0.56,gw=W-70,gh=H*0.4,Rmin=30,Rmax=330,Emin=-480,Emax=520,X=function(r){return gx+(r-Rmin)/(Rmax-Rmin)*gw;},Y=function(e){return gy+(Emax-e)/(Emax-Emin)*gh;};
+    var gx=50,gy=H*0.56,gw=W-70,gh=H*0.4-18,Rmin=30,Rmax=330,Emin=-480,Emax=520,X=function(r){return gx+(r-Rmin)/(Rmax-Rmin)*gw;},Y=function(e){return gy+(Emax-e)/(Emax-Emin)*gh;};
     ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(gx,Y(0));ctx.lineTo(gx+gw,Y(0));ctx.stroke();
     ctx.strokeStyle='#64748b';ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx,gy+gh);ctx.lineTo(gx+gw,gy+gh);ctx.stroke();
     ctx.fillStyle='#475569';ctx.font='10px Outfit,sans-serif';ctx.textAlign='right';[-400,0,400].forEach(function(e){ctx.fillText(String(e),gx-4,Y(e)+3);});
@@ -199,7 +199,7 @@ SIM.enzima=function(box){
     if(serie.length>1){var t0=serie[0][0],t1=serie[serie.length-1][0],c0=serie[0][1],c1v=Math.max(c0+1,serie[serie.length-1][1]);ctx.strokeStyle='#7c3aed';ctx.lineWidth=2;ctx.beginPath();
       serie.forEach(function(p,i){var x=gx+6+(p[0]-t0)/Math.max(1e-3,t1-t0)*(gw-12),y=gy+gh+12-(p[1]-c0)/(c1v-c0)*(gh-6);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.stroke();ctx.lineWidth=1;}
     var act=E.filter(function(e){return e.ok;}).length,rap=0;if(serie.length>4){var a=serie[Math.max(0,serie.length-17)],b=serie[serie.length-1];rap=(b[1]-a[1])/(b[0]-a[0]);}
-    msg.innerHTML='Enzimas activas: <b>'+act+' de '+E.length+'</b> · rapidez ≈ <b>'+coma(rap,1)+'</b> sacarosas por segundo. '+(T<15?'En frío las moléculas se mueven despacio y chocan poco con el sitio activo.':T<=42?'Cerca de 37 °C (la temperatura del cuerpo) las enzimas trabajan bien.':act<E.length?'Por encima de unos 42 °C las enzimas se <b>desnaturalizan</b> (en gris): pierden la forma de su sitio activo y ya no funcionan, aunque las moléculas se muevan más rápido. Pulsa «Enzimas nuevas» para empezar de nuevo.':'A esta temperatura las enzimas empiezan a desnaturalizarse: espera unos segundos y observa.');
+    msg.innerHTML='Sacarasas activas: <b>'+act+' de '+E.length+'</b> · rapidez ≈ <b>'+coma(rap,1)+'</b> sacarosas por segundo. '+(T<15?'En frío las moléculas se mueven despacio y chocan poco con el sitio activo.':T<30?'A esta temperatura las enzimas funcionan, pero más despacio que a 37 °C.':T<=42?'Cerca de 37 °C (la temperatura del cuerpo) las enzimas trabajan bien.':act<E.length?'Por encima de unos 42 °C las enzimas se <b>desnaturalizan</b> (en gris): pierden la forma de su sitio activo y ya no funcionan, aunque las moléculas se muevan más rápido. Pulsa «Enzimas nuevas» para empezar de nuevo.':'A esta temperatura las enzimas empiezan a desnaturalizarse: espera unos segundos y observa.');
   }
   var A=animar(L,paso);botonPausa(A,c1);
 };
@@ -431,7 +431,8 @@ SIM.traduccion=function(box){
 SIM.jabon=function(box){
   var L=lienzo(box,0.56,'Moléculas de jabón que rodean una mancha de grasa y forman micelas'),ctx=L.ctx;
   var J=[],G=[],nj=50,agita=0,enjuaga=0,quitada=0,total=0;
-  function iniciar(){var W=L.W,H=L.H;J=[];G=[];quitada=0;
+  var W0=0,H0=0;
+  function iniciar(){var W=L.W,H=L.H;W0=W;H0=H;J=[];G=[];quitada=0;
     [[0.25,0.86,26],[0.55,0.87,22],[0.8,0.86,24]].forEach(function(g){G.push({x:g[0]*W,y:g[1]*H,r:g[2],pegadas:0,suelta:false,vx:0,vy:0,fuera:false});});total=G.length;
     for(var k=0;k<nj;k++)J.push({x:Math.random()*W,y:Math.random()*H*0.6+H*0.08,a:Math.random()*PI2,vx:0,vy:0,g:null,ang:0});}
   var c1=fila(box);
@@ -443,6 +444,7 @@ SIM.jabon=function(box){
   var msg=nota(box,'');
   function paso(dt){
     var W=L.W,H=L.H,tela=H*0.9;
+    if(W!==W0||H!==H0){if(W0>0&&H0>0){var ex=W/W0,ey=H/H0;G.concat(J).forEach(function(o){o.x*=ex;o.y*=ey;});W0=W;H0=H;}else iniciar();}
     if(dt>0){agita=Math.max(0,agita-dt);enjuaga=Math.max(0,enjuaga-dt);
       J.forEach(function(j){if(j.g){var g=j.g;j.x=g.x+Math.cos(j.ang)*(g.r+14);j.y=g.y+Math.sin(j.ang)*(g.r+14);j.a=j.ang;return;}
         j.vx+=gauss()*90*dt+(agita>0?Math.sin(j.y/30)*120*dt:0);j.vy+=gauss()*90*dt;

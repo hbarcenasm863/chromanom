@@ -217,9 +217,9 @@
       <div class="fig-sub">Los electrones π están <b>lejos de los núcleos</b> y expuestos.</div>
     </div>
     <div>
-      <p><b>¿Por qué importa?</b> Un reactivo que busca electrones (un electrófilo como el H⁺ del HBr) encuentra primero la nube π. Por eso el eteno hace <b>adiciones</b>: se rompe el π y se forman dos σ nuevos.</p>
+      <p><b>¿Por qué importa?</b> Una especie pobre en electrones, como el H⁺ del HBr, encuentra primero la nube π. Por eso el eteno hace <b>adiciones</b>: se rompe el π y se forman dos σ nuevos.</p>
       <p>El orbital π es el <b>último lleno</b> de la molécula y el π* es el <b>primero vacío</b>. La diferencia de energía entre los dos decide qué luz puede absorber la molécula: lo verás en la sección de color.</p>
-      <div class="links-row"><a class="btn-sm" href="reacciones.html" style="text-decoration:none">🧪 Ver la adición electrofílica en Reacciones</a></div>
+      <div class="links-row"><a class="btn-sm" href="reacciones.html" style="text-decoration:none">🧪 Ver la adición en Reacciones</a></div>
     </div>
   </div>
 </section>
@@ -239,12 +239,12 @@
       <li><b>Predicción del modelo de 3 dobles enlaces fijos.</b> Si el benceno tuviera tres C=C aislados liberaría 3 × 120 = <b>360 kJ/mol</b> al convertirse en ciclohexano.</li>
       <li><b>Dato 2 (medido).</b> El benceno libera solo <b>208 kJ/mol</b>: C₆H₆ + 3 H₂ → C₆H₁₂.</li>
       <li><b>Compara.</b> 360 − 208 ≈ <b>152 kJ/mol</b>. El benceno estaba ya «más abajo» en energía: es unos 150 kJ/mol más estable que lo que predice el modelo de dobles enlaces fijos. Esa diferencia se llama <b>energía de resonancia</b>.</li>
-      <li><b>Concluye.</b> Como una adición destruiría la nube aromática y perdería esa estabilidad, el benceno prefiere la <b>sustitución electrofílica</b>: cambia un H y conserva el anillo.</li>
+      <li><b>Concluye.</b> Como una adición destruiría la nube aromática y perdería esa estabilidad, el benceno prefiere la <b>sustitución aromática</b>: cambia un H por otro grupo y conserva los 6 electrones π del anillo.</li>
     </ol>
   </div>
   <div class="plot"><svg id="bz-svg" viewBox="0 0 420 220" role="img" aria-label="Diagrama de energías de hidrogenación: 360 kJ/mol esperados frente a 208 medidos para el benceno"></svg></div>
   <h3>¿Es aromático? La regla de Hückel</h3>
-  <p>Un anillo es <b>aromático</b> si es plano, todos sus átomos del anillo tienen un orbital p (conjugación completa) y tiene <b>4n + 2 electrones π</b> (2, 6, 10, 14…). Clasifica cada caso:</p>
+  <p>Un anillo es <b>aromático</b> si es plano, todos los átomos del anillo tienen un orbital p (conjugación completa) y tiene <b>4n + 2 electrones π</b> (2, 6, 10, 14…). Clasifica cada caso:</p>
   <div id="huckel"></div>
   <div class="calc-out" id="huckel-out" aria-live="polite">Clasifica los seis anillos.</div>
 </section>
@@ -374,7 +374,7 @@ function dibuja(){
   document.getElementById('om-data').innerHTML='<dt>Electrones colocados</dt><dd>'+ne+' de '+cur.e+'</dd><dt>Enlazantes</dt><dd>'+eb+'</dd><dt>Antienlazantes</dt><dd>'+ea+'</dd><dt>Orden de enlace</dt><dd>('+eb+' − '+ea+') ÷ 2 = '+coma(orden)+'</dd><dt>Desapareados</dt><dd>'+desap+'</dd>';
   var msg=document.getElementById('om-msg'),pred=document.getElementById('om-pred').value;
   if(ne<cur.e){msg.innerHTML='Faltan <b>'+(cur.e-ne)+'</b> electrones. Recuerda: se llena de abajo hacia arriba y, en los dos orbitales π de igual energía, primero uno en cada caja (regla de Hund).';return;}
-  var r='<b>'+cur.id+': orden de enlace '+coma(orden)+'.</b> '+(orden===0?'La molécula <b>no existe</b>: los antienlazantes anulan a los enlazantes.':'La molécula existe.')+' '+(desap?'Tiene '+desap+' electrones desapareados: es <b>paramagnética</b> (la atrae un imán).':'Todos los electrones están apareados.')+'<br>📏 <b>Dato medido:</b> energía de enlace '+cur.E+'; longitud '+cur.L+'. '+cur.nota;
+  var r='<b>'+cur.id+': orden de enlace '+coma(orden)+'.</b> '+(orden===0?'La molécula <b>no existe</b>: los antienlazantes anulan a los enlazantes.':'La molécula existe.')+' '+(desap?'Tiene '+desap+(desap===1?' electrón desapareado':' electrones desapareados')+': es <b>paramagnética</b> (la atrae un imán).':'Todos los electrones están apareados.')+'<br>📏 <b>Dato medido:</b> energía de enlace '+cur.E+'; longitud '+cur.L+'. '+cur.nota;
   if(pred!==''){var ok=pred===coma(orden);r=(ok?'✅ <b>Tu predicción fue correcta.</b> ':'🔎 Predijiste '+pred+'; el diagrama da '+coma(orden)+'. Revisa cuántos electrones quedaron en antienlazantes. ')+r;}
   msg.innerHTML=r;
 }

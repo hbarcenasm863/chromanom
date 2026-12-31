@@ -215,7 +215,7 @@ Los resultados de la tabla no salen solos: el estudiante los elige o los calcula
 - *Después de reaccionar:* El −OH salió como agua y un Cl⁻ ocupó su lugar. El cloruro de alquilo no se disuelve en agua: forma gotas muy pequeñas aparte y por eso se ve turbio.
 
 **Preguntas de análisis:**
-1. Un carbocatión unido a más carbonos es más estable. ¿Tus tiempos apoyan esta idea? Justifica con los tres alcoholes.
+1. Entre más carbonos tiene unidos el carbono del −OH, más fácil se rompe el enlace C−O. ¿Tus tiempos apoyan esta idea? Justifica con los tres alcoholes.
 2. ¿Por qué el tubo se pone turbio? Usa la polaridad del alcohol y la del cloruro de alquilo.
 3. ¿Serviría esta prueba para distinguir el butan-1-ol del propan-1-ol? Explica.
 

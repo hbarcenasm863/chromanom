@@ -206,7 +206,7 @@ SIMX.polimero=function(box){
   ini();
   function mono(){var m={x:rnd(20,L.W-20),y:rnd(20,L.H-24),a:rnd(0,PI2),vx:rnd(-30,30),vy:rnd(-30,30)};return m;}
   function paso(dt){
-    var W=L.W,H=L.H,fin=chain[chain.length-1];
+    chain=chain.map(function(_,q){return pto(q);});var W=L.W,H=L.H,fin=chain[chain.length-1];
     while(M.length<N)M.push(mono());M.length=N;
     M.forEach(function(m,i){m.x+=m.vx*dt;m.y+=m.vy*dt;m.a+=rnd(-1,1)*dt*3;m.vx+=rnd(-1,1)*60*dt;m.vy+=rnd(-1,1)*60*dt;
       var v=Math.hypot(m.vx,m.vy);if(v>90){m.vx*=90/v;m.vy*=90/v;}
@@ -257,13 +257,13 @@ SIMX.conformaciones=function(box){
       R3D.vara(ctx,cx,cy,cx+Math.cos(b)*R*.62,cy+Math.sin(b)*R*.62,8,'#dc2626');
       bola(ctx,cx+Math.cos(b)*R*.62,cy+Math.sin(b)*R*.62,R*.2,g2==='H'?'#fca5a5':'#ef4444');txt(ctx,g2,cx+Math.cos(b)*R*.62,cy+Math.sin(b)*R*.62+4,'#450a0a','700 '+Math.max(9,Math.round(R*.17))+'px sans-serif','center');}
     bola(ctx,cx,cy,R*.12,'#dc2626');
-    txt(ctx,'rojo = carbono de adelante · gris = carbono de atrás',cx,H*.115,'#475569','700 11px sans-serif','center');
+    txt(ctx,W<480?'rojo = adelante · gris = atrás':'rojo = carbono de adelante · gris = carbono de atrás',W<480?6:cx,H*.115,'#475569','700 11px sans-serif',W<480?'left':'center');
     txt(ctx,'Vista Newman',cx,H*.05,'#0d2d42',FUENTE,'center');
     /* curva de energía */
     var gx=W*.55,gw=W*.40,gy=H*.8,gh=H*.55,Em=mol==='etano'?12:19.5;
     ctx.strokeStyle='#94a3b8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(gx,gy-gh-8);ctx.lineTo(gx,gy);ctx.lineTo(gx+gw,gy);ctx.stroke();
     txt(ctx,'Energía (kJ/mol)',gx,gy-gh-12,'#475569','700 11px sans-serif');txt(ctx,'ángulo de giro',gx+gw,gy+30,'#475569','700 11px sans-serif','right');
-    [0,60,120,180,240,300,360].forEach(function(a){txt(ctx,a+'°',gx+gw*a/360,gy+14,'#64748b','10px sans-serif','center');});
+    (W<480?[0,120,240,360]:[0,60,120,180,240,300,360]).forEach(function(a){txt(ctx,a+'°',gx+gw*a/360,gy+14,'#64748b','10px sans-serif','center');});
     ctx.strokeStyle='#2563eb';ctx.lineWidth=2.5;ctx.beginPath();for(var q=0;q<=360;q+=3){var xx=gx+gw*q/360,yy=gy-En(q)/Em*gh;q?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);}ctx.stroke();
     bola(ctx,gx+gw*th/360,gy-En(th)/Em*gh,8,'#dc2626');
     txt(ctx,coma(En(th),1)+' kJ/mol',gx+gw*.5,gy+48,'#0d2d42',FUENTE,'center');
@@ -461,8 +461,8 @@ SIMX.pruebas=function(box){
       ov:{al3:'Sigue naranja: el alcohol terciario no tiene H en el carbono del −OH y no se oxida.',cet:'Sigue naranja: las cetonas no se oxidan con facilidad.'},
       nc:{c:'#78350f',t:'Resultado no concluyente: con fenoles, azúcares y proteínas el dicromato ácido produce oxidaciones complicadas que oscurecen la mezcla. No sirve para identificarlos; se usa para alcoholes y compuestos carbonílicos.'}},
     lucas:{n:'Lucas',f:'ZnCl₂ en HCl concentrado',nota:'a temperatura ambiente',base:'#e5e7eb',ef:'turbio',pos:['al3','al2'],ap:ORG,
-      tp:'Se enturbia: el alcohol pasa a cloruro de alquilo, que no se disuelve en el reactivo.',tn:'Sin turbidez: el alcohol primario casi no forma carbocatión a temperatura ambiente.',
-      op:{al3:'Turbidez inmediata: el alcohol terciario forma con facilidad el carbocatión y pasa a cloruro de alquilo.',al2:'Turbidez lenta (en la práctica, unos 5 minutos): el alcohol secundario forma el carbocatión más despacio.'},
+      tp:'Se enturbia: el alcohol pasa a cloruro de alquilo, que no se disuelve en el reactivo.',tn:'Sin turbidez: el alcohol primario casi no reacciona a temperatura ambiente.',
+      op:{al3:'Turbidez inmediata: en el alcohol terciario el enlace C−O se rompe con facilidad, y pasa a cloruro de alquilo.',al2:'Turbidez lenta (en la práctica, unos 5 minutos): en el alcohol secundario el enlace C−O se rompe más despacio.'},
       ov:{fen:'Sin cambio: el fenol no reacciona con el reactivo de Lucas.',ald:'Sin cambio: no es un alcohol.',bza:'Sin cambio: no es un alcohol.',cet:'Sin cambio: no es un alcohol.',aci:'Sin cambio: no es un alcohol.'},
       nc:{c:'#d6d3d1',t:'Resultado no concluyente: el reactivo de Lucas se usa con alcoholes en muestras orgánicas. Con azúcares, almidón, proteínas o aceites el ácido concentrado los descompone o no los mezcla, y el cambio no se puede interpretar como la turbidez de un alcohol.'}}};
   var ORD=['tollens','fehling','benedict','bicarb','fecl3','lugol','biuret','sudan','dicr','lucas'];
