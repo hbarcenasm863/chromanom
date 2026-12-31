@@ -20,7 +20,7 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 **Páginas.** Recuadro «Palabras clave» (`claves.js`) en isomería, grupos, teoría y cadenas. Los colores del MDEC ya no se usan para otras cosas (carbonos 1.° a 4.°, gráficas, botones del juego, tipos de reacción). Guías en PDF regeneradas. `citar.html` ya cabe en el celular.
 
-**Auditoría.** Agentes expertos trabajaron por bloques (reacciones, resto de páginas, didáctica y redacción, animaciones); dos de ellos no hicieron las animaciones y las revisaron cuadro por cuadro. Lo más importante que se corrigió:
+**Auditoría.** Participaron diez agentes expertos: cuatro en reacciones, uno en las preguntas (Icfes), dos en el resto de las páginas, uno en didáctica, MDEC y redacción (para los tres sitios) y dos que no hicieron las animaciones y las revisaron cuadro por cuadro. Lo más importante que se corrigió:
 - Prueba del bromo: los dos Br se dibujaban del mismo lado. Esterificación y sulfonación: son reversibles y ahora llevan ⇌.
 - «Prop-1-in-1-uro de sodio» como nombre de la sal del propino.
 - Invernadero: el CO₂ vibraba de una forma que no absorbe infrarrojo; ahora se dobla.
