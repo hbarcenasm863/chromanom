@@ -387,6 +387,20 @@ header{padding:24px 0 18px;border-bottom:2px solid var(--brd);margin-bottom:24px
 <div class="guia-ref" style="margin:0 0 14px;padding:8px 14px;background:#fff;border:1.5px solid var(--brd,#d0e6f5);border-left:5px solid #0e7490;border-radius:12px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0"><span style="flex:1 1 260px;font-size:.9rem;color:var(--tx,#1a1714)">📑 <b>Guía de referencia:</b> Grupos funcionales</span><a style="display:inline-flex;align-items:center;padding:8px 14px;min-height:44px;border-radius:999px;font:700 .85rem Outfit,sans-serif;text-decoration:none;border:2px solid #0e7490;background:#0e7490;color:#fff" href="guias.html?hoja=grupos">Ver la guía →</a><a style="display:inline-flex;align-items:center;padding:8px 14px;min-height:44px;border-radius:999px;font:700 .85rem Outfit,sans-serif;text-decoration:none;border:2px solid #0e7490;background:#fff;color:#0e7490" href="pdf/guia-grupos-funcionales.pdf" download>⬇️ PDF</a></div></div>
 
 
+<section class="sec" id="claves" style="margin:14px 0">
+  <h2>Palabras clave de esta página</h2>
+  <p>Toca cada tarjeta para ver qué significa.</p>
+    <div class="glos claves">
+      <button type="button"><b>Grupo funcional</b><span class="hint">Toca para ver</span><span class="def">Átomos que dan a una familia sus reacciones, como el −OH de los alcoholes.</span></button>
+      <button type="button"><b>Cadena principal</b><span class="hint">Toca para ver</span><span class="def">La cadena de carbonos que da la base del nombre: met, et, prop, but…</span></button>
+      <button type="button"><b>Sustituyente</b><span class="hint">Toca para ver</span><span class="def">Átomo o grupo unido a la cadena principal, como el metilo, −CH₃.</span></button>
+      <button type="button"><b>Localizador</b><span class="hint">Toca para ver</span><span class="def">Número que dice en qué carbono está cada parte.</span></button>
+      <button type="button"><b>Prefijo</b><span class="hint">Toca para ver</span><span class="def">Parte que va antes de la cadena principal: metil-, cloro-, hidroxi-.</span></button>
+      <button type="button"><b>Sufijo</b><span class="hint">Toca para ver</span><span class="def">Terminación que dice la familia: -ol, -al, -ona, -oico.</span></button>
+      <button type="button"><b>Grupo principal</b><span class="hint">Toca para ver</span><span class="def">El grupo funcional de mayor prioridad: da el sufijo. Los demás van como prefijos.</span></button>
+    </div>
+</section>
+
 <!-- ── GALERÍA DE GRUPOS ── -->
 
     <div data-video="como-reconocer-un-grupo-funcional"></div>
@@ -1673,7 +1687,7 @@ function checkEx(gid){
     if(st.tries<MAX_TRIES){
       inp.classList.add('err');
       fb.className='feedback show fail';
-      fb.innerHTML=`<div class="fb-head fail">✗ Incorrecto (intento ${st.tries}/${MAX_TRIES}) — <strong>${escHtml(val)}</strong></div><div class="fb-body">Inténtalo de nuevo o usa una pista.</div>`;
+      fb.innerHTML=`<div class="fb-head fail">✗ Incorrecto (intento ${st.tries}/${MAX_TRIES}) — <strong>${escHtml(val)}</strong></div><div class="fb-body">Revisa en orden: ¿la cadena principal es la correcta?, ¿los localizadores son los más bajos?, ¿el sufijo es el del grupo funcional? Inténtalo de nuevo o usa una pista.</div>`;
       setTimeout(()=>{inp.classList.remove('err');inp.value='';inp.focus();},800);
     } else {
       st.answered=true; st.resolved=true; st.err++; st.tot++;
@@ -2576,5 +2590,6 @@ function speakRuleBtn(e,text){e.stopPropagation();
 <script src="videos.js?v=105"></script>
 <script src="narracion.js?v=97"></script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
+<script src="claves.js?v=1"></script>
 </body>
 </html>

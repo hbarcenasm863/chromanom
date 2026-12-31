@@ -77,6 +77,7 @@
 
 
 <nav class="toc" aria-label="Secciones de la página">
+  <a href="#claves">Palabras clave</a>
   <a href="#mapa">Mapa de clasificación</a>
   <a href="#cerrar">Abierta o cerrada</a>
   <a href="#doblar">Lineal o ramificada</a>
@@ -85,11 +86,27 @@
 </nav>
 
 <!-- ═══════════════ 1. MAPA ═══════════════ -->
+<section class="sec" id="claves">
+  <div class="sec-kicker">Antes de empezar</div>
+  <h2>Palabras clave de esta página</h2>
+  <p>Toca cada tarjeta para ver qué significa.</p>
+    <div class="glos claves">
+      <button type="button"><b>Alifática</b><span class="hint">Toca para ver</span><span class="def">Cadena que no tiene un anillo aromático. Puede ser abierta o cerrada.</span></button>
+      <button type="button"><b>Aromática</b><span class="hint">Toca para ver</span><span class="def">Tiene al menos un anillo como el del benceno.</span></button>
+      <button type="button"><b>Alicíclica</b><span class="hint">Toca para ver</span><span class="def">Cadena cerrada (anillo) que no es aromática, como el ciclohexano.</span></button>
+      <button type="button"><b>Heterocíclica</b><span class="hint">Toca para ver</span><span class="def">El anillo tiene al menos un átomo distinto del carbono: O, N o S.</span></button>
+      <button type="button"><b>Saturada</b><span class="hint">Toca para ver</span><span class="def">Todos los enlaces entre carbonos son sencillos.</span></button>
+      <button type="button"><b>Insaturada</b><span class="hint">Toca para ver</span><span class="def">Tiene al menos un enlace doble o triple entre carbonos.</span></button>
+      <button type="button"><b>Ramificada</b><span class="hint">Toca para ver</span><span class="def">Un carbono está unido a otros tres o cuatro: el camino se bifurca.</span></button>
+    </div>
+</section>
+
 <section class="sec" id="mapa">
   <div class="sec-kicker">Una cadena, un camino</div>
   <h2>Mapa de clasificación de las cadenas carbonadas</h2>
   <div data-video="tipos-de-cadena-carbonada"></div>
-  <p>Toda cadena se clasifica siguiendo un camino de izquierda a derecha: primero <b>alifática o aromática</b>, después su forma, sus ramas, los átomos del anillo y sus enlaces. <b>Toca cada recuadro</b> para ver qué significa, cómo reconocerlo y ejemplos dibujados. En el celular el mapa se va <b>revelando paso a paso</b>: elige una opción y aparece la siguiente; con <b>«Mapa completo»</b> ves todo el árbol y con <b>«Pantalla completa»</b> lo ves más grande. Por ejemplo, el 3-metilbut-1-eno es <b>alifático, acíclico, ramificado e insaturado</b>.</p>
+  <p>Toda cadena se clasifica siguiendo un camino de izquierda a derecha: primero <b>alifática o aromática</b>, después su forma, sus ramas, los átomos del anillo y sus enlaces. <b>Toca cada recuadro</b> para ver qué significa, cómo reconocerlo y ejemplos dibujados.</p>
+  <p>En el celular el mapa se va <b>revelando paso a paso</b>: elige una opción y aparece la siguiente; con <b>«Mapa completo»</b> ves todo el árbol y con <b>«Pantalla completa»</b> lo ves más grande. Por ejemplo, el 3-metilbut-1-eno es <b>alifático, acíclico, ramificado e insaturado</b>.</p>
   <div data-cadmapa data-pantalla="el mapa de clasificación"></div>
   <div class="key">✏️ <b>Antes de empezar: la fórmula de esqueleto.</b> En algunos dibujos de esta página la cadena aparece como un zigzag. Cada <b>vértice</b> y cada <b>extremo</b> del zigzag es un carbono, y los H no se dibujan.</div>
   <div class="figs" id="esq"></div>
@@ -131,7 +148,6 @@
       <div class="links-row"><button type="button" class="btn-sm" id="doble-camino">✏️ Recorrer el camino</button></div>
     </div>
   </div>
-  <div class="warn">⚠️ <b>Error frecuente:</b> pensar que una cadena en zigzag o «doblada» es ramificada. El zigzag es la forma real de los alcanos (por los 109,5° del carbono sp³). Una cadena solo es ramificada si el camino se <b>bifurca</b>.</div>
 </section>
 
 <!-- ═══════════════ CONFORMACIONES ═══════════════ -->
@@ -321,5 +337,6 @@ FU.practica('prac-cad','cadenas',8,'Practica: clasificación de cadenas');
 <script src="videos.js?v=105"></script>
 <script src="narracion.js?v=97"></script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
+<script src="claves.js?v=1"></script>
 </body>
 </html>

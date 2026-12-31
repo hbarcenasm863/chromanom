@@ -231,9 +231,7 @@ body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100
 .ahx-pistas{display:flex;flex-direction:column;gap:7px;margin:14px 0 4px}
 .ahx-p{display:flex;gap:9px;align-items:flex-start;border-radius:12px;padding:9px 11px;font-size:.88rem;line-height:1.42;color:var(--tx);border:1.5px solid transparent;text-align:left;width:100%;font-family:inherit}
 .ahx-p .n{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:.75rem;color:#fff}
-.ahx-p.p1{background:var(--c1b)}.ahx-p.p1 .n{background:var(--c1)}
-.ahx-p.p2{background:var(--c3b)}.ahx-p.p2 .n{background:var(--c3)}
-.ahx-p.p3{background:var(--c4b)}.ahx-p.p3 .n{background:var(--c4)}
+.ahx-p.p1,.ahx-p.p2,.ahx-p.p3{background:#eef5fa}.ahx-p.p1 .n,.ahx-p.p2 .n,.ahx-p.p3 .n{background:#1a6ea8}
 .ahx-p.lock{background:#fff;border:1.5px dashed #cbd5e1;color:var(--dimmer);cursor:pointer;font-weight:700}
 .ahx-p.lock .n{background:#cbd5e1}
 .ahx-p.lock:hover,.ahx-p.lock:focus-visible{border-color:var(--c3);color:var(--c3t)}
@@ -302,7 +300,7 @@ body{background:var(--bg);color:var(--tx);font-family:var(--sans);min-height:100
 .modal-input{width:100%;padding:11px 14px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;font-family:var(--sans);font-size:.92rem;margin-bottom:16px;box-sizing:border-box}
 .modal-input:focus{outline:none;border-color:var(--c4)}
 .modal-input::placeholder{color:rgba(255,255,255,.28)}
-.btn-modal-start{width:100%;padding:14px;background:var(--c4);color:#fff;border:none;border-radius:10px;font-family:var(--sans);font-size:.95rem;font-weight:800;cursor:pointer;transition:all .2s;margin-top:4px}
+.btn-modal-start{width:100%;padding:14px;background:#1a6ea8;color:#fff;border:none;border-radius:10px;font-family:var(--sans);font-size:.95rem;font-weight:800;cursor:pointer;transition:all .2s;margin-top:4px}
 .btn-modal-start:hover:not(:disabled){background:#6d28d9;transform:translateY(-1px)}
 .btn-modal-start:disabled{opacity:.38;cursor:not-allowed;transform:none}
 .modal-input select,.modal-input option{background:#1a2535;color:#fff}
@@ -616,7 +614,7 @@ select.modal-input{appearance:none;background-image:url("data:image/svg+xml,%3Cs
 .write-input.ok{border-color:var(--ok);background:var(--okb)}
 .write-input.err{border-color:var(--err);background:var(--errb)}
 .btn-check{
-  width:100%;padding:13px;background:var(--c4);color:#fff;
+  width:100%;padding:13px;background:#1a6ea8;color:#fff;
   border:none;border-radius:var(--rs);font-family:var(--sans);
   font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;
 }

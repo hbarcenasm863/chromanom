@@ -64,6 +64,28 @@ versión corregida más un informe; Claude aplica el informe completo, regenera
 lo que dependa (p. ej. `saber-juego.js`) y deja constancia en el historial de
 cuántos agentes participaron y qué hallaron.
 
+## Regla: MDEC y principios de Mayer, siempre
+
+Pedido por el docente (29-12-2026). En toda página, pregunta, guía, video o simulación se tienen en cuenta el
+**MDEC** (solo con los tonos predefinidos y solo para las partes del nombre o de la fórmula) y los **principios
+del aprendizaje multimedia de Mayer**: una idea por cuadro, texto corto junto a lo que nombra, lo que no actúa
+atenuado y pasos al ritmo del estudiante («Anterior» y «Siguiente»).
+
+**Nombres específicos en 11.° (30-12-2026).** Se nombran las enzimas, los catalizadores y los reactivos concretos y
+se explica qué hacen. Simplificar no es quitar el término ni crear errores conceptuales.
+
+## Regla: los mecanismos de reacción van solo como Profundización
+
+Decidido por el docente (29-12-2026), por ser un sitio de bachillerato. El texto principal, las animaciones, las
+guías y las preguntas explican solo **qué entra, qué sale, qué enlace se rompe y cuál se forma**. Los mecanismos
+(SN1, SN2, E1, E2, carbocatión, electrófilo, nucleófilo, radicales, flechas de electrones) van en
+`<details class="rx-more rx-prof">` cerrado, con el título «Profundización opcional · no se evalúa».
+- Una pregunta que exige mecanismo lleva `prof:1`: no sale en el juego, los laberintos ni las evaluaciones; en el
+  «Banco de preguntas» se ve con la etiqueta «Profundización» y el docente puede elegirla a mano.
+- Las 42 animaciones de `reacciones.html` están en `rxna-1.js` a `rxna-4.js` y las dibuja `rxn-anim.js` (el formato
+  está en su encabezado). Un ejemplo real por reacción y un cambio por cuadro. Después de tocarlas:
+  `node herramientas/validar-rxnanim.js` (0 errores) y mirarlas en pantalla.
+
 ## Banco de preguntas del panel docente (22-11-2026)
 
 La pestaña «📚 Banco de preguntas» (`banco-sel.js`, igual en los tres sitios) filtra las

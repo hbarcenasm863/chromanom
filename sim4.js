@@ -51,7 +51,7 @@ function deslizador(cont,etq,min,max,paso,val,fn){var l=el('label',{class:'sim-r
   function upd(){v.textContent=fn(+r.value);}r.addEventListener('input',upd);upd();return r;}
 function pildoras(cont,ops,ini,fn){var s=el('div',{class:'seg',role:'group'});ops.forEach(function(o){var b=el('button',{type:'button'},o[1]);b.dataset.k=o[0];if(o[0]===ini)b.classList.add('on');s.appendChild(b);});
   s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});fn(b.dataset.k);});cont.appendChild(s);return s;}
-function nota(box,html){var n=el('div',{class:'sim-msg','aria-live':'polite'},html);box.appendChild(n);return n;}
+function nota(box,html){var n=el('div',{class:'sim-msg','aria-live':'polite'},html),cs=box.querySelectorAll('.sim-cv'),c=cs[cs.length-1];if(c)c.insertAdjacentElement('afterend',n);else box.appendChild(n);return n;}
 
 var SIM={};
 
