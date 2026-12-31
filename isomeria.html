@@ -31,7 +31,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fundamentos.css?v=101">
+<link rel="stylesheet" href="fundamentos.css?v=102">
 <style>
 :root{
   --bg:#f6fafe;--surf:#fff;--surf2:#e8f4fb;--brd:#d0e6f5;
@@ -194,6 +194,7 @@ table.tbl{border-collapse:collapse;width:100%;font-size:.84rem;min-width:0}
 }
 </style>
 <link rel="stylesheet" href="chromanom.css?v=97">
+<style>/*r4pasos*/.pas-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pas-b button{min-height:44px}.pas-b button:disabled{opacity:.4;cursor:default}.pas-n{display:block;font-size:1rem;font-weight:800;color:#0f4c75}</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -381,9 +382,11 @@ table.tbl{border-collapse:collapse;width:100%;font-size:.84rem;min-width:0}
       </div>
       <label for="giro-r" style="font-size:.8rem;font-weight:800;color:var(--dimmer)">Gira el carbono de la derecha: <span id="giro-g">0°</span></label>
       <input type="range" class="lab-range" id="giro-r" min="0" max="180" value="0" step="1">
-      <div class="lab-msg" id="giro-msg" aria-live="polite"></div>
+      <div id="giro-e" role="img" aria-label="Energía que cuesta el giro"></div>
+      <div class="lab-msg" id="giro-msg" aria-live="polite" style="min-height:8.5em"></div>
     </div>
   </div>
+  <div id="giro-par" hidden></div>
   <div class="figs two" id="fig-cistrans"></div>
   <p>El <i>cis</i>-but-2-eno hierve a 3,7 °C y el <i>trans</i>-but-2-eno a 0,9 °C: son sustancias diferentes con la misma fórmula (C₄H₈) y la misma conectividad.</p>
 
@@ -687,7 +690,7 @@ put('fig-nocistrans',
   fig(P2.metilprop(),nm('r:2-metil|c:prop|i:-1-en|g:o',1),'El C1 tiene dos H y el C2 tiene dos CH₃.','no','<span class="tag no">sin cis/trans</span>'));
 put('fig-grasas',
   fig(acidoGraso(true),'ácido oleico (doble enlace <i>cis</i>)','Cadena con "codo": aceite de oliva, líquido (funde a 13 °C).','yes fa')+
-  fig(acidoGraso(false),'ácido elaídico (doble enlace <i>trans</i>)','Cadena casi recta: grasa trans, sólida (funde a 44 °C).','no fa'));
+  fig(acidoGraso(false),'ácido elaídico (doble enlace <i>trans</i>)','Cadena casi recta: grasa trans, sólida (funde a 45 °C).','no fa'));
 put('fig-but2ol',fig(Q.but2ol(),'los dos enantiómeros del '+nm('c:but|i:an|g:-2-ol',1),'C* unido a H, OH, CH₃ y CH₂−CH₃. Por más que gires una molécula, no coincide con la otra.'));
 put('fig-lactico',fig(Q.lactico(),nm('g:ácido |r:2-hidroxi|c:prop|i:an|g:oico',1)+' (ácido láctico)','El OH es aquí un sustituyente ① (hidroxi-) porque el grupo principal ④ es el COOH.'));
 put('fig-alanina',
@@ -948,7 +951,7 @@ Object.keys(PRACT).forEach(renderPractice);
   <div>Licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es" style="color:#fff;text-decoration:underline">CC BY-NC 4.0</a> (uso libre sin fines comerciales, citando al autor) · <a href="citar.html" style="color:#fff;text-decoration:underline">Cómo citar</a> · <a href="mailto:harvey.barcenas604@educacionbogota.edu.co" style="color:#fff;text-decoration:underline">Contacto</a> · <a href="citar.html#privacidad" style="color:#fff;text-decoration:underline">Privacidad</a></div>
   <div style="font-size:.7rem;opacity:.9">Privacidad: en modo libre no se registra nada; en modo estudiante solo se escribe un código, que el docente asocia con el nombre en su propia hoja.</div>
 </footer>
-<script src="fundamentos.js?v=101"></script>
+<script src="fundamentos.js?v=102"></script>
 <script>
 (function(){
 var FU=window.FUND;if(!FU)return;
@@ -962,25 +965,37 @@ function modelo(){
   if(modo===2){
     grupo(-1.22,0,true);grupo(-1.22,Math.PI,false);
     grupo(1.22,ph,true);grupo(1.22,Math.PI+ph,false);
-    var roto=ov<0.92,c=roto?'#ef4444':'#a78bfa';
-    bd.unshift([0,1,roto?1:2,roto?'#ef4444':'#94a3b8']);
+    var roto=ov<0.3,c=roto?'#ef4444':ov<.92?'#f59e0b':'#a78bfa';
+    bd.unshift([0,1,roto?1:2,'#94a3b8']);
     lobes=[{at:0,d:[0,0,1],c:c},{at:0,d:[0,0,-1],c:c},{at:1,d:[0,-Math.sin(ph),Math.cos(ph)],c:c},{at:1,d:[0,Math.sin(ph),-Math.cos(ph)],c:c}];
   }else{
     grupo(-1.22,0,true);grupo(-1.22,2.094,false);grupo(-1.22,4.189,false);
     grupo(1.22,ph,true);grupo(1.22,ph+2.094,false);grupo(1.22,ph+4.189,false);
     bd.unshift([0,1,1]);
   }
-  return {at:at,bd:bd,lobes:lobes};
+  /* los nombres van encima de todo: antes las varillas tapaban «CH₃» y «C» */
+  var lab=at.map(function(a,i){var t=a.lt||a.el;a.lt=' ';return {at:i,t:t,dy:4};});
+  return {at:at,bd:bd,lobes:lobes,lab:lab};
 }
 var ctl=FU.mol3d(document.getElementById('giro-svg'),modelo,{escala:56,ay:0.22,ax:-0.18,vel:0.12});
+/* energía del giro: en el doble enlace hay que romper el π (≈270 kJ/mol a 90°); en el butano el máximo es de unos 19 kJ/mol */
+function energia(){var r=phi*Math.PI/180;return modo===2?270*Math.pow(Math.sin(r),2):Math.max(0,9.767+2.267*Math.cos(r)-0.267*Math.cos(2*r)+7.233*Math.cos(3*r));}
+var roto=document.createElement('span');roto.textContent='π roto';roto.style.cssText='position:absolute;left:50%;bottom:4px;transform:translateX(-50%);background:#fff;color:#b91c1c;border:2px solid #b91c1c;border-radius:999px;padding:2px 12px;font-weight:800;font-size:1rem;display:none;pointer-events:none';document.getElementById('giro-svg').parentNode.appendChild(roto);
+function mini(t){var c=t?'M':'M',a='<svg viewBox="0 0 200 120" style="width:100%;max-width:230px;height:auto" role="img" aria-label="'+(t?'trans':'cis')+'-but-2-eno">',l=function(x1,y1,x2,y2){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#0d2233" stroke-width="3"/>';},x=function(s,u,v){return '<text x="'+u+'" y="'+v+'" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-weight="800" font-size="19" fill="'+(s==='H'?'#475569':'#0d2233')+'">'+s+'</text>';};
+  return a+l(82,56,118,56)+l(82,64,118,64)+l(62,48,46,32)+l(62,72,46,88)+l(138,48,154,32)+l(138,72,154,88)+x('C',71,60)+x('C',129,60)+x('CH₃',34,20)+x('H',36,100)+x(t?'H':'CH₃',t?164:166,20)+x(t?'CH₃':'H',t?166:164,100)+'</svg>';}
+document.getElementById('giro-par').innerHTML='<div class="figs two"><div class="fig"><div class="fig-cap">Empezaste aquí: <i>cis</i></div>'+mini(false)+'<div class="fig-sub">los dos CH₃ del mismo lado</div></div><div class="fig"><div class="fig-cap">Llegaste aquí: <i>trans</i></div>'+mini(true)+'<div class="fig-sub">un CH₃ a cada lado</div></div></div>';
+function barra(){var E=energia(),p=Math.max(1,E/270*100),c=E>120?'#b91c1c':E>40?'#b45309':'#15803d';
+  document.getElementById('giro-e').innerHTML='<div style="display:flex;justify-content:space-between;font-size:.88rem;font-weight:800;color:#334155;margin:4px 0"><span>Energía en esta posición</span><span style="color:'+c+'">'+Math.round(E)+' kJ/mol</span></div><div style="height:18px;border-radius:999px;background:#e2e8f0;overflow:hidden"><div style="height:100%;width:'+p.toFixed(1)+'%;background:'+c+';border-radius:999px"></div></div><div style="font-size:.8rem;color:#475569;margin:3px 0 8px">La barra llena son 270 kJ/mol.</div>';}
 function msg(){
+  barra();var ovl=Math.abs(Math.cos(phi*Math.PI/180));roto.style.display=modo===2&&ovl<.3?'':'none';document.getElementById('giro-par').hidden=!(modo===2&&phi===180);document.getElementById('fig-cistrans').style.display=modo===2&&phi===180?'none':'';
   var g=document.getElementById('giro-msg'),ov=Math.round(Math.abs(Math.cos(phi*Math.PI/180))*100);
   document.getElementById('giro-g').textContent=phi+'°';
   document.getElementById('giro-badge').textContent=modo===2?'C=C · solapamiento π: '+ov+'\u00a0%':'C−C · gira libremente';
-  if(modo===1){g.innerHTML='En un enlace <b>sencillo</b> los carbonos giran libremente: a '+phi+'° sigue siendo <b>el mismo butano</b>, solo cambió su forma en el espacio (una <i>conformación</i>). Por eso el butano no tiene isómeros cis/trans.';return;}
+  if(modo===1){g.innerHTML='En un enlace <b>sencillo</b> los carbonos giran libremente: basta muy poca energía (como máximo unos 19 kJ/mol). A '+phi+'° sigue siendo <b>el mismo butano</b>, solo cambió su forma en el espacio (una <i>conformación</i>). Por eso el butano no tiene isómeros cis/trans.';return;}
   if(phi===0)g.innerHTML='Los dos CH₃ están <b>del mismo lado</b>: <b><i>cis</i>-but-2-eno</b>. Las nubes moradas son los orbitales p: están paralelos y forman el enlace π.';
   else if(phi===180)g.innerHTML='Los dos CH₃ quedaron <b>en lados opuestos</b>: <b><i>trans</i>-but-2-eno</b>. Para llegar aquí hubo que romper el enlace π: en la realidad eso no pasa a temperatura ambiente, así que cis y trans son <b>dos sustancias distintas</b>.';
-  else if(ov<92)g.innerHTML='⚠️ Los orbitales p ya no están paralelos (solapamiento '+ov+'\u00a0%): <b>el enlace π se rompe</b>. Romperlo cuesta unos 270 kJ/mol, mucha más energía de la que hay a temperatura ambiente: por eso el doble enlace <b>no gira</b>.';
+  else if(ov<30)g.innerHTML='<b>El enlace π se rompió:</b> las nubes de los dos carbonos ya no coinciden. Romperlo cuesta unos <b>270 kJ/mol</b>, muchísimo más de lo que hay a temperatura ambiente. Por eso el doble enlace <b>no gira</b>.';
+  else if(ov<92)g.innerHTML=(phi<90?'<b>El enlace π se está rompiendo:</b> las nubes de los dos carbonos coinciden cada vez menos y la energía sube.':'<b>El enlace π se vuelve a formar</b> del otro lado: las nubes coinciden cada vez más y la energía baja.');
   else g.innerHTML='Al girar, los orbitales p empiezan a desalinearse (solapamiento '+ov+'\u00a0%). Sigue girando…';
 }
 document.getElementById('giro-r').addEventListener('input',function(){phi=+this.value;ctl.redibuja();msg();});
@@ -996,9 +1011,9 @@ document.querySelector('#giro-seg [data-m="2"]').click();
 <script src="fx-libro.js?v=97"></script>
 <script src="site-ui.js?v=101"></script>
 <script src="calidad.js?v=97"></script>
-<script src="tarjetas.js?v=1"></script>
+<script src="tarjetas.js?v=2"></script>
 <script>window.PANTALLA_EXTRA=['.lab'];</script>
-<script src="pantalla.js?v=97"></script>
+<script src="pantalla.js?v=98"></script>
 <script src="narracion.js?v=97"></script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
 <script src="claves.js?v=1"></script>

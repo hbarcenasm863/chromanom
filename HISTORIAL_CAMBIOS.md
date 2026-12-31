@@ -7,6 +7,32 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2026-12-31 (264) — Auditoría completa, reacciones sin mecanismos y animaciones nuevas
+
+**Contexto.** El docente pidió una auditoría química, biológica, didáctica y de redacción de los tres sitios, sobre todo de las reacciones orgánicas, sus animaciones y sus conceptos. Pidió no usar mecanismos (es bachillerato), tener siempre en cuenta el MDEC y los principios de Mayer, y rediseñar las animaciones al estilo de los videos. Decidió que los mecanismos queden como **Profundización opcional**, cerrada y no evaluada. En 11.° se nombran las enzimas, catalizadores y reactivos concretos y se explica qué hacen.
+
+**Reacciones.**
+- Las 42 animaciones de `reacciones.html` son nuevas (`rxn-anim.js`, `rxna-1.js` a `rxna-4.js`): un ejemplo real por reacción, un cambio por cuadro, qué enlace se rompe, qué entra, qué sale y qué se forma. Los nombres llevan los colores del MDEC.
+- El texto principal, las guías, el generador, el laboratorio y las simulaciones ya no explican con mecanismos. Las preguntas que los exigen llevan `prof:1` y no salen en el juego, los laberintos ni las evaluaciones; el docente puede escogerlas en el «Banco de preguntas».
+- `herramientas/validar-rxnanim.js` revisa que no se pierdan átomos ni enlaces.
+
+**Simulaciones por pasos** (`sim4.js`, `simx.js`, `cadenas.html`, `carbono.html`, `isomeria.html`): jabón, ADN, sacarasa, traducción, invernadero, destilación, polímero, evaporación, molécula de H₂, conformaciones, giro del C=C, cerrar la cadena, enlaces σ y π, y mezcla de orbitales. Conservan su modo libre.
+
+**Páginas.** Recuadro «Palabras clave» (`claves.js`) en isomería, grupos, teoría y cadenas. Los colores del MDEC ya no se usan para otras cosas (carbonos 1.° a 4.°, gráficas, botones del juego, tipos de reacción). Guías en PDF regeneradas. `citar.html` ya cabe en el celular.
+
+**Auditoría.** Agentes expertos trabajaron por bloques (reacciones, resto de páginas, didáctica y redacción, animaciones); dos de ellos no hicieron las animaciones y las revisaron cuadro por cuadro. Lo más importante que se corrigió:
+- Prueba del bromo: los dos Br se dibujaban del mismo lado. Esterificación y sulfonación: son reversibles y ahora llevan ⇌.
+- «Prop-1-in-1-uro de sodio» como nombre de la sal del propino.
+- Invernadero: el CO₂ vibraba de una forma que no absorbe infrarrojo; ahora se dobla.
+- Destilación: la cadena de «más de 350 °C» tenía 17 carbonos (hierve a 302 °C); ahora tiene 24. Una nota explica la torre al vacío.
+- Sacarasa: el agua se gasta en la hidrólisis, y el sitio activo se ajusta a la molécula. Traducción y ADN: extremos 5′ y 3′ y factor de liberación.
+
+**Currículo.** Los mecanismos aparecen en el DBA de 11.°, pero el docente decidió dejarlos como profundización.
+
+**Pruebas.** Todas las páginas abiertas a 390 y 1280 px, sin errores ni desbordes; `datos.js`, `revisar-sitio.js` y los validadores de reacciones en orden. No se probó en un teléfono real ni se revisaron los dibujos de los mecanismos opcionales, solo su texto.
+
+**Pendiente para el docente.** Confirmar el nombre «prop-1-in-1-uro de sodio», que el auditor citó de memoria. Algunas preguntas antiguas del juego tienen la opción correcta mucho más larga que las demás. **Pasos manuales.** Ninguno. `sw.js` pasa a `chromanom-v169`.
+
 ## 2026-12-29 (263) — Tres videos nuevos y corrección de la voz de «ebullición»
 
 **Contexto.** Se terminaron los otros tres videos de ChromaNom de la lista que aprobó el docente. Cuando él avisó que un video de IonNom decía mal «pH», se revisaron las voces de todos y apareció otra palabra que fallaba.

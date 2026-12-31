@@ -1196,20 +1196,20 @@ window.addEventListener('afterprint',function(){
 <div id="ex-print-root" aria-hidden="true"></div>
 <script src="fx-libro.js?v=97"></script>
 <script src="temas-lab.js?v=101"></script>
-<script src="docente-datos.js?v=123"></script>
-<script src="mdec-moleculas.js?v=2"></script>
+<script src="docente-datos.js?v=124"></script>
+<script src="mdec-moleculas.js?v=3"></script>
 <script src="mdec-saber.js?v=3"></script>
 <script src="revision-ref.js?v=123"></script>
-<script src="saber-icfes.js?v=99"></script>
+<script src="saber-icfes.js?v=102"></script>
 <script src="icfes-datos.js?v=97"></script>
 <script src="referentes-men.js?v=2"></script>
 <script src="banco-sel-cfg.js?v=3"></script>
-<script src="banco-sel.js?v=5"></script>
-<script src="docente-app.js?v=101"></script>
-<script src="fundamentos.js?v=101"></script>
-<script src="temas-extra.js?v=97"></script>
-<script src="temas-11.js?v=97"></script>
-<script src="laberinto.js?v=97"></script>
+<script src="banco-sel.js?v=6"></script>
+<script src="docente-app.js?v=102"></script>
+<script src="fundamentos.js?v=102"></script>
+<script src="temas-extra.js?v=98"></script>
+<script src="temas-11.js?v=98"></script>
+<script src="laberinto.js?v=98"></script>
 <script src="crucigrama.js?v=97"></script>
 <script src="ahorcado-datos.js?v=101"></script>
 <script src="palabras-dba-datos.js?v=1"></script>
@@ -1222,11 +1222,11 @@ window.addEventListener('afterprint',function(){
 <script src="site-ui.js?v=101"></script>
 <script src="calidad.js?v=97"></script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
-<script src="contador.js?v=101" data-sitio="chromanom" defer></script>
+<script src="contador.js?v=102" data-sitio="chromanom" defer></script>
 <script>
 /* Pestaña «Laboratorio»: carga el laboratorio solo cuando se abre */
 (function(){var b=document.getElementById('tab-laboratorio'),c=document.getElementById('lb-app'),ya=false;if(!b||!c)return;
-  function abre(){if(ya)return;ya=true;var F=['lab3d.js?v=99','lab3d-mas.js?v=99','lab3d-practicas.js?v=99','lab3d-practicas2.js?v=99'],i=0;(function sig(){if(i>=F.length){LAB3D.docente(c,'laboratorio.html');return;}var s=document.createElement('script');s.src=F[i++];s.onload=sig;s.onerror=function(){ya=false;c.innerHTML='<p>No se pudo cargar. Revisa la conexión y abre otra vez esta pestaña.</p>';};document.body.appendChild(s);})();}
+  function abre(){if(ya)return;ya=true;var F=['lab3d.js?v=99','lab3d-mas.js?v=99','lab3d-practicas.js?v=101','lab3d-practicas2.js?v=99'],i=0;(function sig(){if(i>=F.length){LAB3D.docente(c,'laboratorio.html');return;}var s=document.createElement('script');s.src=F[i++];s.onload=sig;s.onerror=function(){ya=false;c.innerHTML='<p>No se pudo cargar. Revisa la conexión y abre otra vez esta pestaña.</p>';};document.body.appendChild(s);})();}
   b.addEventListener('click',abre);b.addEventListener('focus',abre);if(location.hash==='#laboratorio'||b.getAttribute('aria-selected')==='true')abre();})();
 </script>
 </body>

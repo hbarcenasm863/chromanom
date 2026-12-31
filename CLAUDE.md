@@ -278,6 +278,11 @@ montaje sin los rótulos, y en celular horizontal el laboratorio ocupa toda la p
   CC BY-SA, y la cita siempre debajo. Wikimedia limita las descargas
   automáticas (error 429): bajar las imágenes de a una y con pausas.
 
+- **Simulaciones por pasos (sesión 264).** `sim4.js` y `simx.js` traen el motor `PASOS` (el mismo en los dos): botones
+  «Anterior», «Repetir» y «Siguiente», una frase por paso, nada avanza solo y lo que no actúa se ve atenuado; una segunda
+  pestaña deja el modo libre. Toda simulación nueva de un proceso se escribe así. `claves.js` pinta el recuadro «Palabras
+  clave» al inicio de las páginas.
+
 - **Guías descargables (`guias.html`).** Los PDF de `pdf/guia-*.pdf` son archivos fijos generados desde `guias.html` y `referencia.html` (carta horizontal, con logo y marca de agua). Si se cambia el contenido de una guía, correr `node herramientas/generar-guias-pdf.js . pdf` (con `FUENTES=<node_modules/@fontsource>` para la letra Outfit) y subir los PDF en el mismo commit. Las estructuras de las guías van **dibujadas en SVG** con el código de cuatro colores y sin paréntesis; nunca escribir ramas entre paréntesis.
 
 - **Modo tarjetas y accesos del panel docente (versión 2.112).** `tarjetas.js` (el mismo archivo en BioNom, ChromaNom e IonNom; solo cambia su bloque `SITIO`) convierte las `section.sec[id]` de las páginas con índice `.toc` en tarjetas (mazo, anterior/siguiente, «Ver todo seguido» en `chromanom_vista`). Una página nueva con secciones lo recibe con `<script src="tarjetas.js">` al final. `acceso-docente.js` pide código al abrir `docente.html` (los valida el script aparte `accesos-docentes.gs`, que vive en el repositorio de BioNom y es el mismo para los tres sitios; clave en su propiedad `ADMIN_CLAVE`); está apagado mientras `ACTIVO=false` (ver README). La guía «¿Cómo funciona ChromaNom?» se abre sola la primera vez (`chromanom_tour_visto`).

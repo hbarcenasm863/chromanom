@@ -31,7 +31,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fundamentos.css?v=101">
+<link rel="stylesheet" href="fundamentos.css?v=102">
 <link rel="stylesheet" href="chromanom.css?v=97">
 <style>
 /* Promoción electrónica */
@@ -45,6 +45,7 @@
 .dato b{display:block;font-family:'Fraunces',serif;font-size:1.5rem;color:var(--brand-d)}
 .dato span{font-size:.76rem;color:var(--dimmer);font-weight:700}
 </style>
+<style>/*r4pasos*/.pas-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pas-b button{min-height:44px}.pas-b button:disabled{opacity:.4;cursor:default}.pas-n{display:block;font-size:1rem;font-weight:800;color:#0f4c75}</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -152,7 +153,7 @@
 <section class="sec" id="mezcla">
   <div class="sec-kicker">Animación 3D</div>
   <h2>Mira cómo se mezclan los orbitales</h2>
-  <p>Así se ven en el espacio los orbitales del carbono. El <b style="color:#2563eb">2s</b> es una esfera y cada <b style="color:#15803d">2p</b> tiene dos lóbulos sobre un eje (x, y o z). Al hibridarse, los que participan se funden y salen convertidos en orbitales <b>nuevos e iguales</b>, con un lóbulo grande que apunta hacia donde se formará el enlace. Elige una hibridación y <b>arrastra</b> el modelo para girarlo.</p>
+  <p>Así se ven en el espacio los orbitales del carbono. El <b style="color:#2563eb">2s</b> es una esfera y cada <b style="color:#15803d">2p</b> tiene dos lóbulos sobre un eje (x, y o z). Al hibridarse, los que participan se funden y salen convertidos en orbitales <b>nuevos e iguales</b>, con un lóbulo grande que apunta hacia donde se formará el enlace. Elige una hibridación, avanza con «Siguiente» y <b>arrastra</b> el modelo para girarlo.</p>
   <div class="lab">
     <div class="lab-view">
       <span class="lab-badge" id="mz-badge">2s + 2p</span>
@@ -163,8 +164,8 @@
         <button type="button" data-k="pure">Sin mezclar</button><button type="button" data-k="sp3">sp³</button><button type="button" data-k="sp2">sp²</button><button type="button" data-k="sp">sp</button>
       </div>
       <div class="chips-row" id="mz-cuenta" aria-hidden="true" style="margin-top:0"></div>
-      <div class="lab-msg" id="mz-msg" aria-live="polite"></div>
-      <div class="links-row"><button type="button" class="btn-sm" id="mz-otra">▶ Ver la mezcla otra vez</button></div>
+      <div class="lab-msg" id="mz-msg" aria-live="polite" style="min-height:9em"></div>
+      <div class="pas-b"><button type="button" class="btn-sm" id="mz-ant">◀ Anterior</button><button type="button" class="btn-sm prim" id="mz-sig">Siguiente ▶</button></div>
     </div>
   </div>
   <div class="key">🔑 Fíjate en la cuenta: <b>los orbitales no se crean ni se pierden</b>. Si se mezclan 4 (1 s + 3 p) salen 4 sp³; si se mezclan 3, salen 3 sp² y queda <b>1 p</b> sin mezclar; si se mezclan 2, salen 2 sp y quedan <b>2 p</b>. Esos p sobrantes son los que forman los enlaces π.</div>
@@ -213,7 +214,7 @@
   <div class="sec-kicker">Sencillos, dobles y triples</div>
   <h2>Enlaces σ (sigma) y π (pi)</h2>
   <p>Entre dos átomos, el <b>primer enlace</b> siempre es <b>σ</b>: los orbitales se solapan <b>de frente</b>. Si hay un segundo o un tercer enlace, son <b>π</b>: los orbitales p sin hibridar se solapan <b>de lado</b>, por encima y por debajo del eje (las nubes moradas del modelo del eteno).</p>
-  <p>Mira cómo se forman en la animación: los orbitales híbridos del carbono van en gris, el 1s del H en azul, los p sin hibridar en verde, los enlaces <b style="color:#b45309">σ</b> en dorado y las nubes <b style="color:#7e22ce">π</b> en morado.</p>
+  <p>Mira cómo se forman paso a paso, con «Siguiente»: los orbitales híbridos del carbono van en gris, el 1s del H en azul, los p sin hibridar en verde, los enlaces <b style="color:#b45309">σ</b> en dorado y las nubes <b style="color:#7e22ce">π</b> en morado.</p>
   <div class="lab">
     <div class="lab-view">
       <span class="lab-badge" id="ef-badge">CH₄</span>
@@ -224,8 +225,8 @@
         <button type="button" data-k="metano">Metano</button><button type="button" data-k="eteno">Eteno</button><button type="button" data-k="etino">Etino</button>
       </div>
       <div class="chips-row" id="ef-cuenta" aria-hidden="true" style="margin-top:0"></div>
-      <div class="lab-msg" id="ef-msg" aria-live="polite"></div>
-      <div class="links-row"><button type="button" class="btn-sm" id="ef-otra">▶ Formar los enlaces otra vez</button></div>
+      <div class="lab-msg" id="ef-msg" aria-live="polite" style="min-height:9em"></div>
+      <div class="pas-b"><button type="button" class="btn-sm" id="ef-ant">◀ Anterior</button><button type="button" class="btn-sm prim" id="ef-sig">Siguiente ▶</button></div>
     </div>
   </div>
   <div class="tbl-wrap"><table class="tbl">
@@ -270,7 +271,7 @@
 <div class="fase-sig" id="fase-sig"></div>
 </div>
 
-<script src="fundamentos.js?v=101"></script>
+<script src="fundamentos.js?v=102"></script>
 <script>
 (function(){
 var FU=window.FUND;
@@ -350,11 +351,11 @@ var FU=window.FUND;
 // en el centro (mismo color) y salen en las direcciones de la nueva forma.
 (function(){
   var svg=document.getElementById('mz');if(!svg)return;
-  var S=78,ay=0.6,ax=-0.32,drag=null,pausa=false;
+  var S=78,ay=0.6,ax=-0.32,drag=null;
   var quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CS='#2563eb',CP='#15803d',HC={sp3:'#0f766e',sp2:'#7c3aed',sp:'#c2410c'};
   var ESF={fo:0,fl:.42,fw:.42,bo:0,bl:.01,bw:.01},PP={fo:.56,fl:.56,fw:.29,bo:-.56,bl:.56,bw:.29},
-      HY={fo:.74,fl:.74,fw:.37,bo:-.17,bl:.17,bw:.16},MX={fo:0,fl:.3,fw:.3,bo:0,bl:.01,bw:.01};
+      HY={fo:.74,fl:.74,fw:.37,bo:-.17,bl:.17,bw:.16},MX={fo:0,fl:.46,fw:.46,bo:0,bl:.01,bw:.01};
   var X=[1,0,0],Y=[0,1,0],Z=[0,0,1];
   // orbitales: 0 = s, 1 = px, 2 = py, 3 = pz
   var PURO=[{d:Y,f:ESF,c:CS},{d:X,f:PP,c:CP},{d:Y,f:PP,c:CP},{d:Z,f:PP,c:CP}];
@@ -363,12 +364,14 @@ var FU=window.FUND;
     sp2:{dirs:[[0,1,0],[.866,-.5,0],[-.866,-.5,0],null],n:3,ang:'120°',geo:'trigonal plana'},
     sp:{dirs:[[-1,0,0],[1,0,0],null,null],n:2,ang:'180°',geo:'lineal'}
   };
+  /* tres momentos: antes, se mezclan, después */
   var MSG={
-    pure:'<b>Sin mezclar:</b> el 2s (esfera azul) y los tres 2p (px, py, pz), cada uno sobre su eje y a 90° de los otros. Con esta forma el carbono no podría hacer 4 enlaces iguales.',
-    sp3:'<b>sp³:</b> se mezclan <b>1 s + 3 p</b> y salen <b>4 orbitales sp³</b> iguales, que se separan al máximo: forma <b>tetraédrica</b>, 109,5°. No queda ningún p: solo enlaces sencillos (σ), como en el metano.',
-    sp2:'<b>sp²:</b> se mezclan <b>1 s + 2 p</b> y salen <b>3 orbitales sp²</b> en un plano, a 120° (trigonal plana). El <b>p que no se mezcla</b> (verde) queda perpendicular al plano: con él se forma el enlace π del doble enlace.',
-    sp:'<b>sp:</b> se mezclan <b>1 s + 1 p</b> y salen <b>2 orbitales sp</b> opuestos, a 180° (lineal). Quedan <b>2 p sin mezclar</b> (verdes), perpendiculares entre sí: forman los dos enlaces π del triple enlace.'
+    pure:[['Los orbitales del carbono, sin mezclar','El <b>2s</b> es la esfera azul. Los tres <b>2p</b> (verdes) están a 90° unos de otros. Así el carbono no podría hacer 4 enlaces iguales. Elige sp³, sp² o sp.']],
+    sp3:[['Antes','Van a participar los cuatro: <b>1 s + 3 p</b>.'],['Se mezclan','Los cuatro orbitales se funden en el centro del átomo.'],['Después: 4 sp³ iguales','Se separan todo lo que pueden: forma <b>tetraédrica</b>, 109,5°. No sobra ningún p, así que solo hay enlaces sencillos, como en el metano.']],
+    sp2:[['Antes','Van a participar <b>1 s + 2 p</b>. El otro p (en gris) se queda por fuera.'],['Se mezclan','Los tres que participan se funden en el centro. El p gris no cambia.'],['Después: 3 sp² y 1 p','Los 3 sp² quedan en un plano, a <b>120°</b>. El <b>p</b> verde queda perpendicular a ese plano: con él se forma el enlace π.']],
+    sp:[['Antes','Van a participar <b>1 s + 1 p</b>. Los otros dos p (en gris) se quedan por fuera.'],['Se mezclan','Los dos que participan se funden en el centro. Los p grises no cambian.'],['Después: 2 sp y 2 p','Los 2 sp quedan opuestos, a <b>180°</b>. Los <b>2 p</b> verdes forman los dos enlaces π del triple enlace.']]
   };
+  var INI={sp3:['2s','2p','2p','2p'],sp2:['2s','2p','2p','2p'],sp:['2s','2p','2p','2p']},GR='#94a3b8';
   var CUENTA={pure:['2s','2p','2p','2p'],sp3:['sp³','sp³','sp³','sp³'],sp2:['sp²','sp²','sp²','p'],sp:['sp','sp','p','p']};
   function lerp(a,b,t){return a+(b-a)*t;}
   function mezclaCol(a,b,t){var pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16),o='#';
@@ -377,10 +380,10 @@ var FU=window.FUND;
   function forma(a,b,t){var o={};for(var k in a)o[k]=lerp(a[k],b[k],t);return o;}
   // Estado de cada orbital al avanzar t (0 → 1) desde «sin mezclar» hasta el híbrido k
   function estado(k,t){
-    if(k==='pure'||t<=0)return PURO;
+    if(k==='pure')return PURO;
     var tg=T[k],e=t*t*(3-2*t);
     return PURO.map(function(o,i){
-      var dir=tg.dirs[i];if(!dir)return o; // p que no participa
+      var dir=tg.dirs[i];if(!dir)return {d:o.d,f:o.f,c:t<.8?GR:mezclaCol(GR,CP,(t-.8)/.2),q:t<.8?.55:1}; // p que no participa: en gris hasta el final
       if(e<.5){var u=e/.5;return {d:o.d,f:forma(o.f,MX,u),c:mezclaCol(o.c,HC[k],u)};}
       var u2=(e-.5)/.5;return {d:norm([lerp(o.d[0],dir[0],u2),lerp(o.d[1],dir[1],u2),lerp(o.d[2],dir[2],u2)]),f:forma(MX,HY,u2),c:HC[k]};
     });
@@ -396,54 +399,44 @@ var FU=window.FUND;
     var vx=pt.x-pc.x,vy=pt.y-pc.y,L=Math.hypot(vx,vy),ry=w*S*pc.k,rx=Math.max(L,ry),ang=Math.atan2(vy,vx)*180/Math.PI;
     return {z:pc.z,h:'<ellipse cx="'+pc.x.toFixed(1)+'" cy="'+pc.y.toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" transform="rotate('+ang.toFixed(1)+' '+pc.x.toFixed(1)+' '+pc.y.toFixed(1)+')" fill="'+col+'" fill-opacity="'+op+'" stroke="'+col+'" stroke-opacity=".85" stroke-width="1.3"/>'};
   }
-  var actual='pure',seg=null,orbs=PURO;
+  var actual='pure',orbs=PURO;
   function dibuja(){
     var it=[],ejes='';
-    var aOp=actual==='pure'&&!seg?.55:.22;
+    var aOp=actual==='pure'?.55:.22;
     [[X,'x'],[Y,'y'],[Z,'z']].forEach(function(a){var p=pr([a[0][0]*1.45,a[0][1]*1.45,a[0][2]*1.45]),q=pr([-a[0][0]*1.45,-a[0][1]*1.45,-a[0][2]*1.45]);
       ejes+='<line x1="'+q.x.toFixed(1)+'" y1="'+q.y.toFixed(1)+'" x2="'+p.x.toFixed(1)+'" y2="'+p.y.toFixed(1)+'" stroke="#94a3b8" stroke-opacity="'+aOp+'" stroke-width="1.2" stroke-dasharray="4 4"/>'+
         '<text x="'+(p.x*1.06).toFixed(1)+'" y="'+(p.y*1.06).toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-family="JetBrains Mono,monospace" font-size="12" font-weight="800" fill="#64748b" fill-opacity="'+aOp+'">'+a[1]+'</text>';});
     orbs.forEach(function(o){
-      var a=lobulo(o.d,o.f.fo,o.f.fl,o.f.fw,o.c,.42),b=lobulo(o.d,o.f.bo,o.f.bl,o.f.bw,o.c,.2);
+      var a=lobulo(o.d,o.f.fo,o.f.fl,o.f.fw,o.c,.42*(o.q||1)),b=lobulo(o.d,o.f.bo,o.f.bl,o.f.bw,o.c,(o.f.bl>.5?.42:.2)*(o.q||1));
       if(a)it.push(a);if(b)it.push(b);
     });
     it.push({z:0.001,h:'<circle r="9" fill="#0d2233"/><text y="0.5" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-size="10" font-weight="800" fill="#fff">C</text>'});
     it.sort(function(p,q){return p.z-q.z;});
     svg.innerHTML=ejes+it.map(function(x){return x.h;}).join('');
   }
-  function textos(k){
-    document.getElementById('mz-msg').innerHTML=MSG[k];
-    document.getElementById('mz-badge').textContent=k==='pure'?'2s + 2p':k==='sp3'?'1 s + 3 p → 4 sp³':k==='sp2'?'1 s + 2 p → 3 sp² + 1 p':'1 s + 1 p → 2 sp + 2 p';
-    document.getElementById('mz-cuenta').innerHTML=CUENTA[k].map(function(t){var c=t==='2s'?CS:(t==='p'||t==='2p')?CP:HC[k];
-      return '<span style="display:inline-flex;align-items:center;justify-content:center;min-width:46px;padding:4px 10px;border-radius:999px;font-family:JetBrains Mono,monospace;font-weight:800;font-size:.84rem;color:#fff;background:'+c+'">'+t+'</span>';}).join('');
+  var et=0,tt=0,de=0,t0=0,ESP=[0,.5,1],bA=document.getElementById('mz-ant'),bS=document.getElementById('mz-sig');
+  function textos(){var k=actual,m=MSG[k][et],n=MSG[k].length,L0=k==='pure'?CUENTA.pure:et===2?CUENTA[k]:INI[k];
+    document.getElementById('mz-msg').innerHTML=(n>1?'<b class="pas-n">'+(et+1)+' de 3 · '+m[0]+'</b>':'<b class="pas-n">'+m[0]+'</b>')+m[1];
+    document.getElementById('mz-badge').textContent=k==='pure'?'2s + 2p':et<2?(et?'se mezclan…':'antes'):k==='sp3'?'4 sp³':k==='sp2'?'3 sp² + 1 p':'2 sp + 2 p';
+    document.getElementById('mz-cuenta').innerHTML=L0.map(function(t,i){var fuera=k!=='pure'&&!T[k].dirs[i],c=fuera&&et<2?'#64748b':t==='2s'?CS:(t==='p'||t==='2p')?CP:HC[k];if(k!=='pure'&&et===1&&!fuera)c=HC[k];
+      return '<span style="display:inline-flex;align-items:center;justify-content:center;min-width:46px;padding:4px 10px;border-radius:999px;font-family:JetBrains Mono,monospace;font-weight:800;font-size:.84rem;color:#fff;background:'+c+';opacity:'+(fuera&&et<2?.6:1)+'">'+t+'</span>';}).join('');
     document.querySelectorAll('#mz-seg button').forEach(function(b){var on=b.dataset.k===k,c=b.dataset.k==='pure'?'#1a6ea8':HC[b.dataset.k];b.classList.toggle('on',on);b.style.background=on?c:'';b.style.borderColor=on?c:'';});
-  }
-  // Cola de tramos: desde un híbrido se vuelve primero a «sin mezclar»
-  var cola=[];
-  function ir(k,repetir){
-    cola=[];seg=null;
-    if(actual!=='pure'&&(k!==actual||repetir))cola.push({k:actual,de:1,a:0,dur:900});
-    if(k!=='pure'&&(k!==actual||repetir))cola.push({k:k,de:0,a:1,dur:1900});
-    if(quieto){cola=[];orbs=estado(k,1);actual=k;textos(k);dibuja();return;}
-    textos(k);sig();
-  }
-  function sig(){seg=cola.shift()||null;if(seg)seg.t0=performance.now();}
-  var last=performance.now();
+    bA.disabled=et===0;bS.disabled=k==='pure';bS.textContent=et===2?'↺ Al inicio':'Siguiente ▶';}
+  var VIS={pure:[.6,-.32],sp3:[.75,-.25],sp2:[1.02,-.2],sp:[.5,-.35]};
+  function ir(k,e){var otro=k!==actual;actual=k;et=e;de=otro||e===0?ESP[0]:tt;t0=performance.now();if(otro){ay=VIS[k][0];ax=VIS[k][1];}if(quieto||e===0){tt=de=ESP[e];}textos();orbs=estado(k,tt);dibuja();}
+  bA.addEventListener('click',function(){ir(actual,Math.max(0,et-1));});bS.addEventListener('click',function(){ir(actual,et<2?et+1:0);});
   function tick(now){
-    var dt=Math.min(.1,(now-last)/1000);last=now;
-    if(!pausa&&!drag&&!quieto&&!document.hidden)ay+=dt*0.45;
-    if(seg){var u=Math.min(1,(now-seg.t0)/seg.dur);orbs=estado(seg.k,lerp(seg.de,seg.a,u));
-      if(u>=1){actual=seg.a===1?seg.k:'pure';sig();}}
-    else orbs=estado(actual,1);
-    dibuja();requestAnimationFrame(tick);
+    if(!quieto&&tt!==ESP[et]){var u=Math.min(1,(now-t0)/1700);tt=lerp(de,ESP[et],u);}
+    /* se balancea despacio alrededor de la vista en que el p verde se ve de lado */
+    var g=ay;if(!drag&&!quieto&&!document.hidden)ay+=.13*Math.sin(now/1500);
+    orbs=estado(actual,tt);dibuja();ay=g;requestAnimationFrame(tick);
   }
   svg.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,ay:ay,ax:ax};try{svg.setPointerCapture(e.pointerId);}catch(_){}});
   svg.addEventListener('pointermove',function(e){if(!drag)return;ay=drag.ay+(e.clientX-drag.x)*0.012;ax=Math.max(-1.4,Math.min(1.4,drag.ax+(e.clientY-drag.y)*0.01));if(quieto)dibuja();});
   ['pointerup','pointercancel'].forEach(function(t){svg.addEventListener(t,function(){drag=null;});});
   svg.style.cursor='grab';svg.style.touchAction='none';
-  document.getElementById('mz-seg').addEventListener('click',function(e){var b=e.target.closest('button');if(b)ir(b.dataset.k);});
-  document.getElementById('mz-otra').addEventListener('click',function(){ir(actual==='pure'?'sp3':actual,true);});
-  textos('pure');dibuja();requestAnimationFrame(tick);
+  document.getElementById('mz-seg').addEventListener('click',function(e){var b=e.target.closest('button');if(b)ir(b.dataset.k,0);});
+  textos();dibuja();requestAnimationFrame(tick);
 })();
 
 // ── Formación de enlaces σ y π en 3D ──
@@ -471,75 +464,82 @@ var FU=window.FUND;
     it.push({z:pc.z,h:'<ellipse cx="'+pc.x.toFixed(1)+'" cy="'+pc.y.toFixed(1)+'" rx="'+rx.toFixed(1)+'" ry="'+ry.toFixed(1)+'" transform="rotate('+g.toFixed(1)+' '+pc.x.toFixed(1)+' '+pc.y.toFixed(1)+')" fill="'+col+'" fill-opacity="'+(op*.45).toFixed(2)+'" stroke="'+col+'" stroke-opacity="'+(op*.9).toFixed(2)+'" stroke-width="1.2"/>'});
   }
   // híbrido: lóbulo grande hacia d y uno pequeño detrás
-  function hib(at,d,col,it,op){elip(add(at,d,.5),d,.52,.27,col,op==null?1:op,it);elip(add(at,d,-.12),d,.12,.11,col,op==null?1:op,it);}
+  function hib(at,d,col,it,op){if(op!=null&&op<.02)return;elip(add(at,d,.5),d,.52,.27,col,op==null?1:op,it);elip(add(at,d,-.12),d,.12,.11,col,op==null?1:op,it);}
   function porb(at,d,it,op){elip(add(at,d,.42),d,.42,.2,CP,op,it);elip(add(at,d,-.42),d,.42,.2,CP,op,it);}
   function nucleo(p,el,it){var q=pr(p),r=(el==='C'?9:6)*q.k;
     it.push({z:q.z+.001,h:'<circle cx="'+q.x.toFixed(1)+'" cy="'+q.y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+(el==='C'?'#0d2233':'#1d4ed8')+'"/><text x="'+q.x.toFixed(1)+'" y="'+(q.y+.5).toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-size="'+(el==='C'?10:8)*q.k+'" font-weight="800" fill="#fff">'+el+'</text>'});}
   function etiqueta(p,t,col,op,lab){if(op<.5)return;var q=pr(p);lab.push('<text x="'+q.x.toFixed(1)+'" y="'+q.y.toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-size="17" font-weight="900" fill="'+col+'" stroke="#fff" stroke-width="3" paint-order="stroke">'+t+'</text>');}
   var TET=[[0,1,0],[.943,-.333,0],[-.471,-.333,-.816],[-.471,-.333,.816]];
   var X=[1,0,0],Y=[0,1,0],Z=[0,0,1];
-  function nx(v){return [-v[0],v[1],v[2]];}
   var M={
     metano:{
       badge:'CH₄ · C sp³',cuenta:['σ','σ','σ','σ'],
-      msg:['Los 4 hidrógenos se acercan, cada uno con su orbital <b>1s</b> (azul), justo en la dirección de un orbital <b>sp³</b> del carbono…','Cada sp³ se solapa <b>de frente</b> con un 1s: se forman <b>4 enlaces σ</b> C−H (en dorado), a 109,5° entre sí. No hay p sin hibridar, así que no hay enlaces π.'],
+      pasos:[[.55,0,'Los átomos se acercan','Llegan 4 H, cada uno con su orbital 1s (azul). Cada H va hacia un orbital <b>sp³</b> del carbono (gris).'],
+        [1,4,'Se unen de frente: σ','Cada sp³ se encuentra <b>de frente</b> con un 1s. Son <b>4 enlaces σ</b> (en dorado). Como no sobra ningún p, no hay enlaces π.']],
       pinta:function(t,it,lab){
-        var c=[0,0,0],u=tramo(t,0,.65),sg=tramo(t,.6,.85);
+        var c=[0,0,0],u=tramo(t,0,.55),sg=tramo(t,.6,.95);
         nucleo(c,'C',it);
-        TET.forEach(function(d){hib(c,d,HG,it);
+        TET.forEach(function(d,i){hib(c,d,HG,it,1-.6*sg);
           var h=add(c,d,lerp(1.9,1.35,u));elip(h,d,.32,.32,CH,1,it);nucleo(h,'H',it);
           elip(add(c,d,1.02),d,.2,.17,CSIG,sg,it);etiqueta(add(c,d,1.02),'σ','#b45309',sg,lab);});
       }},
     eteno:{
       badge:'CH₂=CH₂ · C sp²',cuenta:['σ','σ','σ','σ','σ','π'],
-      msg:['Dos carbonos <b>sp²</b> se acercan. Cada uno ya tiene sus 2 enlaces σ con H, un sp² que apunta al otro carbono y un <b>p sin hibridar</b> (verde) perpendicular al plano…','Los sp² se solapan <b>de frente</b>: enlace <b>σ</b> C−C. Los dos p, paralelos, se solapan <b>de lado</b> y forman una nube arriba y otra abajo: ¡es <b>un solo enlace π</b>! Total: <b>5 σ + 1 π</b>. El π impide que el doble enlace gire.'],
+      pasos:[[.4,4,'Los dos carbonos se acercan','Cada carbono ya tiene 2 enlaces σ con H. Le quedan un <b>sp²</b> (gris), que apunta al otro carbono, y un <b>p</b> (verde).'],
+        [.6,5,'Primer enlace, de frente: σ','Mira solo los dos <b>sp²</b> del centro: se encuentran <b>de frente</b> y forman el enlace <b>σ</b> entre los carbonos.'],
+        [1,6,'Segundo enlace, de lado: π','Ahora mira los dos <b>p</b> verdes: se unen <b>de lado</b>, arriba y abajo. Las dos nubes moradas son <b>un solo enlace π</b>. Total: 5 σ + 1 π.']],
       pinta:function(t,it,lab){
-        var sep=lerp(.75,0,tramo(t,0,.45)),sg=tramo(t,.42,.6),pi=tramo(t,.62,.9);
+        var sep=lerp(.75,0,tramo(t,0,.4)),sg=tramo(t,.45,.6),pi=tramo(t,.68,.98),ve=tramo(t,.62,.68),ap=1-.8*tramo(t,.4,.45)+.8*ve;/* ap: los p se atenúan mientras se forma σ */
         [-1,1].forEach(function(s){
           var c=[s*(.68+sep),0,0],hacia=[-s,0,0];nucleo(c,'C',it);
-          hib(c,hacia,HG,it);
-          [[s*.5,0,.866],[s*.5,0,-.866]].forEach(function(d){hib(c,d,HG,it);var h=add(c,d,1.3);elip(h,d,.3,.3,CH,1,it);nucleo(h,'H',it);elip(add(c,d,.98),d,.17,.14,CSIG,.85,it);});
-          porb(c,Y,it,1-pi);
+          var lej=1-.7*tramo(t,.4,.45);hib(c,hacia,HG,it,1-.8*ve);
+          [[s*.5,0,.866],[s*.5,0,-.866]].forEach(function(d){hib(c,d,HG,it,lej);var h=add(c,d,1.3);elip(h,d,.3,.3,CH,1,it);nucleo(h,'H',it);elip(add(c,d,.98),d,.17,.14,CSIG,.85*lej,it);});
+          porb(c,Y,it,ap*(1-.75*pi));
         });
-        elip([0,0,0],X,.24,.17,CSIG,sg,it);etiqueta([0,0,0],'σ','#b45309',sg,lab);
-        elip([0,.5,0],X,1.05,.24,CPI,pi,it);elip([0,-.5,0],X,1.05,.24,CPI,pi,it);etiqueta([0,1.0,0],'π','#7e22ce',pi,lab);
+        elip([0,0,0],X,.24,.17,CSIG,sg,it);if(ve<.5)etiqueta([0,-.62,0],'σ: de frente','#b45309',sg,lab);else etiqueta([0,0,0],'σ','#b45309',sg,lab);
+        elip([0,.5,0],X,1.05,.24,CPI,pi,it);elip([0,-.5,0],X,1.05,.24,CPI,pi,it);etiqueta([0,1.05,0],'π: de lado','#7e22ce',pi,lab);
       }},
     etino:{
       badge:'HC≡CH · C sp',cuenta:['σ','σ','σ','π','π'],
-      msg:['Dos carbonos <b>sp</b> se acercan en línea recta. A cada uno le quedan <b>2 p sin hibridar</b> (verdes), perpendiculares entre sí…','Los sp se solapan de frente (<b>σ</b> C−C) y los p se solapan de lado <b>dos veces</b>: una nube π arriba-abajo y otra adelante-atrás. Total: <b>3 σ + 2 π</b>. Las dos nubes rodean el eje como un cilindro.'],
+      pasos:[[.4,2,'Los dos carbonos se acercan','Van en línea recta. Cada carbono ya tiene un enlace σ con H. Le quedan un <b>sp</b> (gris) y <b>dos p</b> (verdes).'],
+        [.6,3,'Primer enlace, de frente: σ','Mira solo los dos <b>sp</b> del centro: se encuentran <b>de frente</b> y forman el enlace <b>σ</b> entre los carbonos.'],
+        [.8,4,'Segundo enlace, de lado: π','Un par de orbitales <b>p</b> se une <b>de lado</b>, arriba y abajo: es el primer enlace <b>π</b>.'],
+        [1,5,'Tercer enlace, de lado: otro π','El otro par de <b>p</b> se une adelante y atrás: es el segundo enlace <b>π</b>. Total: 3 σ + 2 π.']],
       pinta:function(t,it,lab){
-        var sep=lerp(.6,0,tramo(t,0,.45)),sg=tramo(t,.42,.6),pi=tramo(t,.62,.9);
+        var sep=lerp(.6,0,tramo(t,0,.4)),sg=tramo(t,.45,.6),v1=tramo(t,.6,.65),pi=tramo(t,.66,.8),v2=tramo(t,.8,.85),p2=tramo(t,.86,1),at=1-.8*tramo(t,.4,.45),lej=1-.7*tramo(t,.4,.45);
         [-1,1].forEach(function(s){
           var c=[s*(.6+sep),0,0];nucleo(c,'C',it);
-          hib(c,[-s,0,0],HG,it);hib(c,[s,0,0],HG,it);
-          var h=add(c,[s,0,0],1.3);elip(h,X,.3,.3,CH,1,it);nucleo(h,'H',it);elip(add(c,[s,0,0],.98),X,.17,.14,CSIG,.85,it);
-          porb(c,Y,it,1-pi);porb(c,Z,it,1-pi);
+          hib(c,[-s,0,0],HG,it,1-.8*v1);hib(c,[s,0,0],HG,it,lej);
+          var h=add(c,[s,0,0],1.3);elip(h,X,.3,.3,CH,1,it);nucleo(h,'H',it);elip(add(c,[s,0,0],.98),X,.17,.14,CSIG,.85*lej,it);
+          porb(c,Y,it,(at+.8*v1)*(1-.8*pi));porb(c,Z,it,(at+.8*v2)*(1-.8*p2));
         });
-        elip([0,0,0],X,.22,.16,CSIG,sg,it);etiqueta([0,0,0],'σ','#b45309',sg,lab);
-        [[0,.48,0],[0,-.48,0],[0,0,.48],[0,0,-.48]].forEach(function(c){elip(c,X,.95,.21,CPI,pi,it);});
-        etiqueta([0,.95,0],'π','#7e22ce',pi,lab);etiqueta([0,0,.95],'π','#7e22ce',pi,lab);
+        elip([0,0,0],X,.22,.16,CSIG,sg,it);if(v1<.5)etiqueta([0,-.62,0],'σ: de frente','#b45309',sg,lab);else etiqueta([0,0,0],'σ','#b45309',sg,lab);
+        [[0,.48,0],[0,-.48,0],[0,0,.48],[0,0,-.48]].forEach(function(c,i){elip(c,X,.95,.21,CPI,i<2?pi*(1-.45*v2*(1-p2)):p2,it);});
+        etiqueta([0,1.02,0],'π: de lado','#7e22ce',pi,lab);etiqueta([0,-1.3,0],'otro π: de lado','#7e22ce',p2,lab);
       }}
   };
-  var k='metano',t0=performance.now(),DUR=3800,t=0;
+  var k='metano',t0=performance.now(),DUR=1900,t=0,et=0,de=0,hecho=0;/* et: paso actual; t va de «de» hasta el final de ese paso y ahí espera */
   function textos(){
     var m=M[k];document.getElementById('ef-badge').textContent=m.badge;
-    document.getElementById('ef-cuenta').innerHTML=m.cuenta.map(function(x){return '<span style="display:inline-flex;align-items:center;justify-content:center;min-width:38px;padding:4px 10px;border-radius:999px;font-family:Outfit,sans-serif;font-weight:900;font-size:.9rem;color:#fff;background:'+(x==='σ'?'#d97706':'#9333ea')+'">'+x+'</span>';}).join('');
+    document.getElementById('ef-cuenta').innerHTML=m.cuenta.map(function(x,i){var ya=i<hecho;return '<span style="transition:opacity .4s;opacity:'+(ya?1:.22)+';display:inline-flex;align-items:center;justify-content:center;min-width:38px;padding:4px 10px;border-radius:999px;font-family:Outfit,sans-serif;font-weight:900;font-size:.9rem;color:#fff;background:'+(x==='σ'?'#d97706':'#9333ea')+'">'+x+'</span>';}).join('');
     document.querySelectorAll('#ef-seg button').forEach(function(b){var on=b.dataset.k===k,c=HC[b.dataset.k];b.classList.toggle('on',on);b.style.background=on?c:'';b.style.borderColor=on?c:'';});
   }
-  function msg(){document.getElementById('ef-msg').innerHTML=M[k].msg[t<.6?0:1];}
-  var ultimoMsg=-1;
+  var bA=document.getElementById('ef-ant'),bS=document.getElementById('ef-sig');
+  function msg(){var p=M[k].pasos[et],n=M[k].pasos.length;document.getElementById('ef-msg').innerHTML='<b class="pas-n">'+(et+1)+' de '+n+' · '+p[2]+'</b>'+p[3];bA.disabled=et===0;bS.textContent=et===n-1?'↺ Al inicio':'Siguiente ▶';}
   function dibuja(){
     var it=[],lab=[];M[k].pinta(t,it,lab);it.sort(function(a,b){return a.z-b.z;});
     svg.innerHTML=it.map(function(x){return x.h;}).join('')+lab.join('');
-    var mi=t<.6?0:1;if(mi!==ultimoMsg){ultimoMsg=mi;msg();}
+    var P=M[k].pasos,h=t>=P[et][0]-.02?P[et][1]:et?P[et-1][1]:P[0][1];if(h!==hecho){hecho=h;textos();}
   }
-  function ir(nk){k=nk;if(!drag){ay=k==='metano'?1.05:0.35;ax=k==='metano'?-0.2:-0.42;}t0=performance.now();t=quieto?1:0;ultimoMsg=-1;textos();dibuja();}
+  function ir(nk,e){var P;if(nk!==k||!e){if(!drag){ay=nk==='metano'?1.05:0.35;ax=nk==='metano'?-0.2:nk==='etino'?-.5:-0.42;}}
+    k=nk;et=e||0;P=M[k].pasos;de=et?P[et-1][0]:0;t0=performance.now();t=quieto?P[et][0]:de;hecho=et?P[et-1][1]:P[0][1]>3&&k==='metano'?0:P[0][1];textos();msg();dibuja();}
+  bA.addEventListener('click',function(){ir(k,Math.max(0,et-1));});bS.addEventListener('click',function(){ir(k,et<M[k].pasos.length-1?et+1:0);});
   var last=performance.now();
   function tick(now){
     var dt=Math.min(.1,(now-last)/1000);last=now;
-    // gira solo cuando ya se formaron los enlaces, para que la formación se vea de lado
-    if(!drag&&!quieto&&!document.hidden&&t>=1)ay+=dt*0.35;
-    if(!quieto)t=Math.min(1,(now-t0)/DUR);
+    // quieto mientras se forman los enlaces; en el último paso se balancea despacio para ver el volumen
+    var fin=M[k].pasos[et][0];if(!quieto)t=de+(fin-de)*Math.min(1,(now-t0)/DUR);
+    if(!drag&&!quieto&&!document.hidden&&t>=1)ay+=dt*0.22*Math.cos((now-t0)/1600);
     dibuja();requestAnimationFrame(tick);
   }
   svg.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,ay:ay,ax:ax};try{svg.setPointerCapture(e.pointerId);}catch(_){}});
@@ -547,7 +547,6 @@ var FU=window.FUND;
   ['pointerup','pointercancel'].forEach(function(e){svg.addEventListener(e,function(){drag=null;});});
   svg.style.cursor='grab';svg.style.touchAction='none';
   document.getElementById('ef-seg').addEventListener('click',function(e){var b=e.target.closest('button');if(b)ir(b.dataset.k);});
-  document.getElementById('ef-otra').addEventListener('click',function(){ir(k);});
   // La animación arranca cuando la sección aparece en pantalla
   var visto=false;
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(!visto&&es[0].isIntersecting){visto=true;ir(k);}},{threshold:.4}).observe(svg);}
@@ -612,15 +611,15 @@ FU.practica('prac-hib','hibridacion',8,'Practica: átomo de carbono e hibridaci�
 <script src="fx-libro.js?v=97"></script>
 <script src="site-ui.js?v=101"></script>
 <script src="calidad.js?v=97"></script>
-<script src="tarjetas.js?v=1"></script>
+<script src="tarjetas.js?v=2"></script>
 <script>window.PANTALLA_EXTRA=['.lab'];</script>
 <script src="fotos-datos.js?v=97"></script>
 <script src="fotos.js?v=97"></script>
 <script src="videos-datos.js?v=108"></script>
 <script src="videos.js?v=105"></script>
-<script src="pantalla.js?v=97"></script>
+<script src="pantalla.js?v=98"></script>
 <script src="r3d.js?v=98"></script>
-<script src="simx.js?v=98"></script>
+<script src="simx.js?v=99"></script>
 <script src="narracion.js?v=97"></script>
 <script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
 </body>

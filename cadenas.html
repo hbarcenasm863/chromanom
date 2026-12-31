@@ -31,7 +31,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fundamentos.css?v=101">
+<link rel="stylesheet" href="fundamentos.css?v=102">
 <link rel="stylesheet" href="chromanom.css?v=97">
 <style>
 #morph text{font-family:'JetBrains Mono',monospace}
@@ -44,6 +44,7 @@
 .crit .par svg{display:block;margin:6px auto 0;max-width:100%!important;height:58px!important;width:auto!important}
 @media(max-width:700px){.crit{grid-template-columns:1fr}}
 </style>
+<style>/*r4pasos*/.pas-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pas-b button{min-height:44px}.pas-b button:disabled{opacity:.4;cursor:default}.pas-n{display:block;font-size:1rem;font-weight:800;color:#0f4c75}</style>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -122,13 +123,13 @@
 <section class="sec" id="cerrar">
   <div class="sec-kicker">Por su forma</div>
   <h2>Abierta o cerrada: ciérrala tú</h2>
-  <p>Una cadena <b>abierta</b> (acíclica) tiene dos extremos. Si los extremos se unen, la cadena se vuelve <b>cerrada</b> (cíclica). Fíjate en lo que pasa con los hidrógenos al cerrarla.</p>
+  <p>Una cadena <b>abierta</b> (acíclica) tiene dos extremos. Si los extremos se unen, la cadena se vuelve <b>cerrada</b> (cíclica). Avanza con «Siguiente» y fíjate en lo que pasa con los hidrógenos. Aquí se <b>comparan dos fórmulas</b>: no es una reacción que se haga así en el laboratorio.</p>
   <div class="lab">
     <div class="lab-view"><svg id="morph" viewBox="-130 -95 260 190" role="img" aria-label="Cadena de 6 carbonos que se cierra en un anillo"></svg></div>
     <div class="lab-ctl">
-      <div class="links-row" style="margin:0 0 10px"><button type="button" class="btn-sm prim" id="morph-btn">🔄 Cerrar la cadena</button></div>
       <dl class="lab-data" id="morph-data"></dl>
-      <div class="lab-msg" id="morph-msg"></div>
+      <div class="lab-msg" id="morph-msg" aria-live="polite" style="min-height:8em"></div>
+      <div class="pas-b"><button type="button" class="btn-sm" id="morph-ant">◀ Anterior</button><button type="button" class="btn-sm prim" id="morph-sig">Siguiente ▶</button></div>
     </div>
   </div>
 </section>
@@ -155,7 +156,7 @@
   <div class="sec-kicker">Una cadena no está quieta</div>
   <h2>Gira el enlace C−C: conformaciones y energía</h2>
   <div class="meta">Al terminar podrás explicar por qué una cadena de enlaces simples se dobla y cuál forma es la más estable.</div>
-  <p>Los enlaces simples σ permiten que una parte de la molécula gire respecto a la otra. Mirando el enlace de frente (<b>proyección de Newman</b>) verás cómo cambian la forma y la energía. Una cadena larga «se dobla» por estos giros, pero sigue siendo <b>lineal</b>: doblar no es ramificar.</p>
+  <p>Los enlaces simples σ permiten que una parte de la molécula gire respecto a la otra. A la izquierda ves la molécula de costado; a la derecha, la misma molécula mirada de frente, como la ve el ojo: es la <b>proyección de Newman</b>. Abajo, la energía de cada forma. Una cadena larga «se dobla» por estos giros, pero sigue siendo <b>lineal</b>: doblar no es ramificar.</p>
   <p><b>🤔 Predice:</b> en el butano, ¿cuál será la conformación más estable: la que deja los dos CH₃ lo más lejos posible o lo más cerca?</p>
   <div data-simx="conformaciones" data-titulo="Conformaciones del etano y el butano"></div>
 </section>
@@ -186,7 +187,7 @@
 <div class="fase-sig" id="fase-sig"></div>
 </div>
 
-<script src="fundamentos.js?v=101"></script>
+<script src="fundamentos.js?v=102"></script>
 <script src="cadmapa.js?v=97"></script>
 <script>
 (function(){
@@ -198,26 +199,36 @@ document.getElementById('esq').innerHTML='<div class="fig">'+F.fu_butano()+'<div
 
 // ── Cerrar la cadena: zigzag de 6 C → hexágono ──
 (function(){
-  var svg=document.getElementById('morph'),cerrada=false,t=0,L=34;
+  var svg=document.getElementById('morph'),L=34;
   var Z=[],R=[];for(var i=0;i<6;i++){Z.push([(i-2.5)*L*1.05,i%2?-18:18]);var a=(-150+i*60)*Math.PI/180;R.push([46*Math.cos(a),46*Math.sin(a)]);}
-  function pinta(k){
-    var P=Z.map(function(z,i){return [z[0]+(R[i][0]-z[0])*k,z[1]+(R[i][1]-z[1])*k];}),s='';
-    for(var i=0;i<5;i++)s+='<line x1="'+P[i][0].toFixed(1)+'" y1="'+P[i][1].toFixed(1)+'" x2="'+P[i+1][0].toFixed(1)+'" y2="'+P[i+1][1].toFixed(1)+'" stroke="#0d2233" stroke-width="3" stroke-linecap="round"/>';
-    // enlace que cierra el anillo: aparece al final
-    var o=Math.max(0,(k-.75)/.25);
-    if(o>0)s+='<line x1="'+P[5][0].toFixed(1)+'" y1="'+P[5][1].toFixed(1)+'" x2="'+P[0][0].toFixed(1)+'" y2="'+P[0][1].toFixed(1)+'" stroke="#16a34a" stroke-width="4" stroke-linecap="round" opacity="'+o.toFixed(2)+'"/>';
-    P.forEach(function(p,i){var ext=(i===0||i===5);s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(ext?7:5)+'" fill="'+(ext?(o>0?'#16a34a':'#f59e0b'):'#0d2233')+'"/>';});
-    var hx=14-2*k;
-    s+='<text x="0" y="82" text-anchor="middle" font-size="15" font-weight="800" fill="#0d2233">C₆H<tspan font-size="11" dy="4">'+(k>=1?'12':k<=0?'14':'')+'</tspan></text>';
-    s+='<text x="0" y="-78" text-anchor="middle" font-size="12" font-weight="800" fill="'+(k>=1?'#16a34a':'#b45309')+'">'+(k>=1?'cerrada: ciclohexano':k<=0?'abierta: hexano':'cerrando…')+'</text>';
+  /* t: 0 abierta · 1 salieron 2 H · 2 los extremos quedan cerca · 3 nuevo enlace C−C */
+  var TX=[['Cadena abierta: hexano','Tiene dos extremos (en amarillo). Cada extremo termina en un carbono con 3 H; aquí se dibuja uno de ellos.'],
+          ['Sale un H de cada extremo','Para unirse entre sí, cada carbono del extremo necesita un enlace libre. Por eso salen <b>2 H</b>: C₆H₁₄ pasa a C₆H₁₂.'],
+          ['La cadena se dobla','Los dos extremos quedan uno junto al otro. Todavía no están unidos.'],
+          ['Se cierra el anillo: ciclohexano','Aparece un enlace C−C nuevo, en verde. El anillo tiene <b>2 H menos</b> que la cadena abierta y sigue siendo <b>saturado</b>: todos sus enlaces son sencillos.']];
+  function tr(v,a,b){v=(v-a)/(b-a);return v<0?0:v>1?1:v;}
+  function pinta(t){
+    var k=tr(t,1,2),h=tr(t,0,1),o=tr(t,2,3),s='';
+    var P=Z.map(function(z,i){return [z[0]+(R[i][0]-z[0])*k,z[1]+(R[i][1]-z[1])*k];});
+    function ln(a,b,c,w,op){return '<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" opacity="'+(op==null?1:op).toFixed(2)+'"/>';}
+    for(var i=0;i<5;i++)s+=ln(P[i],P[i+1],'#0d2233',4);
+    if(o>0)s+=ln(P[5],[P[5][0]+(P[0][0]-P[5][0])*o,P[5][1]+(P[0][1]-P[5][1])*o],'#16a34a',6);
+    P.forEach(function(p,i){var ext=(i===0||i===5);s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(ext?9:6)+'" fill="'+(ext?(o>=1?'#16a34a':'#f59e0b'):'#0d2233')+'"/>';});
+    /* un H en cada extremo: se sueltan y se van juntos hacia arriba */
+    [[0,-1],[5,1]].forEach(function(e){var p=Z[e[0]],de=[p[0]+e[1]*22,p[1]-(e[0]?-14:-14)],a=[e[1]*10,-62],x=de[0]+(a[0]-de[0])*h,y=de[1]+(a[1]-de[1])*h,op=1-k;
+      if(op>0){if(h<.12)s+=ln(p,[x,y],'#64748b',3,op);s+='<g opacity="'+op.toFixed(2)+'"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="10" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/><text x="'+x.toFixed(1)+'" y="'+(y+4.5).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#0d2233">H</text></g>';}});
+    if(h>=1&&k<1)s+='<text x="28" y="-57" font-size="14" font-weight="800" fill="#b91c1c" opacity="'+(1-k).toFixed(2)+'">salen 2 H</text>';
+    if(o>=1)s+='<text x="0" y="6" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">enlace</text><text x="0" y="21" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">nuevo</text>';
+    s+='<text x="0" y="82" text-anchor="middle" font-size="17" font-weight="800" fill="#0d2233">C₆H'+(h>=1?'₁₂':'₁₄')+'</text>';
     svg.innerHTML=s;
-    document.getElementById('morph-data').innerHTML=k>=1?'<dt>Cadena</dt><dd>Cerrada (cíclica)</dd><dt>Extremos</dt><dd>Ninguno</dd><dt>Fórmula</dt><dd>C₆H₁₂</dd>':'<dt>Cadena</dt><dd>Abierta (acíclica)</dd><dt>Extremos</dt><dd>2 (en amarillo)</dd><dt>Fórmula</dt><dd>C₆H₁₄</dd>';
-    document.getElementById('morph-msg').innerHTML=k>=1?'Al unir los dos extremos se forma un nuevo enlace C−C (en verde). Cada extremo pierde un H para poder hacerlo: el anillo tiene <b>2 H menos</b> que la cadena abierta. Los dos siguen siendo <b>saturados</b>.':'El <b>hexano</b> es una cadena abierta: sus dos extremos (en amarillo) son carbonos primarios, CH₃.';
   }
-  document.getElementById('morph-btn').addEventListener('click',function(){
-    var de=cerrada?1:0,a=cerrada?0:1;cerrada=!cerrada;this.textContent=cerrada?'🔄 Abrir la cadena':'🔄 Cerrar la cadena';
-    anima(1600,function(e){pinta(de+(a-de)*e);});
-  });
+  function textos(e){var c=e===3;
+    document.getElementById('morph-data').innerHTML='<dt>Cadena</dt><dd>'+(c?'Cerrada (cíclica)':'Abierta (acíclica)')+'</dd><dt>Extremos</dt><dd>'+(c?'Ninguno':'2 (en amarillo)')+'</dd><dt>Fórmula</dt><dd>'+(e>=1?'C₆H₁₂':'C₆H₁₄')+'</dd>';
+    document.getElementById('morph-msg').innerHTML='<b class="pas-n">'+(e+1)+' de 4 · '+TX[e][0]+'</b>'+TX[e][1];
+    bA.disabled=e===0;bS.textContent=e===3?'↺ Al inicio':'Siguiente ▶';}
+  var bA=document.getElementById('morph-ant'),bS=document.getElementById('morph-sig'),et=0,vez=0;
+  function ir(e){var de=et,mi=++vez;et=e;textos(e);if(e===0||Math.abs(e-de)>1){pinta(e);return;}anima(e===2?1900:1500,function(x){if(mi===vez)pinta(de+(e-de)*x);});}
+  bA.addEventListener('click',function(){ir(Math.max(0,et-1));});bS.addEventListener('click',function(){ir(et===3?0:et+1);});textos(0);
   pinta(0);
 })();
 
@@ -328,11 +339,11 @@ FU.practica('prac-cad','cadenas',8,'Practica: clasificación de cadenas');
 <script src="fx-libro.js?v=97"></script>
 <script src="site-ui.js?v=101"></script>
 <script src="calidad.js?v=97"></script>
-<script src="tarjetas.js?v=1"></script>
+<script src="tarjetas.js?v=2"></script>
 <script>window.PANTALLA_EXTRA=['.lab'];</script>
-<script src="pantalla.js?v=97"></script>
+<script src="pantalla.js?v=98"></script>
 <script src="r3d.js?v=98"></script>
-<script src="simx.js?v=98"></script>
+<script src="simx.js?v=99"></script>
 <script src="videos-datos.js?v=108"></script>
 <script src="videos.js?v=105"></script>
 <script src="narracion.js?v=97"></script>
