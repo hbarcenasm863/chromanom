@@ -7,6 +7,28 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2027-01-01 (269) — Cuatro videos: tipos de carbono, petróleo, pruebas de grupos funcionales y jabón
+
+**Contexto.** El docente preguntó qué videos faltaban en los tres sitios y pidió hacerlos todos (18). Estos son los cuatro de ChromaNom. Los revisó antes de publicarlos.
+
+**Cambios.**
+- `tipos-carbono.html`: «¿Primario, secundario, terciario o cuaternario?».
+- `ambiente.html`, El petróleo: «¿Cómo sale la gasolina del petróleo?» (destilación y craqueo con zeolita).
+- `identificar.html`, Pruebas químicas: «¿Qué hay en cada frasco?» (bicarbonato, Tollens y agua de bromo).
+- `propiedades.html`, Solubilidad: «¿Cómo quita la grasa el jabón?» (micelas).
+- Las tres primeras páginas cargan ahora `videos.js` y `videos-datos.js` (`?v=111`). `sw.js` pasa a `chromanom-v175`.
+
+**Cómo son.** Duran entre 86 y 108 segundos y llevan pregunta previa, saltos por parte, tres chequeos con la explicación de cada error, subtítulos y transcripción. Una idea por escena y lo que no actúa, atenuado. La voz fue generada con inteligencia artificial (Supertonic, voz masculina elegida por el docente).
+
+**Auditoría.** Participaron nueve agentes expertos en los 18 videos de los tres sitios: cinco revisaron los guiones antes de grabar y cuatro los videos terminados, cuadro a cuadro. Resolvieron a ciegas todos los chequeos y las preguntas finales: las claves son correctas y únicas. En los de ChromaNom no hubo errores graves. Se corrigió:
+- Torre de destilación: las cadenas de carbono estaban a escalas distintas.
+- Reactivo de Tollens: faltaba decir que se prepara al momento y no se guarda.
+- Jabón: los puentes de hidrógeno unían dos hidrógenos; ahora van del hidrógeno al oxígeno. Las colas del jabón entran en la grasa.
+
+**Currículo.** Pruebas de grupos funcionales, DBA 11.4; los otros tres van con el estándar de 10.° y 11.° y sin DBA propio. **Voz.** Desde aquí no se puede oír el audio: un programa lo transcribe y se compara con el guion. El docente da el visto bueno a la pronunciación. Las versiones verticales para TikTok, con código QR al final, no van en el sitio: están en el Drive del docente.
+
+**Pasos manuales.** Ninguno.
+
 ## 2027-01-01 (268) — Video «¿Cómo se nombran los compuestos orgánicos con el MDEC?»
 
 **Contexto.** El docente pidió un video para la página y para TikTok que explique cómo nombrar compuestos orgánicos con el MDEC. El que ya existía arma un solo nombre; el nuevo aplica el método a cada familia.

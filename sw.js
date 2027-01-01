@@ -3,7 +3,7 @@
 // JS y CSS: red primero. Íconos y fuentes: stale-while-revalidate (rápido y se
 // autoactualiza en segundo plano). Todo funciona offline como respaldo.
 
-const CACHE = 'chromanom-v174';
+const CACHE = 'chromanom-v175';
 const FONT_CACHE = 'chromanom-fonts-v1';
 
 const ASSETS = [
@@ -40,6 +40,10 @@ const ASSETS = [
   './three.min.js',
   './videos.js',
   './videos-datos.js',
+  './video/tipos-de-carbono.webp',
+  './video/refinar-petroleo.webp',
+  './video/identificar-grupos-funcionales.webp',
+  './video/como-limpia-el-jabon.webp',
   './video/hibridacion-carbono.webp',
   './video/indice-deficiencia-hidrogeno.webp',
   './video/moleculas-en-espejo.webp',

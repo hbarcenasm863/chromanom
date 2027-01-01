@@ -328,5 +328,117 @@ window.VIDEOS_DATOS={
   ["Los grupos funcionales", "Cuatro tarjetas: alcohol, cetona, aldehído y ácido carboxílico de 4 C. En pantalla: Numera desde el extremo más cercano al grupo · -ol · -ona · -al · ácido …-oico.", "Ahora cambia la parte rosa. El grupo funcional lleva el número más bajo. El alcohol termina en -ol. La cetona termina en -ona. El aldehído termina en -al. Y el ácido carboxílico lleva la palabra ácido y termina en -oico. En estos dos últimos, el carbono del grupo es el uno, y no se escribe."],
   ["Varias ramas", "3-etil-2-metilpentan-1-ol. En pantalla: ④ El −OH manda: C1 · ② pent · ③ an · ① Orden alfabético: etil, metil.", "¿Y si hay varias ramas? El alcohol manda: numera desde el extremo más cercano a él. Después la cadena: pent. Solo hay enlaces sencillos: an. Las ramas van en orden alfabético: etil antes que metil. Es 3-etil-2-metilpentan-1-ol."],
   ["Dos grupos funcionales", "Ácido 3-hidroxibutanoico: el OH pasa de rosa a turquesa. En pantalla: Prioridad: ácido > aldehído > cetona > alcohol · −OH: hidroxi.", "¿Y si hay dos grupos? El de mayor prioridad da la terminación. Aquí el ácido le gana al alcohol. Entonces el OH se nombra como sustituyente: hidroxi. Es el ácido 3-hidroxibutanoico."],
-  ["Ahora tú", "4-metilpentan-2-ona sin color. En pantalla: ¿Cómo se llama?", "Ahora tú. Busca el grupo funcional y numera desde el extremo más cercano a él. ¿Cómo se llama esta molécula?"]]}
+  ["Ahora tú", "4-metilpentan-2-ona sin color. En pantalla: ¿Cómo se llama?", "Ahora tú. Busca el grupo funcional y numera desde el extremo más cercano a él. ¿Cómo se llama esta molécula?"]]},
+'tipos-de-carbono':{tit:"¿Primario, secundario, terciario o cuaternario?",src:'video/tipos-de-carbono.mp4',sub:'video/tipos-de-carbono.vtt',img:'video/tipos-de-carbono.webp',seg:85.8,
+ saltos:[["La regla", 9.7], ["Primario", 18.6], ["Secundario", 27.3], ["Terciario y cuaternario", 35.4], ["El atajo", 45.9], ["Con oxígeno", 59.5]],
+ antes:{q:"¿qué se cuenta para saber si un carbono es primario, secundario o terciario?",o:["Sus hidrógenos.", "Los carbonos a los que está unido.", "Su lugar en la cadena.", "No lo sé todavía."]},
+ chk:[
+  {q:"En el 2-metilpropan-2-ol, la molécula del final del video, ¿de qué tipo es el carbono que lleva el −OH?",o:[
+   ["Terciario.", "Correcto: está unido a tres carbonos. El oxígeno no se cuenta."],
+   ["Cuaternario.", "No: tiene cuatro enlaces y ningún hidrógeno, pero uno de sus vecinos es un oxígeno: solo tres son carbonos."],
+   ["Secundario.", "No: está en el centro de la cadena, pero además lleva una rama: tiene tres vecinos de carbono."],
+   ["Primario.", "No: lleva un solo −OH, pero lo que se cuenta son los carbonos vecinos, no los grupos OH."]]},
+  {q:"El butano es CH₃−CH₂−CH₂−CH₃. ¿Cuántos carbonos primarios y secundarios tiene?",o:[
+   ["Dos primarios y dos secundarios.", "Correcto: los dos extremos tienen un vecino de carbono. Los dos del medio tienen dos."],
+   ["Cuatro primarios.", "No: que la cadena no tenga ramas no hace iguales a sus carbonos: solo los extremos tienen un solo vecino."],
+   ["Un primario, un secundario, un terciario y un cuaternario.", "No: el tipo no es el número de orden en la cadena: se cuentan los vecinos de carbono."],
+   ["Dos secundarios y dos terciarios.", "No: se contaron hidrógenos. Los CH₃ tienen tres hidrógenos, pero un solo carbono vecino."]]},
+  {q:"En un alcano, un carbono está unido a un solo hidrógeno. ¿Qué se puede concluir?",o:[
+   ["Es terciario: sus otros tres enlaces van a carbonos.", "Correcto: el carbono forma cuatro enlaces y en un alcano solo hay carbono e hidrógeno."],
+   ["Es primario, porque tiene un hidrógeno.", "No: se cuentan los carbonos vecinos, no los hidrógenos."],
+   ["Es secundario, porque está dentro de la cadena.", "No: un secundario de un alcano tiene dos hidrógenos."],
+   ["No se puede saber sin ver la molécula completa.", "No: sí se puede: en un alcano, 4 enlaces menos 1 hidrógeno son 3 carbonos."]]}],
+ trans:[
+  ["La pregunta", "El isooctano con todos sus enlaces; cuatro carbonos titilan. En pantalla: Isooctano (2,2,4-trimetilpentano): C₈H₁₈ · ¿En qué se diferencian sus carbonos?", "Esta molécula está en la gasolina: es el isooctano. Tiene ocho carbonos, pero no todos son iguales. ¿En qué se diferencian?"],
+  ["La regla", "Se resalta un carbono y sus carbonos vecinos; el resto queda atenuado. En pantalla: Regla: cuenta los carbonos unidos · El hidrógeno no cuenta.", "La regla es contar vecinos. Escoge un carbono y cuenta a cuántos carbonos está unido. Los hidrógenos no se cuentan."],
+  ["Carbono primario", "Se resaltan los cinco CH₃ uno por uno. En pantalla: Primario (1°): unido a 1 carbono · Hay 5.", "Un carbono primario está unido a un solo carbono. Está en los extremos de la cadena y de las ramas. Aquí hay cinco."],
+  ["Carbono secundario", "Se resalta el CH₂ y sus dos vecinos. En pantalla: Secundario (2°): unido a 2 carbonos · Hay 1.", "Un carbono secundario está unido a dos carbonos. Queda dentro de la cadena, sin ramas. Aquí hay uno."],
+  ["Terciario y cuaternario", "Se resalta el CH con sus tres vecinos; luego el C con sus cuatro. En pantalla: Terciario (3°): unido a 3 carbonos · Hay 1 · Cuaternario (4°): unido a 4 carbonos · Hay 1.", "Un carbono terciario está unido a tres carbonos. De él sale una rama. Y el cuaternario está unido a cuatro. No le queda ningún hidrógeno."],
+  ["El atajo de los hidrógenos", "Tabla: tipo, vecinos e hidrógenos en un alcano. En pantalla: 1°: CH₃ · 2°: CH₂ · 3°: CH · 4°: C · Carbonos + hidrógenos = 4.", "En un alcano hay un atajo. Cada carbono forma cuatro enlaces: los que no van a otro carbono van a hidrógenos. Por eso el primario tiene tres hidrógenos y el cuaternario no tiene ninguno."],
+  ["Cuando hay un oxígeno", "Butan-2-ol: se resalta el carbono del OH y sus dos vecinos de carbono. En pantalla: Butan-2-ol · El oxígeno no cuenta · Carbono secundario: alcohol secundario.", "¿Y si hay un oxígeno? Tampoco se cuenta. En el butan-2-ol, el carbono que lleva el oxígeno está unido a dos carbonos. Es secundario, y por eso el alcohol también es secundario."],
+  ["Ahora tú", "2-metilpropan-2-ol con el carbono del OH marcado. En pantalla: 2-metilpropan-2-ol · ¿De qué tipo es este carbono?", "Ahora tú. Mira el carbono que lleva el oxígeno. Cuenta solo sus vecinos de carbono. ¿De qué tipo es?"]]},
+'refinar-petroleo':{tit:"¿Cómo sale la gasolina del petróleo?",src:'video/refinar-petroleo.mp4',sub:'video/refinar-petroleo.vtt',img:'video/refinar-petroleo.webp',seg:100.4,
+ saltos:[["La mezcla", 9.5], ["Fuerzas de London", 20.6], ["La torre", 32.5], ["Las fracciones", 59.8], ["Craqueo catalítico", 69.7]],
+ antes:{q:"¿qué propiedad permite separar los componentes del petróleo en una torre?",o:["El color.", "El punto de ebullición.", "La solubilidad en agua.", "No lo sé todavía."]},
+ chk:[
+  {q:"¿Cuál se condensa más arriba en la torre: el octano (C₈H₁₈) o el hexadecano (C₁₆H₃₄)?",o:[
+   ["El octano: tiene menor punto de ebullición.", "Correcto: tiene menos fuerzas de London. Sigue como vapor hasta una zona más fría, más arriba."],
+   ["El hexadecano: tiene más carbonos y sube más.", "No: con más fuerzas de London hierve a mayor temperatura y se condensa antes, abajo."],
+   ["El octano: la destilación lo rompe en gases.", "No: destilar no rompe moléculas: es un cambio físico."],
+   ["Los dos a la misma altura: ambos son hidrocarburos.", "No: son de la misma familia, pero sus puntos de ebullición son distintos."]]},
+  {q:"¿En qué se diferencian la destilación y el craqueo?",o:[
+   ["La destilación separa moléculas; el craqueo las rompe.", "Correcto: en el craqueo se rompen enlaces y se forman moléculas distintas: es un cambio químico. Destilar es un cambio físico."],
+   ["La destilación usa calor; el craqueo no.", "No: los dos usan calor."],
+   ["La destilación es un cambio químico; el craqueo es uno físico.", "No: es al revés: en el craqueo cambian las moléculas."],
+   ["No hay diferencia: los dos producen gasolina.", "No: de los dos sale gasolina, pero por procesos distintos."]]},
+  {q:"Puntos de ebullición a 1 atm: pentano, 36 °C; octano, 126 °C; decano, 174 °C. ¿Qué explica el aumento?",o:[
+   ["Con más carbonos hay más fuerzas de London.", "Correcto: son atracciones entre moléculas: se necesita más energía para separarlas."],
+   ["Con más carbonos hay más puentes de hidrógeno.", "No: los alcanos no forman puentes de hidrógeno."],
+   ["Con más carbonos los enlaces C−C son más fuertes.", "No: al hervir no se rompen los enlaces de la molécula."],
+   ["Con más carbonos la molécula se vuelve iónica.", "No: los alcanos son covalentes y apolares, sin importar su longitud."]]}],
+ trans:[
+  ["La pregunta", "Crudo oscuro; salen gasolina, diésel y gas propano. En pantalla: Un solo crudo · Muchos productos · ¿Cómo se separan?", "Del mismo petróleo salen el gas propano de los cilindros, la gasolina y el diésel. ¿Cómo se separan si vienen todos mezclados?"],
+  ["Una mezcla de hidrocarburos", "Lupa: cadenas de distinta longitud. En pantalla: Crudo: mezcla, sobre todo, de hidrocarburos · Cadenas cortas y largas.", "El petróleo es una mezcla, sobre todo, de hidrocarburos: moléculas de carbono e hidrógeno. Unas tienen pocos carbonos. Otras tienen decenas."],
+  ["Más carbonos, más atracción", "Dos cadenas cortas y dos largas; se ven sus atracciones; termómetros. En pantalla: Más carbonos → más fuerzas de London → mayor punto de ebullición.", "Las cadenas largas se atraen con más fuerza entre sí: tienen más fuerzas de London. Por eso hierven a mayor temperatura. Esa diferencia permite separarlas."],
+  ["El horno y la torre", "Un horno calienta el crudo; los vapores entran por abajo de la torre y una parte líquida baja al fondo. En pantalla: Horno: cerca de 380 °C · Abajo: más caliente · Arriba: más frío.", "Un horno calienta el crudo a unos trescientos ochenta grados Celsius. Gran parte se vuelve vapor. Entra por la parte baja de la torre de destilación. La torre es caliente abajo y más fría arriba."],
+  ["Cada cadena a su altura", "Los vapores suben y se condensan en bandejas a distinta altura. En pantalla: Fracción: moléculas de puntos de ebullición parecidos · Largas: abajo · Cortas: arriba.", "Los vapores suben y se enfrían. Las cadenas largas se condensan primero, abajo. Las más cortas siguen subiendo y se condensan más arriba. Las muy cortas salen como gas."],
+  ["Las fracciones", "Torre con sus salidas rotuladas y el número de carbonos. En pantalla: Gases: C₁ a C₄ · Gasolina: C₅ a C₁₀ · Queroseno: C₁₀ a C₁₆ · Diésel: C₁₄ a C₂₀ · Residuo.", "De arriba hacia abajo salen los gases, la gasolina, el queroseno y el diésel. Abajo queda el residuo: de él se obtiene el asfalto."],
+  ["Craqueo catalítico", "Hexadecano, C₁₆H₃₄, se rompe sobre zeolita en octano, C₈H₁₈, y un octeno, C₈H₁₆, con su C=C visible. En pantalla: Destilar: cambio físico · Craqueo catalítico: cambio químico · Zeolita: mineral poroso con aluminio, silicio y oxígeno.", "Destilar es un cambio físico: las moléculas no se rompen. Para obtener más gasolina se usa otro proceso, el craqueo catalítico. Con calor y zeolita, un mineral poroso que sirve de catalizador, se rompen enlaces de las cadenas largas."],
+  ["Ahora tú", "Dos cadenas lineales: octano y hexadecano; la torre con dos salidas. En pantalla: Octano: C₈H₁₈ · Hexadecano: C₁₆H₃₄ · ¿Cuál sale más arriba?", "Ahora tú. El octano tiene ocho carbonos y el hexadecano tiene dieciséis. ¿Cuál se condensa más arriba en la torre, y por qué?"]]},
+'identificar-grupos-funcionales':{tit:"¿Qué hay en cada frasco?",src:'video/identificar-grupos-funcionales.mp4',sub:'video/identificar-grupos-funcionales.vtt',img:'video/identificar-grupos-funcionales.webp',seg:107.8,
+ saltos:[["Bicarbonato", 22.1], ["Tollens", 31.5], ["Agua de bromo", 46.2], ["El último frasco", 64.6], ["El fenol", 78.2]],
+ antes:{q:"si una prueba química no produce ningún cambio, ¿qué significa?",o:["La prueba falló.", "Ese grupo funcional no está.", "La muestra es agua.", "No lo sé todavía."]},
+ chk:[
+  {q:"¿Cómo se distingue el propanal de la propanona?",o:[
+   ["Con Tollens: solo el propanal forma el espejo de plata.", "Correcto: el aldehído se oxida a la sal del ácido carboxílico. La cetona no se oxida en esas condiciones."],
+   ["Con 2,4-dinitrofenilhidrazina: solo el propanal forma el sólido.", "No: ese reactivo responde al C=O, y los dos lo tienen: ambos forman un sólido amarillo a naranja."],
+   ["Con NaHCO₃: solo la propanona produce burbujas.", "No: las burbujas indican un ácido carboxílico. Ninguno de los dos lo es."],
+   ["Con FeCl₃: solo la propanona da color violeta.", "No: el violeta indica un fenol. Ninguno de los dos lo es."]]},
+  {q:"Una muestra decolora el agua de bromo y forma un sólido blanco. ¿Qué conviene hacer?",o:[
+   ["Confirmar con FeCl₃: puede ser un fenol.", "Correcto: el fenol también decolora el bromo. Con FeCl₃ da color violeta, azul o verde."],
+   ["Concluir que es un alqueno.", "No: el alqueno decolora el bromo sin formar ese sólido blanco."],
+   ["Concluir que es un alcano.", "No: un alcano no decolora el agua de bromo en la oscuridad."],
+   ["Repetir la misma prueba varias veces.", "No: repetir no descarta el fenol: hace falta una prueba distinta."]]},
+  {q:"Resultados de una muestra: NaHCO₃, sin cambio; Tollens, sin cambio; agua de bromo, al agitar desaparece el color en las dos capas y no se forma sólido. ¿Cuál puede ser?",o:[
+   ["Hex-1-eno", "Correcto: no es ácido ni aldehído, y el bromo se unió a su doble enlace C=C."],
+   ["Hexano", "No: no tiene C=C: no decolora el agua de bromo en la oscuridad."],
+   ["Propanal", "No: habría formado el espejo de plata con Tollens."],
+   ["Ácido propanoico", "No: habría producido burbujas con NaHCO₃."]]}],
+ trans:[
+  ["La pregunta", "Cuatro frascos con líquidos incoloros y sin etiqueta. En pantalla: Pueden ser: hexano · hex-1-eno · propanal · ácido propanoico.", "Cuatro frascos perdieron la etiqueta. Sabes qué sustancias son, pero los cuatro líquidos son incoloros. ¿Cómo saber cuál es cuál sin probarlos ni olerlos?"],
+  ["Cada grupo reacciona a su manera", "Un grupo funcional se enciende al tocarlo su reactivo. En pantalla: Cada reactivo responde a un grupo funcional · Positivo: hay un cambio que se ve.", "Cada grupo funcional reacciona de una manera. Un reactivo de prueba produce un cambio que se puede ver: un color, unas burbujas o un sólido."],
+  ["Bicarbonato de sodio", "Gotas de NaHCO₃ en los cuatro tubos; burbujas solo en uno. En pantalla: NaHCO₃ · Burbujas de CO₂: ácido carboxílico.", "Primera prueba: bicarbonato de sodio. En un solo tubo salen burbujas de dióxido de carbono. Ese es el ácido propanoico."],
+  ["Reactivo de Tollens", "Tres tubos limpios con muestra nueva; Tollens, baño tibio; espejo en uno. En pantalla: Tollens, Ag(NH₃)₂⁺ · Espejo de plata: aldehído · Se prepara al momento y no se guarda.", "Segunda prueba: el reactivo de Tollens, que tiene plata disuelta. Al entibiarlo, en un tubo aparece un espejo de plata. Es el propanal, un aldehído: se oxidó, y la plata quedó en el vidrio."],
+  ["Agua de bromo", "Agua de bromo en dos tubos con muestra nueva, en la oscuridad; se agita y se ven dos capas. Hex-1-eno: las dos sin color. Hexano: la de arriba queda anaranjada. En pantalla: Br₂ en agua, en la oscuridad · Ninguna capa queda anaranjada: C=C.", "Quedan dos. Tercera prueba: agua de bromo, en la oscuridad, porque con luz también reaccionaría el hexano. Al agitar, en un tubo el color anaranjado desaparece de las dos capas. El bromo se unió al doble enlace: es el hex-1-eno."],
+  ["El último frasco", "El último frasco: tres pruebas negativas. En pantalla: Hexano: tres pruebas negativas · También es información.", "En el último frasco las tres pruebas dieron negativo: el bromo solo cambió de capa. Eso también es información. No hay ácido, ni aldehído, ni doble enlace: es el hexano."],
+  ["Una sola prueba casi nunca basta", "El fenol decolora el bromo y da un sólido blanco; con FeCl₃, violeta. En pantalla: Cuidado: el fenol también decolora el Br₂ · Confirmar con FeCl₃: violeta.", "Cuidado: una sola prueba casi nunca basta. El fenol también decolora el agua de bromo, aunque forma un sólido blanco. Se confirma con cloruro de hierro (III): da color violeta."],
+  ["Ahora tú", "Dos frascos: propanal y propanona, con el C=O desplegado. En pantalla: Propanal · Propanona · ¿Qué prueba los separa?", "Ahora tú. Tienes dos frascos: propanal y propanona. Los dos tienen un carbono unido a un oxígeno con doble enlace. ¿Qué prueba usas, y qué verías en cada uno?"]]},
+'como-limpia-el-jabon':{tit:"¿Cómo quita la grasa el jabón?",src:'video/como-limpia-el-jabon.mp4',sub:'video/como-limpia-el-jabon.vtt',img:'video/como-limpia-el-jabon.webp',seg:87.8,
+ saltos:[["Agua y grasa", 9.0], ["El jabón", 20.8], ["La micela", 40.2], ["El enjuague", 52.6]],
+ antes:{q:"¿qué hace el jabón con la grasa de un plato?",o:["La destruye.", "La rodea para que el agua la arrastre.", "La disuelve, como el agua a la sal.", "No lo sé todavía."]},
+ chk:[
+  {q:"¿Cuál de estas sustancias puede limpiar la grasa con agua, como lo hace un jabón?",o:[
+   ["El dodecilsulfato de sodio: cabeza iónica y cola larga.", "Correcto: la cabeza se atrae con el agua y la cola, de 12 carbonos, con la grasa. Es un detergente."],
+   ["El hexano, porque es apolar como la grasa.", "No: disuelve la grasa, pero no se mezcla con el agua: el agua no lo arrastra."],
+   ["El etanol, porque tiene un grupo −OH.", "No: su cadena de 2 carbonos es muy corta para formar micelas."],
+   ["Ninguna: solo limpia lo que se fabrica con grasa.", "No: lo que importa es la estructura. Muchos detergentes se fabrican a partir del petróleo."]]},
+  {q:"En una micela con grasa adentro, ¿hacia dónde quedan las cabezas del jabón?",o:[
+   ["Hacia afuera, en contacto con el agua.", "Correcto: tienen carga y se atraen con las moléculas de agua."],
+   ["Hacia adentro, en contacto con la grasa.", "No: adentro quedan las colas, que son apolares como la grasa."],
+   ["Repartidas al azar por toda la gota.", "No: cada parte se ubica según con qué se atrae."],
+   ["Pegadas al plato.", "No: las micelas quedan suspendidas en el agua y se van con el enjuague."]]},
+  {q:"Después de lavar, ¿qué pasó con las moléculas de grasa?",o:[
+   ["Son las mismas, dentro de micelas.", "Correcto: el lavado no rompió sus enlaces."],
+   ["Se rompieron y se convirtieron en agua.", "No: no hubo una reacción que cambiara la grasa en agua."],
+   ["Se volvieron polares y se disolvieron.", "No: la grasa sigue siendo apolar. El jabón la mantiene suspendida."],
+   ["Se evaporaron con el agua.", "No: la grasa no se evapora al lavar: se va con el enjuague."]]}],
+ trans:[
+  ["La pregunta", "Un plato con grasa bajo el chorro: el agua resbala. En pantalla: Solo agua · La grasa se queda · ¿Por qué?", "Un plato con grasa. Le cae agua, y la grasa sigue ahí. Con jabón, sale. ¿Qué hace el jabón que el agua no puede?"],
+  ["El agua y la grasa no se mezclan", "Moléculas de agua unidas entre sí; las de grasa quedan aparte. En pantalla: Agua: polar · Grasa: apolar · No se mezclan.", "Las moléculas de agua son polares y se atraen con fuerza entre ellas. Las de la grasa son casi por completo apolares. Por eso la grasa no se disuelve en el agua."],
+  ["Una molécula de jabón", "Una molécula de jabón ampliada: cabeza con su C=O y O⁻ Na⁺, cola larga. En pantalla: Estearato de sodio · Cabeza iónica · Cola apolar: 17 carbonos.", "El jabón tiene dos partes. Mira el estearato de sodio. Su cabeza tiene carga y se atrae con el agua. Su cola es una cadena larga de carbonos y se atrae con la grasa."],
+  ["Las colas entran en la grasa", "Los iones Na⁺ se separan y quedan en el agua; las colas entran en la gota de grasa; las cabezas, ya negativas, quedan afuera. En pantalla: Colas → grasa · Cabezas → agua.", "Al lavar, las colas se meten en la grasa. Las cabezas quedan afuera, mirando hacia el agua."],
+  ["La micela", "Al frotar, la grasa se parte en gotas; cada gota queda en una micela. En pantalla: Micela: grupo de moléculas de jabón, colas adentro y cabezas afuera · Aquí lleva grasa adentro.", "Al frotar, la grasa se separa en gotas muy pequeñas. El jabón rodea cada gota, con las colas adentro y las cabezas afuera. Ese grupo de moléculas se llama micela."],
+  ["El enjuague", "Micelas con superficie negativa que se repelen; el agua las arrastra. En pantalla: Superficie con carga negativa · Se repelen · El agua las arrastra.", "En el agua, el ion sodio se separa de la cabeza. Por eso la micela queda negativa por fuera. Las micelas se repelen y casi no se juntan. El agua se las lleva en el enjuague."],
+  ["La grasa no se destruyó", "La molécula de grasa intacta dentro de la gota. En pantalla: Mismas moléculas de grasa.", "La grasa no se destruyó: sus moléculas son las mismas. El jabón solo permitió que el agua se la llevara."],
+  ["Ahora tú", "Las tres estructuras dibujadas, cada una con su nombre. En pantalla: Etanol · Hexano · Dodecilsulfato de sodio · ¿Cuál limpia como un jabón?", "Ahora tú. Mira estas tres sustancias. ¿Cuál puede limpiar la grasa con agua, como lo hace un jabón? ¿En qué parte de su estructura te fijas?"]]}
 };
