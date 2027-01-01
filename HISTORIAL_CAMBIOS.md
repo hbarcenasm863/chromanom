@@ -14,8 +14,9 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 **Cambios.**
 - `teoria.html`: video nuevo debajo del anterior. Muestra un alcano paso a paso (2-metilbutano), el cambio a alqueno y alquino, cuatro grupos funcionales (alcohol, cetona, aldehído y ácido), varias ramas (3-etil-2-metilpentan-1-ol) y dos grupos en la misma molécula (ácido 3-hidroxibutanoico).
 - Lleva pregunta previa, saltos por parte, tres chequeos, subtítulos y transcripción. Ninguna fórmula lleva ramas entre paréntesis.
-- `videos-datos.js` (`?v=109`) y `sw.js` (`chromanom-v173`).
-- La versión vertical para TikTok, en tres partes cortas, no va en el sitio.
+- La voz dice el nombre completo, «Modelo de Descomposición Estructural Cromática», porque la sigla MDEC no se pronunciaba bien (corrección del docente). La sigla queda escrita en pantalla.
+- `videos-datos.js` (`?v=110`) y `sw.js` (`chromanom-v174`).
+- La versión vertical para TikTok, en tres partes cortas, no va en el sitio: está en el Drive del docente. Todos los videos verticales terminan con el código QR de su sitio.
 
 **Auditoría.** Tres agentes expertos: química orgánica (resolvió a ciegas 13 estructuras), evaluación Saber 11 y currículo, y didáctica con principios de Mayer y colores del MDEC. No hubo nombres ni claves equivocados. Se corrigió:
 - Faltaba decir que el grupo funcional manda al numerar; sin esa regla, el reto final salía mal.
