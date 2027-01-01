@@ -300,5 +300,33 @@ window.VIDEOS_DATOS={
   ["Una grasa", "El glicerol se une a tres ácidos grasos. En pantalla: Salen 3 H₂O · No es un polímero, pero el truco es el mismo.", "Una grasa se forma con un glicerol y tres ácidos grasos: salen tres aguas. No es una cadena de piezas iguales, pero el truco es el mismo."],
   ["Hidrólisis", "Una molécula de agua entra en la cadena, ayudada por una enzima, y la cadena se separa. En pantalla: Entra agua y el enlace se rompe.", "Al digerir ocurre lo contrario: entra agua y el enlace se rompe. Es la hidrólisis, y las enzimas la aceleran."],
   ["Almidón y celulosa", "Dos cadenas de glucosa con el enlace distinto. En pantalla: Almidón: enlaces α, lo rompemos · Celulosa: enlaces β, no: es fibra.", "El almidón y la celulosa son cadenas de glucosa, pero sus enlaces son distintos. Nuestras enzimas rompen los del almidón; los de la celulosa, no: es fibra."],
-  ["Ahora tú", "Cinco glucosas en fila que se van a unir. En pantalla: Una sola cadena · ¿Cuántas H₂O salen?", "Ahora tú: si unes cinco glucosas en una sola cadena, ¿cuántas moléculas de agua salen?"]]}
+  ["Ahora tú", "Cinco glucosas en fila que se van a unir. En pantalla: Una sola cadena · ¿Cuántas H₂O salen?", "Ahora tú: si unes cinco glucosas en una sola cadena, ¿cuántas moléculas de agua salen?"]]},
+'nombrar-con-mdec':{tit:"¿Cómo se nombran los compuestos orgánicos con el MDEC?",src:'video/nombrar-con-mdec.mp4',sub:'video/nombrar-con-mdec.vtt',img:'video/nombrar-con-mdec.webp',seg:121.1,
+ saltos:[["Las cuatro partes", 9.1], ["Alcano", 25.5], ["Alqueno y alquino", 43.7], ["Grupos funcionales", 55.6], ["Varias ramas", 76.7], ["Dos grupos", 94.5]],
+ antes:{q:"¿qué parte del nombre dice si una molécula es un alcohol o una cetona?",o:["El comienzo.", "La terminación.", "Los números.", "No lo sé todavía."]},
+ chk:[
+  {q:"¿Cómo se llama la molécula del final del video?",o:[
+   ["4-metilpentan-2-ona.", "Correcto: se numera desde el extremo más cercano al C=O. Queda en el C2, y el metilo, en el C4."],
+   ["2-metilpentan-4-ona.", "No: se numeró desde el lado de la rama. El grupo funcional debe llevar el número más bajo."],
+   ["4-metilpentan-2-ol.", "No: no hay un −OH. El C=O entre dos carbonos es una cetona y termina en -ona."],
+   ["4-metilpentanal.", "No: en un aldehído, el C=O está en el extremo de la cadena y lleva un hidrógeno."]]},
+  {q:"La cadena principal de un alcohol tiene seis carbonos: el −OH está en el C1, un metilo en el C2 y un etilo en el C4. Un estudiante lo llamó 2-metil-4-etilhexan-1-ol. ¿Cómo se evalúa ese nombre?",o:[
+   ["Incorrecto: el etil se escribe antes que el metil.", "Correcto: las ramas van en orden alfabético. Es 4-etil-2-metilhexan-1-ol."],
+   ["Incorrecto: el etilo debe llevar el número 2.", "No: la cadena se numera desde el lado del −OH, y así el etilo queda en el C4."],
+   ["Correcto: las ramas se ordenan por su número.", "No: el número dice dónde está la rama. El orden de escritura es alfabético."],
+   ["Correcto: la rama más pequeña se escribe primero.", "No: el tamaño de la rama no cuenta. El orden de escritura es alfabético."]]},
+  {q:"Una cadena de cinco carbonos tiene un C=O en el C2 (cetona) y un −OH en el C4 (alcohol). La prioridad es: ácido > aldehído > cetona > alcohol. ¿Cómo se llama?",o:[
+   ["4-hidroxipentan-2-ona.", "Correcto: la cetona tiene mayor prioridad y da la terminación. El −OH se nombra como sustituyente: hidroxi."],
+   ["4-oxopentan-2-ol.", "No: aquí el alcohol da la terminación y la cetona queda como sustituyente (oxo). Es al revés: la cetona tiene mayor prioridad."],
+   ["Pentan-4-ol-2-ona.", "No: lleva dos terminaciones. Solo el grupo de mayor prioridad da la terminación."],
+   ["Pentan-2-ona.", "No: falta nombrar el −OH del C4. Todo lo que va unido a la cadena principal, salvo el hidrógeno, se nombra."]]}],
+ trans:[
+  ["La pregunta", "Tres estructuras: butano, but-1-eno y butan-2-ol. En pantalla: Nombres que se colorean.", "Butano, but-1-eno y butan-2-ol tienen cuatro carbonos. ¿Por qué se llaman distinto? Cada parte del nombre da una pista."],
+  ["Las cuatro partes", "Cuatro fichas en orden y flecha de lectura. En pantalla: Se escribe ①②③④ · Se resuelve ④②③①.", "El método MDEC separa el nombre en cuatro partes: sustituyentes, cadena principal, insaturaciones y grupo funcional. Así se escribe. Pero se resuelve empezando por el cuatro: el grupo funcional."],
+  ["Un alcano", "2-metilbutano paso a paso. En pantalla: ④ Sin grupo funcional: -o · ② 4 C: but · ③ Solo sencillos: an · ① Metilo en C2: 2-metil.", "Empieza con un alcano. No tiene grupo funcional: termina en -o. La cadena más larga tiene cuatro carbonos: but. Solo hay enlaces sencillos: an. Sin grupo funcional ni enlaces múltiples, numera desde el extremo más cercano a la rama: 2-metil."],
+  ["Dobles y triples enlaces", "Butano, but-1-eno y but-1-ino alineados. En pantalla: an · 1-en · 1-in.", "Ahora cambia la parte dorada. Con un doble enlace, an pasa a en: but-1-eno. Con un triple, pasa a in: but-1-ino. El número dice en qué carbono empieza ese enlace."],
+  ["Los grupos funcionales", "Cuatro tarjetas: alcohol, cetona, aldehído y ácido carboxílico de 4 C. En pantalla: Numera desde el extremo más cercano al grupo · -ol · -ona · -al · ácido …-oico.", "Ahora cambia la parte rosa. El grupo funcional lleva el número más bajo. El alcohol termina en -ol. La cetona termina en -ona. El aldehído termina en -al. Y el ácido carboxílico lleva la palabra ácido y termina en -oico. En estos dos últimos, el carbono del grupo es el uno, y no se escribe."],
+  ["Varias ramas", "3-etil-2-metilpentan-1-ol. En pantalla: ④ El −OH manda: C1 · ② pent · ③ an · ① Orden alfabético: etil, metil.", "¿Y si hay varias ramas? El alcohol manda: numera desde el extremo más cercano a él. Después la cadena: pent. Solo hay enlaces sencillos: an. Las ramas van en orden alfabético: etil antes que metil. Es 3-etil-2-metilpentan-1-ol."],
+  ["Dos grupos funcionales", "Ácido 3-hidroxibutanoico: el OH pasa de rosa a turquesa. En pantalla: Prioridad: ácido > aldehído > cetona > alcohol · −OH: hidroxi.", "¿Y si hay dos grupos? El de mayor prioridad da la terminación. Aquí el ácido le gana al alcohol. Entonces el OH se nombra como sustituyente: hidroxi. Es el ácido 3-hidroxibutanoico."],
+  ["Ahora tú", "4-metilpentan-2-ona sin color. En pantalla: ¿Cómo se llama?", "Ahora tú. Busca el grupo funcional y numera desde el extremo más cercano a él. ¿Cómo se llama esta molécula?"]]}
 };

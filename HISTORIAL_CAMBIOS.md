@@ -7,6 +7,26 @@ Ver `CLAUDE.md` para la regla que mantiene este archivo actualizado.
 
 ---
 
+## 2027-01-01 (268) — Video «¿Cómo se nombran los compuestos orgánicos con el MDEC?»
+
+**Contexto.** El docente pidió un video para la página y para TikTok que explique cómo nombrar compuestos orgánicos con el MDEC. El que ya existía arma un solo nombre; el nuevo aplica el método a cada familia.
+
+**Cambios.**
+- `teoria.html`: video nuevo debajo del anterior. Muestra un alcano paso a paso (2-metilbutano), el cambio a alqueno y alquino, cuatro grupos funcionales (alcohol, cetona, aldehído y ácido), varias ramas (3-etil-2-metilpentan-1-ol) y dos grupos en la misma molécula (ácido 3-hidroxibutanoico).
+- Lleva pregunta previa, saltos por parte, tres chequeos, subtítulos y transcripción. Ninguna fórmula lleva ramas entre paréntesis.
+- `videos-datos.js` (`?v=109`) y `sw.js` (`chromanom-v173`).
+- La versión vertical para TikTok, en tres partes cortas, no va en el sitio.
+
+**Auditoría.** Tres agentes expertos: química orgánica (resolvió a ciegas 13 estructuras), evaluación Saber 11 y currículo, y didáctica con principios de Mayer y colores del MDEC. No hubo nombres ni claves equivocados. Se corrigió:
+- Faltaba decir que el grupo funcional manda al numerar; sin esa regla, el reto final salía mal.
+- Cada ejemplo muestra ahora los cuatro pasos ④②③①.
+- Las fichas aparecen cuando la voz las nombra, y se quitó un violeta que estaba dentro de una parte del nombre.
+- Los chequeos 2 y 3 usan moléculas nuevas, para aplicar la regla y no solo recordarla.
+
+**Currículo.** El MDEC es un modelo propio del docente: no se enlaza a DBA ni estándares.
+
+**Voz.** Desde aquí no se puede oír el audio: un programa lo transcribe y se compara con el guion. El docente da el visto bueno a la pronunciación.
+
 ## 2026-12-31 (267) — Esquemas de «Profundización» con el carbonilo desplegado y ocho preguntas Saber nuevas
 
 **Contexto.** El docente aprobó rehacer los 23 rótulos condensados que quedaban en los recuadros «Profundización» de Reacciones y convertir en preguntas Saber las ocho del Juego que pasaron a Profundización en la sesión 266.
